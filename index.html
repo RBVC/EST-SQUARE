@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EST SQUARE | Artistic Platform & Lifestyle</title>
+  <meta name="description" content="EST SQUARE Official Website - Artistic Platform & Lifestyle" />
+
+  <!-- Google Fonts: Roboto Condensed (英字見出し) & Noto Sans JP (日本語本文) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Roboto+Condensed:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- ヘッダー（THEBLACKLABEL風 3カラム構成） -->
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- 左：デスクトップ用ナビ -->
+      <nav class="nav-desktop" aria-label="Main Navigation">
+        <button class="nav-btn" data-page="company">COMPANY</button>
+        <button class="nav-btn" data-page="artists">ARTISTS</button>
+        <button class="nav-btn" data-page="news">NEWS</button>
+      </nav>
+
+      <!-- 中央：ロゴ（クリックでHOMEへ） -->
+      <button class="brand-logo" data-page="home" aria-label="EST SQUARE Home">
+        <span class="logo-main">EST SQUARE</span>
+        <span class="logo-sub">ENTERTAINMENT</span>
+      </button>
+
+      <!-- 右：SNS & 言語バッジ / スマホ用ハンバーガー -->
+      <div class="header-right">
+        <div class="social-links desktop-only">
+          <a href="#instagram" class="social-link" aria-label="Instagram" onclick="return false;">IG</a>
+          <a href="#youtube" class="social-link" aria-label="YouTube" onclick="return false;">YT</a>
+          <a href="#x" class="social-link" aria-label="X" onclick="return false;">X</a>
+        </div>
+        <button id="mobile-menu-btn" class="hamburger-btn" aria-label="メニューを開く" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- スマホ用全画面ドロワーメニュー -->
+  <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+    <nav class="mobile-nav">
+      <button class="mobile-nav-btn" data-page="home">HOME</button>
+      <button class="mobile-nav-btn" data-page="company">COMPANY</button>
+      <button class="mobile-nav-btn" data-page="artists">ARTISTS</button>
+      <button class="mobile-nav-btn" data-page="news">NEWS</button>
+    </nav>
+    <div class="mobile-menu-footer">
+      <p>ARTISTIC PLATFORM &amp; LIFESTYLE</p>
+      <p class="muted">SEOUL, HANNAM-DONG</p>
+    </div>
+  </div>
+
+  <!-- メインコンテンツ（A：画面切り替え型） -->
+  <main id="app-main">
+    <!-- ==================== HOME PAGE ==================== -->
+    <section id="page-home" class="page-view active">
+      <!-- ヒーロースライダー -->
+      <div class="hero-section">
+        <div id="hero-slider" class="hero-slider"></div>
+        <div class="hero-overlay-bottom">
+          <div id="hero-dots" class="hero-dots"></div>
+          <div class="scroll-hint">SCROLL DOWN ↓</div>
+        </div>
+      </div>
+
+      <!-- コンセプトバナー -->
+      <div class="home-statement container">
+        <div class="tbl-heading">
+          <h2>ARTISTIC PLATFORM &amp; LIFESTYLE</h2>
+        </div>
+        <p class="statement-text">
+          俳優、モデル、そしてアーティストが交差する芸術の広場。<br />
+          ソウル・漢南洞から、表現者の自主性と圧倒的なビジュアルクオリティで世界へ発信するクリエイティブ・エンターテインメント。
+        </p>
+        <div class="home-cta-group">
+          <button class="tbl-pill-btn" data-page="artists"><span>VIEW ARTISTS</span></button>
+          <button class="tbl-pill-btn outline" data-page="company"><span>ABOUT EST</span></button>
+        </div>
+      </div>
+
+      <!-- 最新ニュースピックアップ -->
+      <div class="home-news container">
+        <div class="section-header-row">
+          <h3 class="eng-title">LATEST NEWS</h3>
+          <button class="text-link-btn" data-page="news">VIEW ALL &rarr;</button>
+        </div>
+        <div id="home-news-preview" class="news-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== COMPANY PAGE ==================== -->
+    <section id="page-company" class="page-view">
+      <div class="container page-container">
+        <!-- Introduction -->
+        <div class="company-intro">
+          <p class="eng-eyebrow">INTRODUCTION</p>
+          <h1 class="page-hero-title">EST SQUARE</h1>
+          <div class="tbl-heading">
+            <h2>ARTISTIC PLATFORM &amp; LIFESTYLE</h2>
+          </div>
+          <p class="intro-desc">
+            もともとは俳優・モデルのマネジメント事務所として設立。<br />
+            2012年のスカウトをきっかけにアーティスト（音楽）部門を新設し、<br class="desktop-br" />
+            表現者の自主性を重んじる社風と、俳優・モデル部門との深いコネクションを活かした<br class="desktop-br" />
+            圧倒的なビジュアル・音楽クオリティを追求し続けています。
+          </p>
+
+          <!-- 事務所概要ボックス -->
+          <div class="company-info-card">
+            <div class="info-row">
+              <span class="info-label">COMPANY NAME</span>
+              <span class="info-value">EST SQUARE（略称：EST）</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">LOCATION</span>
+              <span class="info-value">韓国 ソウル特別市 漢南洞（ハンナムドン）<br /><small>大使館や高級住宅街、ギャラリーが並ぶ洗練されたエリアに位置するコンクリート打ちっぱなしのモダンな自社ビル</small></span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">CONCEPT</span>
+              <span class="info-value">Artistic Platform &amp; Lifestyle（俳優、モデル、アイドルが交差する芸術の広場）</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 施設・サービス（本家Serviceカード風シルバーグラデーション） -->
+        <div class="company-facilities">
+          <div class="tbl-heading">
+            <h2>FACILITIES &amp; CULTURE</h2>
+          </div>
+          <div class="facility-grid">
+            <article class="facility-card">
+              <div class="facility-badge">1F / PUBLIC CAFE</div>
+              <h3>CAFEST</h3>
+              <p>
+                自社ビル1階併設の一般利用可能カフェ。練習生や所属アーティストが稀に「1日バリスタ」を務める特別な空間。店員はSP経験者で構成され、高いセキュリティを誇ります。
+              </p>
+              <div class="facility-bar">1F HANNAM-DONG</div>
+            </article>
+
+            <article class="facility-card">
+              <div class="facility-badge">B1 / RECORDING STUDIO</div>
+              <h3>THE BASEMENT</h3>
+              <p>
+                地下に構える最新鋭レコーディングスタジオ。所属アーティストが24時間利用可能で、Z-RHIZのリーダーでありプロデューサーでもあるドヒョンの制作拠点。
+              </p>
+              <div class="facility-bar">24H CREATIVE LAB</div>
+            </article>
+
+            <article class="facility-card">
+              <div class="facility-badge">CULTURE &amp; VISION</div>
+              <h3>IDENTITY</h3>
+              <p>
+                表現者の自主性を何より尊重。俳優・モデル部門との深い連携により、衣装スタイリングやMVのビジュアルクオリティにおいて業界屈指の完成度を体現します。
+              </p>
+              <div class="facility-bar">EST CREATIVE</div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 沿革タイムライン（本家Historyデザイン） -->
+        <div class="company-history">
+          <div class="tbl-heading">
+            <h2>HISTORY</h2>
+          </div>
+          <p class="history-sub">アーティスト部門 沿革（2012 - 2025）</p>
+          <div id="company-history-list" class="history-timeline"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ARTISTS PAGE ==================== -->
+    <section id="page-artists" class="page-view">
+      <div class="container page-container">
+        <div class="page-top-header">
+          <p class="eng-eyebrow">ROSTER</p>
+          <h1 class="page-hero-title">ARTISTS</h1>
+          <div id="artist-filters" class="filter-bar">
+            <button class="filter-btn active" data-filter="ALL">ALL</button>
+            <button class="filter-btn" data-filter="SOLO">SOLO</button>
+            <button class="filter-btn" data-filter="GROUP">GROUP</button>
+            <button class="filter-btn" data-filter="PROJECT">PROJECT</button>
+          </div>
+        </div>
+
+        <div id="artists-grid" class="artists-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== NEWS PAGE ==================== -->
+    <section id="page-news" class="page-view">
+      <div class="container page-container">
+        <div class="page-top-header">
+          <p class="eng-eyebrow">PRESS &amp; UPDATES</p>
+          <h1 class="page-hero-title">NEWSROOM</h1>
+          <div id="news-filters" class="filter-bar">
+            <button class="filter-btn active" data-filter="ALL">ALL</button>
+            <button class="filter-btn" data-filter="RELEASE">RELEASE</button>
+            <button class="filter-btn" data-filter="PROJECT">PROJECT</button>
+            <button class="filter-btn" data-filter="NOTICE">NOTICE</button>
+          </div>
+        </div>
+
+        <div id="news-list" class="news-list-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">EST SQUARE</span>
+        <span class="footer-loc">HANNAM-DONG, YONGSAN-GU, SEOUL</span>
+      </div>
+      <div class="footer-links">
+        <button class="footer-link-btn" data-page="company">COMPANY</button>
+        <button class="footer-link-btn" data-page="artists">ARTISTS</button>
+        <button class="footer-link-btn" data-page="news">NEWS</button>
+      </div>
+      <p class="footer-copy">&copy; 2026 EST SQUARE ENTERTAINMENT. ALL RIGHTS RESERVED.</p>
+    </div>
+  </footer>
+
+  <!-- 詳細表示モーダル（アーティスト詳細 & ニュース詳細共通） -->
+  <div id="detail-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <button id="modal-close" class="modal-close-btn" aria-label="閉じる">&times;</button>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
