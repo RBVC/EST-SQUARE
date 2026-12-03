@@ -330,7 +330,6 @@ a {
 /* ==========================================================================
    THEBLACKLABEL SIGNATURE ELEMENTS
    ========================================================================== */
-/* 上下白線＋中央逆三角見出し */
 .tbl-heading {
   max-width: 610px;
   margin: 32px auto 28px;
@@ -359,7 +358,6 @@ a {
   border-right: 5px solid transparent;
 }
 
-/* Audition風ホバーで ">" が出るピル型ボタン */
 .tbl-pill-btn {
   display: inline-flex;
   align-items: center;
@@ -419,7 +417,7 @@ a {
 }
 
 /* ==========================================================================
-   HOME PAGE
+   HOME PAGE & HERO PHOTO COLLAGE
    ========================================================================== */
 .hero-section {
   position: relative;
@@ -455,12 +453,29 @@ a {
   pointer-events: auto;
 }
 
+.hero-photo-backdrop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  z-index: 0;
+  opacity: 0.38;
+  filter: grayscale(35%) contrast(1.08);
+}
+
+.hero-photo-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
 .hero-slide-bg {
   position: absolute;
   inset: 0;
   z-index: 0;
-  opacity: 0.28;
-  background: radial-gradient(circle at 50% 45%, var(--slide-accent, #ffffff) 0%, transparent 65%);
+  background:
+    radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--slide-accent, #ffffff) 22%, transparent) 0%, rgba(0, 0, 0, 0.82) 72%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.88));
 }
 
 .hero-slide-content {
@@ -475,9 +490,10 @@ a {
   font-size: 12px;
   letter-spacing: 0.24em;
   padding: 4px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 999px;
   margin-bottom: 20px;
+  background: rgba(0, 0, 0, 0.45);
   color: var(--text-offwhite);
 }
 
@@ -488,11 +504,12 @@ a {
   letter-spacing: 0.06em;
   line-height: 0.95;
   margin-bottom: 16px;
+  text-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
 }
 
 .hero-hangul {
   font-size: 16px;
-  color: var(--text-muted);
+  color: var(--text-offwhite);
   letter-spacing: 0.2em;
   margin-bottom: 18px;
 }
@@ -502,6 +519,7 @@ a {
   color: var(--text-offwhite);
   max-width: 520px;
   margin: 0 auto 28px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
 }
 
 .hero-overlay-bottom {
@@ -648,7 +666,6 @@ a {
   margin-top: 4px;
 }
 
-/* 施設カード（本家Serviceセクションのシルバーグラデーション再現） */
 .company-facilities {
   margin-bottom: 96px;
 }
@@ -712,7 +729,6 @@ a {
   padding: 8px 0;
 }
 
-/* 沿革タイムライン（本家History再現） */
 .company-history {
   max-width: 680px;
   margin: 0 auto;
@@ -779,7 +795,7 @@ a {
 }
 
 /* ==========================================================================
-   FILTER BAR & ARTISTS GRID
+   FILTER BAR & ARTISTS GRID (Member Photo Collage!)
    ========================================================================== */
 .filter-bar {
   display: flex;
@@ -831,7 +847,7 @@ a {
 
 .artist-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(255, 255, 255, 0.65);
+  border-color: rgba(255, 255, 255, 0.75);
 }
 
 .artist-visual {
@@ -839,37 +855,73 @@ a {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
   padding: 20px;
-  background: radial-gradient(circle at 50% 40%, var(--artist-glow, rgba(255,255,255,0.14)), #080808 75%);
+  background: #080808;
   border-bottom: 1px solid var(--border-subtle);
   overflow: hidden;
 }
 
-.artist-visual img {
+/* メンバー全員の個人写真を横に並べたティザー風コラージュ */
+.artist-collage {
   position: absolute;
   inset: 0;
+  display: grid;
+  gap: 1px;
+  background: #000;
+  transition: transform 0.6s ease, filter 0.4s ease;
+  filter: brightness(0.76) contrast(1.05);
+}
+
+.artist-card:hover .artist-collage {
+  transform: scale(1.05);
+  filter: brightness(0.95) contrast(1.08);
+}
+
+.artist-collage img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%;
+}
+
+/* ソロ（1名）の場合は正方形写真をバランスよく表示 */
+.artist-collage.is-solo img {
+  object-position: center 15%;
+}
+
+/* 文字を読みやすくする下部の暗めグラデーション */
+.artist-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.35) 52%,
+    rgba(0, 0, 0, 0.25) 100%
+  );
+  z-index: 1;
 }
 
 .artist-monogram {
   font-family: var(--font-eng);
-  font-size: 36px;
+  font-size: 34px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-align: center;
-  z-index: 1;
+  z-index: 2;
+  line-height: 1;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.9);
 }
 
 .artist-hangul-sub {
-  font-size: 13px;
-  color: var(--text-muted);
+  font-size: 12px;
+  color: var(--text-offwhite);
   letter-spacing: 0.2em;
-  margin-top: 4px;
-  z-index: 1;
+  margin-top: 6px;
+  z-index: 2;
 }
 
 .artist-type-pill {
@@ -883,7 +935,7 @@ a {
   padding: 3px 10px;
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   z-index: 2;
 }
 
@@ -991,7 +1043,7 @@ a {
 }
 
 /* ==========================================================================
-   MODAL (Artist Detail & News Detail)
+   MODAL (Artist Detail with Square Member Photos & News Detail)
    ========================================================================== */
 .modal-backdrop {
   position: fixed;
@@ -1015,7 +1067,7 @@ a {
 
 .modal-dialog {
   width: 100%;
-  max-width: 880px;
+  max-width: 960px;
   max-height: 88dvh;
   overflow-y: auto;
   background: #0b0b0b;
@@ -1032,7 +1084,7 @@ a {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.14);
   color: #fff;
   font-size: 22px;
   line-height: 1;
@@ -1102,24 +1154,59 @@ a {
   margin: 28px 0 18px;
 }
 
+/* メンバー一覧（正方形アー写を活かす3列グリッド） */
 .members-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.members-grid.is-solo {
+  grid-template-columns: minmax(0, 340px);
 }
 
 .member-card {
   background: var(--bg-elevated);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.member-photo-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #080808;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.member-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.member-card:hover .member-photo-wrap img {
+  transform: scale(1.04);
+}
+
+.member-info {
   padding: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .member-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 6px;
+  gap: 8px;
+  margin-bottom: 4px;
 }
 
 .member-name {
@@ -1132,9 +1219,10 @@ a {
 .member-color-dot {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   font-size: 11px;
   color: var(--text-muted);
+  flex-shrink: 0;
 }
 
 .member-color-dot i {
@@ -1142,22 +1230,23 @@ a {
   height: 10px;
   border-radius: 50%;
   display: inline-block;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.45);
 }
 
 .member-sub {
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--text-muted);
   margin-bottom: 8px;
 }
 
 .member-pos {
   display: inline-block;
+  align-self: flex-start;
   font-size: 11px;
   padding: 2px 8px;
   border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: 4px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .member-bio {
@@ -1166,22 +1255,24 @@ a {
   line-height: 1.6;
 }
 
-.chemi-list {
+.history-box-list {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.chemi-item {
+.history-box-item {
   background: var(--bg-elevated);
   padding: 12px 16px;
   border-radius: 10px;
   font-size: 13px;
 }
 
-.chemi-item strong {
+.history-box-item strong {
   color: #fff;
-  margin-right: 8px;
+  margin-right: 10px;
+  font-family: var(--font-eng);
+  letter-spacing: 0.08em;
 }
 
 /* ==========================================================================
@@ -1253,6 +1344,10 @@ a {
   .news-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .members-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 768px) {
@@ -1283,7 +1378,8 @@ a {
   .artists-grid,
   .news-grid,
   .modal-info-grid,
-  .members-grid {
+  .members-grid,
+  .members-grid.is-solo {
     grid-template-columns: 1fr;
   }
 
