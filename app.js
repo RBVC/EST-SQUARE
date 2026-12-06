@@ -176,7 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ------------------------------------------------------------------------
-  // 5. ARTISTS 一覧 & フィルター（2段モザイク表示）
+  // 5. ARTISTS 一覧 & フィルター（グループカラー枠＆2段モザイク表示）
   // ------------------------------------------------------------------------
   const artistsGrid = document.getElementById("artists-grid");
   const artistFilters = document.getElementById("artist-filters");
@@ -187,7 +187,7 @@ document.addEventListener("DOMContentLoaded", () => {
       : ARTISTS_DATA.filter((a) => a.type === filter);
 
     artistsGrid.innerHTML = list.map((artist) => `
-      <article class="artist-card" data-artist-id="${artist.id}">
+      <article class="artist-card" data-artist-id="${artist.id}" style="--artist-accent: ${artist.accentHex};">
         <div class="artist-visual">
           <span class="artist-type-pill">${artist.type}</span>
           <div class="artist-collage">
@@ -270,6 +270,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 7. 詳細モーダル（アーティスト & ニュース）
   // ------------------------------------------------------------------------
   const modal = document.getElementById("detail-modal");
+  const modalDialog = modal.querySelector(".modal-dialog");
   const modalBody = document.getElementById("modal-body");
   const modalCloseBtn = document.getElementById("modal-close");
 
@@ -278,7 +279,7 @@ document.addEventListener("DOMContentLoaded", () => {
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
-    modal.querySelector(".modal-dialog").scrollTop = 0;
+    modalDialog.scrollTop = 0;
   }
 
   function closeModal() {
@@ -299,13 +300,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const artist = ARTISTS_DATA.find((a) => a.id === artistId);
     if (!artist) return;
 
+    modalDialog.style.setProperty("--modal-accent", artist.accentHex);
     const isSolo = artist.members.length === 1;
 
     const membersHTML = artist.members.map((m) => {
       const { eng, kana } = parseMemberName(m.name);
       const imgSrc = getMemberImage(m.name);
       return `
-        <div class="member-card">
+        <div class="member-card" style="--member-accent: ${m.colorHex};">
           <div class="member-photo-wrap">
             <img src="${imgSrc}" alt="${m.name}" loading="lazy" onerror="this.style.display='none'" />
           </div>
@@ -368,6 +370,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function openNewsModal(newsId) {
+    modalDialog.style.removeProperty("--modal-accent");
     const item = NEWS_DATA.find((n) => n.id === newsId);
     if (!item) return;
 
