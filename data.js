@@ -133,7 +133,7 @@ const ARTISTS_DATA = [
     hangul: "어셈블",
     period: "2025年 - 現在",
     colorName: "ブラック",
-    accentHex: "#ffffff",
+    accentHex: "#000000",
     image: "",
     origin: "「集結する（Assemble）」を意味し、それぞれのルーツを飛び出して集うアベンジャーズ・チームを象徴する。",
     concept: "「ヴィラン戦士」「サイバーパンク」「攻撃的ガールクラッシュ」。年に一度、それぞれのルーツを飛び出して集結する連合プロジェクトチーム。",
