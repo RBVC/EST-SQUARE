@@ -97,7 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ------------------------------------------------------------------------
-  // 3. HOME ヒーロースライダー（2段モザイク背景）
+  // 3. HOME ヒーロースライダー
   // ------------------------------------------------------------------------
   const heroSlider = document.getElementById("hero-slider");
   const heroDots = document.getElementById("hero-dots");
@@ -176,7 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ------------------------------------------------------------------------
-  // 5. ARTISTS 一覧 & フィルター（グループカラー枠＆2段モザイク表示）
+  // 5. ARTISTS 一覧 & フィルター（グループカラー反映カード）
   // ------------------------------------------------------------------------
   const artistsGrid = document.getElementById("artists-grid");
   const artistFilters = document.getElementById("artist-filters");
@@ -187,7 +187,7 @@ document.addEventListener("DOMContentLoaded", () => {
       : ARTISTS_DATA.filter((a) => a.type === filter);
 
     artistsGrid.innerHTML = list.map((artist) => `
-      <article class="artist-card" data-artist-id="${artist.id}" style="--artist-accent: ${artist.accentHex};">
+      <article class="artist-card" data-artist-id="${artist.id}" style="--artist-color: ${artist.accentHex};">
         <div class="artist-visual">
           <span class="artist-type-pill">${artist.type}</span>
           <div class="artist-collage">
@@ -267,14 +267,15 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ------------------------------------------------------------------------
-  // 7. 詳細モーダル（アーティスト & ニュース）
+  // 7. 詳細モーダル（グループ＆メンバーカラー動的テーマ適用）
   // ------------------------------------------------------------------------
   const modal = document.getElementById("detail-modal");
   const modalDialog = modal.querySelector(".modal-dialog");
   const modalBody = document.getElementById("modal-body");
   const modalCloseBtn = document.getElementById("modal-close");
 
-  function openModal(html) {
+  function openModal(html, accentHex = "#ffffff") {
+    modalDialog.style.setProperty("--modal-accent", accentHex);
     modalBody.innerHTML = html;
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
@@ -300,14 +301,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const artist = ARTISTS_DATA.find((a) => a.id === artistId);
     if (!artist) return;
 
-    modalDialog.style.setProperty("--modal-accent", artist.accentHex);
     const isSolo = artist.members.length === 1;
 
     const membersHTML = artist.members.map((m) => {
       const { eng, kana } = parseMemberName(m.name);
       const imgSrc = getMemberImage(m.name);
       return `
-        <div class="member-card" style="--member-accent: ${m.colorHex};">
+        <div class="member-card" style="--member-color: ${m.colorHex};">
           <div class="member-photo-wrap">
             <img src="${imgSrc}" alt="${m.name}" loading="lazy" onerror="this.style.display='none'" />
           </div>
@@ -366,11 +366,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
       <h3 class="modal-section-title">BIOGRAPHY &amp; HISTORY</h3>
       <div class="history-box-list">${historyHTML}</div>
-    `);
+    `, artist.accentHex);
   }
 
   function openNewsModal(newsId) {
-    modalDialog.style.removeProperty("--modal-accent");
     const item = NEWS_DATA.find((n) => n.id === newsId);
     if (!item) return;
 
@@ -383,7 +382,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <h2 style="font-size: 24px; font-weight: 700; line-height: 1.4; margin-bottom: 24px;">${item.title}</h2>
         <div style="font-size: 14.5px; color: #e9e6e2; line-height: 1.9; white-space: pre-line;">${item.body}</div>
       </div>
-    `);
+    `, "#ffffff");
   }
 
   // 初期レンダリング実行
