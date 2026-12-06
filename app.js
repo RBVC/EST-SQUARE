@@ -9,11 +9,31 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileMenu = document.getElementById("mobile-menu");
 
   // ------------------------------------------------------------------------
-  // ヘルパー：メンバー名（例: "JIHO（ジホ）"）から ./image/jiho.png を生成
+  // ヘルパー：メンバー名から画像パス生成 & 2段モザイクHTML生成
   // ------------------------------------------------------------------------
   function getMemberImage(memberName) {
     const engName = memberName.split("（")[0].trim().toLowerCase();
     return `./image/${engName}.png`;
+  }
+
+  function buildCollageHTML(members) {
+    const count = members.length;
+    const imgTag = (m) =>
+      `<img src="${getMemberImage(m.name)}" alt="${m.name}" loading="lazy" onerror="this.style.display='none'" />`;
+
+    if (count === 1) {
+      return `<div class="collage-row is-solo">${imgTag(members[0])}</div>`;
+    }
+
+    // 4人→2+2, 5人→3+2, 6人→3+3, 7人→4+3 の2段モザイク
+    const topCount = Math.ceil(count / 2);
+    const topMembers = members.slice(0, topCount);
+    const bottomMembers = members.slice(topCount);
+
+    return `
+      <div class="collage-row">${topMembers.map(imgTag).join("")}</div>
+      <div class="collage-row">${bottomMembers.map(imgTag).join("")}</div>
+    `;
   }
 
   // ------------------------------------------------------------------------
@@ -70,7 +90,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ------------------------------------------------------------------------
-  // 3. HOME ヒーロースライダー（背景に全員のアー写を表示）
+  // 3. HOME ヒーロースライダー（2段モザイク背景）
   // ------------------------------------------------------------------------
   const heroSlider = document.getElementById("hero-slider");
   const heroDots = document.getElementById("hero-dots");
@@ -78,29 +98,23 @@ document.addEventListener("DOMContentLoaded", () => {
   let slideInterval = null;
 
   function renderHeroSlider() {
-    heroSlider.innerHTML = ARTISTS_DATA.map((artist, idx) => {
-      const photosHTML = artist.members.map((m) => `
-        <img src="${getMemberImage(m.name)}" alt="${m.name}" onerror="this.style.display='none'" />
-      `).join("");
-
-      return `
-        <div class="hero-slide ${idx === 0 ? "active" : ""}" style="--slide-accent: ${artist.accentHex};">
-          <div class="hero-photo-backdrop" style="grid-template-columns: repeat(${artist.members.length}, 1fr);">
-            ${photosHTML}
-          </div>
-          <div class="hero-slide-bg"></div>
-          <div class="hero-slide-content">
-            <span class="hero-tag">${artist.type} / ${artist.period}</span>
-            <h1 class="hero-title">${artist.name}</h1>
-            <p class="hero-hangul">${artist.hangul} &middot; ${artist.reading}</p>
-            <p class="hero-desc">${artist.concept}</p>
-            <button class="tbl-pill-btn hero-detail-trigger" data-artist-id="${artist.id}">
-              <span>DISCOVER</span>
-            </button>
-          </div>
+    heroSlider.innerHTML = ARTISTS_DATA.map((artist, idx) => `
+      <div class="hero-slide ${idx === 0 ? "active" : ""}" style="--slide-accent: ${artist.accentHex};">
+        <div class="hero-photo-backdrop">
+          ${buildCollageHTML(artist.members)}
         </div>
-      `;
-    }).join("");
+        <div class="hero-slide-bg"></div>
+        <div class="hero-slide-content">
+          <span class="hero-tag">${artist.type} / ${artist.period}</span>
+          <h1 class="hero-title">${artist.name}</h1>
+          <p class="hero-hangul">${artist.hangul} &middot; ${artist.reading}</p>
+          <p class="hero-desc">${artist.concept}</p>
+          <button class="tbl-pill-btn hero-detail-trigger" data-artist-id="${artist.id}">
+            <span>DISCOVER</span>
+          </button>
+        </div>
+      </div>
+    `).join("");
 
     heroDots.innerHTML = ARTISTS_DATA.map((_, idx) => `
       <button class="hero-dot ${idx === 0 ? "active" : ""}" data-slide="${idx}" aria-label="Slide ${idx + 1}"></button>
@@ -155,7 +169,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ------------------------------------------------------------------------
-  // 5. ARTISTS 一覧 & フィルター（メンバー個人写真のティザー風コラージュ）
+  // 5. ARTISTS 一覧 & フィルター（2段モザイク表示）
   // ------------------------------------------------------------------------
   const artistsGrid = document.getElementById("artists-grid");
   const artistFilters = document.getElementById("artist-filters");
@@ -165,33 +179,26 @@ document.addEventListener("DOMContentLoaded", () => {
       ? ARTISTS_DATA
       : ARTISTS_DATA.filter((a) => a.type === filter);
 
-    artistsGrid.innerHTML = list.map((artist) => {
-      const isSolo = artist.members.length === 1;
-      const collagePhotos = artist.members.map((m) => `
-        <img src="${getMemberImage(m.name)}" alt="${m.name}" loading="lazy" onerror="this.style.display='none'" />
-      `).join("");
-
-      return `
-        <article class="artist-card" data-artist-id="${artist.id}">
-          <div class="artist-visual">
-            <span class="artist-type-pill">${artist.type}</span>
-            <div class="artist-collage ${isSolo ? "is-solo" : ""}" style="grid-template-columns: repeat(${artist.members.length}, 1fr);">
-              ${collagePhotos}
-            </div>
-            <div class="artist-monogram">${artist.name}</div>
-            <div class="artist-hangul-sub">${artist.hangul}</div>
+    artistsGrid.innerHTML = list.map((artist) => `
+      <article class="artist-card" data-artist-id="${artist.id}">
+        <div class="artist-visual">
+          <span class="artist-type-pill">${artist.type}</span>
+          <div class="artist-collage">
+            ${buildCollageHTML(artist.members)}
           </div>
-          <div class="artist-card-body">
-            <div class="artist-card-meta">
-              <span>${artist.period}</span>
-              <span>${artist.members.length} MEMBER${artist.members.length > 1 ? "S" : ""}</span>
-            </div>
-            <p class="artist-card-concept">${artist.concept}</p>
-            <span class="artist-card-link">VIEW PROFILE &rarr;</span>
+          <div class="artist-monogram">${artist.name}</div>
+          <div class="artist-hangul-sub">${artist.hangul}</div>
+        </div>
+        <div class="artist-card-body">
+          <div class="artist-card-meta">
+            <span>${artist.period}</span>
+            <span>${artist.members.length} MEMBER${artist.members.length > 1 ? "S" : ""}</span>
           </div>
-        </article>
-      `;
-    }).join("");
+          <p class="artist-card-concept">${artist.concept}</p>
+          <span class="artist-card-link">VIEW PROFILE &rarr;</span>
+        </div>
+      </article>
+    `).join("");
 
     artistsGrid.querySelectorAll(".artist-card").forEach((card) => {
       card.addEventListener("click", () => openArtistModal(card.dataset.artistId));
@@ -335,7 +342,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="modal-info-box">
             <strong>GROUP COLOR</strong>
             <span style="display:inline-flex; align-items:center; gap:8px;">
-              <i style="width:12px;height:12px;border-radius:50%;background:${artist.accentHex};border:1px solid rgba(255,255,255,0.4);display:inline-block;"></i>
+              <i style="width:12px;height:12px;border-radius:50%;background:${artist.accentHex};border:1px solid rgba(255,255,255,0.7);display:inline-block;"></i>
               ${artist.colorName}
             </span>
           </div>
