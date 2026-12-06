@@ -105,8 +105,8 @@ const ARTISTS_DATA = [
     reading: "アッセンブル",
     hangul: "어셈블",
     period: "2025 - PRESENT",
-    colorName: "オブシディアンブラック",
-    accentHex: "#0A0A0A",
+    colorName: "ホワイト",
+    accentHex: "#FFFFFF",
     image: "",
     origin: "「集結（Assemble）」を語源とし、それぞれの活動領域を越えて一つに交わる特別プロジェクトを象徴する。",
     concept: "サイバーパンクとダーク・ヒロイズムを掲げるスペシャルユニット。異なるルーツを持つ7名の表現者が年に一度集結し、既存の枠組みを更新する先鋭的なステージを提示する。",
@@ -119,8 +119,8 @@ const ARTISTS_DATA = [
         birth: "1997.02.11",
         origin: "韓国",
         height: "168cm",
-        colorName: "パールホワイト",
-        colorHex: "#F4F4F5",
+        colorName: "アイボリー",
+        colorHex: "#F3EAD8",
         position: "MAIN VOCAL",
         bio: "圧倒的な声量と繊細な表現力を兼ね備え、ユニットのサウンドの軸を担うメインボーカル。ソロ活動で培った確固たる存在感で、7名の中心として揺るぎないカリスマ性を放つ。"
       },
@@ -170,7 +170,7 @@ const ARTISTS_DATA = [
         origin: "日本",
         height: "167cm",
         colorName: "エスプレッソブラウン",
-        colorHex: "#78350F",
+        colorHex: "#9A5B25",
         position: "MAIN RAPPER",
         bio: "重厚かつ攻撃的なラップデリバリーで、楽曲のダイナミズムを切り拓くメインラッパー。ストリートで培った圧倒的な身体能力とリズム感を武器に、ステージに強烈な推進力を生み出す。"
       },
@@ -213,7 +213,7 @@ const ARTISTS_DATA = [
         origin: "日本",
         height: "167cm",
         colorName: "エスプレッソブラウン",
-        colorHex: "#78350F",
+        colorHex: "#9A5B25",
         position: "LEADER / MAIN RAPPER",
         bio: "ストリートダンスとヒップホップをルーツに持つGROVVLのリーダー。鋭利で力強いラップパフォーマンスにより、グループが掲げる音楽性の先陣を切る。"
       },
@@ -253,7 +253,7 @@ const ARTISTS_DATA = [
         origin: "韓国",
         height: "172cm",
         colorName: "フォレストグリーン",
-        colorHex: "#14532D",
+        colorHex: "#1B7A43",
         position: "MAIN RAPPER",
         bio: "トレンディでクールなラップフロウと端正なビジュアルを併せ持つ最年少メンバー。シックでエッジの効いた佇まいが、GROVVLのスタイリッシュな側面を際立たせる。"
       }
@@ -317,7 +317,7 @@ const ARTISTS_DATA = [
         origin: "日本",
         height: "183cm",
         colorName: "ディープバイオレット",
-        colorHex: "#4C1D95",
+        colorHex: "#7E22CE",
         position: "MAIN RAPPER / LEAD DANCER",
         bio: "深みのある低音ラップとシャープでキレのあるダンスを武器とする最年少メンバー。ダークで洗練された音色が、グループの神秘的な楽曲に鋭い輪郭を与える。"
       }
@@ -461,8 +461,8 @@ const ARTISTS_DATA = [
         birth: "2001.04.17",
         origin: "韓国",
         height: "164cm",
-        colorName: "チャコールブラック",
-        colorHex: "#1E1B18",
+        colorName: "チャコールグレー",
+        colorHex: "#52525B",
         position: "MAIN RAPPER",
         bio: "重みと凄みを感じさせるディープな低音ラップを操るメインラッパー。クールで揺るぎない存在感により、ゴシック調の重厚なトラックをさらに深く沈み込ませる。"
       },
@@ -482,7 +482,7 @@ const ARTISTS_DATA = [
         origin: "日本",
         height: "165cm",
         colorName: "ミッドナイトブルー",
-        colorHex: "#1E3A8A",
+        colorHex: "#2447B2",
         position: "SUB VOCAL / SUB RAPPER",
         bio: "緻密な表情演技と緩急あるパフォーマンスに定評があるオールラウンダー。無垢な愛らしさから冷徹な眼差しまで自在に操り、ステージに鮮烈なコントラストを描く。"
       },
@@ -527,7 +527,7 @@ const ARTISTS_DATA = [
         origin: "韓国",
         height: "175cm",
         colorName: "ロイヤルブルー",
-        colorHex: "#2563EB",
+        colorHex: "#3B82F6",
         position: "MAIN VOCAL",
         bio: "圧倒的な声量と誠実で包容力のある歌声で楽曲の軸を支えるメインボーカル。創設期から積み上げた揺るぎない実力により、グループのサウンドに絶対的な安定感をもたらす。"
       },
@@ -536,8 +536,8 @@ const ARTISTS_DATA = [
         birth: "1997.10.03",
         origin: "韓国",
         height: "179cm",
-        colorName: "プラチナシルバー",
-        colorHex: "#CBD5E1",
+        colorName: "シルバー",
+        colorHex: "#C0C6CE",
         position: "LEADER / LEAD VOCAL / LEAD RAPPER",
         bio: "グループのリーダーであり、地下スタジオを拠点に楽曲制作を統括するプロデューサー。メロウなボーカルから鋭いラップまで自在に操り、EST SQUAREの音楽的アイデンティティを牽引する。"
       },
@@ -547,7 +547,7 @@ const ARTISTS_DATA = [
         origin: "韓国",
         height: "175cm",
         colorName: "ディープインディゴ",
-        colorHex: "#6D28D9",
+        colorHex: "#4F46E5",
         position: "MAIN DANCER / LEAD VOCAL",
         bio: "強靭な体幹から繰り出されるしなやかかつ力強いダンスが武器のセンター。ステージに立った瞬間に空気を一変させる憑依的なパフォーマンスで、観る者を圧倒する。"
       },
@@ -587,8 +587,8 @@ const ARTISTS_DATA = [
     reading: "ナリ",
     hangul: "백나리",
     period: "2021 - PRESENT",
-    colorName: "ピュアホワイト",
-    accentHex: "#F8FAFC",
+    colorName: "アイボリー",
+    accentHex: "#F3EAD8",
     image: "",
     origin: "2012年入所の創設期メンバー。グループ活動を経て2021年にソロアーティストとして新たなキャリアをスタートさせた。",
     concept: "繊細な叙情性と孤高のカリスマを併せ持つソロアーティスト。圧倒的な歌唱表現により、EST SQUAREの音楽的象徴として独自の領域を築いている。",
@@ -601,8 +601,8 @@ const ARTISTS_DATA = [
         birth: "1997.02.11",
         origin: "韓国",
         height: "168cm",
-        colorName: "パールホワイト",
-        colorHex: "#F4F4F5",
+        colorName: "アイボリー",
+        colorHex: "#F3EAD8",
         position: "SOLO ARTIST / MAIN VOCAL",
         bio: "繊細なブレスから圧倒的なロングトーンまで自在に操るEST SQUAREの代表ボーカリスト。創設期からのキャリアとグループ活動を経てソロとして覚醒し、韓国音楽シーンに確かな足跡を刻み続けている。"
       }
