@@ -1415,3 +1415,31 @@ a {
   line-height: 1.3;
   margin-bottom: 4px;
 }
+/* グループ・メンバーカラー連動の枠線＆ホバーグロー演出 */
+.artist-card {
+  border-color: color-mix(in srgb, var(--artist-accent, #ffffff) 42%, rgba(255, 255, 255, 0.16));
+}
+
+.artist-card:hover {
+  border-color: var(--artist-accent, #ffffff);
+  box-shadow: 0 12px 32px -8px color-mix(in srgb, var(--artist-accent, #ffffff) 38%, transparent);
+}
+
+.modal-dialog {
+  border-color: color-mix(in srgb, var(--modal-accent, #ffffff) 55%, rgba(255, 255, 255, 0.25));
+}
+
+.member-card {
+  border: 1.5px solid color-mix(in srgb, var(--member-accent, #ffffff) 62%, rgba(255, 255, 255, 0.15));
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.member-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--member-accent, #ffffff);
+  box-shadow: 0 10px 26px -6px color-mix(in srgb, var(--member-accent, #ffffff) 40%, transparent);
+}
+
+.member-photo-wrap {
+  border-bottom-color: color-mix(in srgb, var(--member-accent, #ffffff) 38%, rgba(255, 255, 255, 0.1));
+}
