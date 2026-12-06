@@ -9,11 +9,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileMenu = document.getElementById("mobile-menu");
 
   // ------------------------------------------------------------------------
-  // ヘルパー：メンバー名から画像パス生成 & 2段モザイクHTML生成
+  // ヘルパー：メンバー名の英字/カタカナ分割、画像パス生成、2段モザイク生成
   // ------------------------------------------------------------------------
+  function parseMemberName(fullName) {
+    const match = fullName.match(/^([^（]+)（([^）]+)）$/);
+    if (match) {
+      return { eng: match[1].trim(), kana: match[2].trim() };
+    }
+    return { eng: fullName, kana: "" };
+  }
+
   function getMemberImage(memberName) {
-    const engName = memberName.split("（")[0].trim().toLowerCase();
-    return `./image/${engName}.png`;
+    const { eng } = parseMemberName(memberName);
+    return `./image/${eng.toLowerCase()}.png`;
   }
 
   function buildCollageHTML(members) {
@@ -25,7 +33,6 @@ document.addEventListener("DOMContentLoaded", () => {
       return `<div class="collage-row is-solo">${imgTag(members[0])}</div>`;
     }
 
-    // 4人→2+2, 5人→3+2, 6人→3+3, 7人→4+3 の2段モザイク
     const topCount = Math.ceil(count / 2);
     const topMembers = members.slice(0, topCount);
     const bottomMembers = members.slice(topCount);
@@ -295,7 +302,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const isSolo = artist.members.length === 1;
 
     const membersHTML = artist.members.map((m) => {
-      const dotColor = COLOR_MAP[m.color] || "#ffffff";
+      const { eng, kana } = parseMemberName(m.name);
       const imgSrc = getMemberImage(m.name);
       return `
         <div class="member-card">
@@ -304,9 +311,12 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
           <div class="member-info">
             <div class="member-top">
-              <span class="member-name">${m.name}</span>
-              <span class="member-color-dot"><i style="background:${dotColor};"></i>${m.color}</span>
+              <span class="member-name">${eng}</span>
+              <span class="member-color-dot" title="${m.colorHex}">
+                <i style="background:${m.colorHex};"></i>${m.colorName}
+              </span>
             </div>
+            ${kana ? `<div class="member-kana">${kana}</div>` : ""}
             <div class="member-sub">${m.birth} &middot; ${m.origin} &middot; ${m.height}</div>
             <div class="member-pos">${m.position}</div>
             <p class="member-bio">${m.bio}</p>
@@ -343,7 +353,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <strong>GROUP COLOR</strong>
             <span style="display:inline-flex; align-items:center; gap:8px;">
               <i style="width:12px;height:12px;border-radius:50%;background:${artist.accentHex};border:1px solid rgba(255,255,255,0.7);display:inline-block;"></i>
-              ${artist.colorName}
+              ${artist.colorName} <small style="color:#9a9a9a; font-family:var(--font-eng);">${artist.accentHex}</small>
             </span>
           </div>
         </div>
