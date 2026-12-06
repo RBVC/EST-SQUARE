@@ -199,7 +199,6 @@ a {
   border-color: #fff;
 }
 
-/* ハンバーガーボタン（スマホ用） */
 .hamburger-btn {
   display: none;
   flex-direction: column;
@@ -228,7 +227,6 @@ a {
   transform: translateY(-6.5px) rotate(-45deg);
 }
 
-/* モバイルドロワー */
 .mobile-menu {
   position: fixed;
   inset: 0;
@@ -417,6 +415,29 @@ a {
 }
 
 /* ==========================================================================
+   2-ROW MOSAIC COLLAGE (共通コンポーネント)
+   ========================================================================== */
+.collage-row {
+  flex: 1;
+  display: flex;
+  gap: 2px;
+  min-height: 0;
+}
+
+.collage-row img {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.collage-row.is-solo img {
+  object-position: center 15%;
+}
+
+/* ==========================================================================
    HOME PAGE & HERO PHOTO COLLAGE
    ========================================================================== */
 .hero-section {
@@ -456,17 +477,13 @@ a {
 .hero-photo-backdrop {
   position: absolute;
   inset: 0;
-  display: grid;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: #000;
   z-index: 0;
-  opacity: 0.38;
+  opacity: 0.4;
   filter: grayscale(35%) contrast(1.08);
-}
-
-.hero-photo-backdrop img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
 }
 
 .hero-slide-bg {
@@ -795,7 +812,7 @@ a {
 }
 
 /* ==========================================================================
-   FILTER BAR & ARTISTS GRID (Member Photo Collage!)
+   FILTER BAR & ARTISTS GRID (2-Row Member Photo Mosaic)
    ========================================================================== */
 .filter-bar {
   display: flex;
@@ -851,83 +868,70 @@ a {
 }
 
 .artist-visual {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 6 / 5;
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
-  padding: 20px;
+  padding: 16px;
   background: #080808;
   border-bottom: 1px solid var(--border-subtle);
   overflow: hidden;
 }
 
-/* メンバー全員の個人写真を横に並べたティザー風コラージュ */
 .artist-collage {
   position: absolute;
   inset: 0;
-  display: grid;
-  gap: 1px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   background: #000;
   transition: transform 0.6s ease, filter 0.4s ease;
-  filter: brightness(0.76) contrast(1.05);
+  filter: brightness(0.8) contrast(1.05);
 }
 
 .artist-card:hover .artist-collage {
-  transform: scale(1.05);
-  filter: brightness(0.95) contrast(1.08);
+  transform: scale(1.04);
+  filter: brightness(0.96) contrast(1.08);
 }
 
-.artist-collage img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-}
-
-/* ソロ（1名）の場合は正方形写真をバランスよく表示 */
-.artist-collage.is-solo img {
-  object-position: center 15%;
-}
-
-/* 文字を読みやすくする下部の暗めグラデーション */
 .artist-visual::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(0, 0, 0, 0.92) 0%,
-    rgba(0, 0, 0, 0.35) 52%,
-    rgba(0, 0, 0, 0.25) 100%
+    rgba(0, 0, 0, 0.94) 0%,
+    rgba(0, 0, 0, 0.35) 38%,
+    rgba(0, 0, 0, 0.12) 100%
   );
   z-index: 1;
 }
 
 .artist-monogram {
   font-family: var(--font-eng);
-  font-size: 34px;
+  font-size: 32px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-align: center;
   z-index: 2;
   line-height: 1;
-  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.95);
 }
 
 .artist-hangul-sub {
   font-size: 12px;
   color: var(--text-offwhite);
   letter-spacing: 0.2em;
-  margin-top: 6px;
+  margin-top: 5px;
   z-index: 2;
 }
 
 .artist-type-pill {
   position: absolute;
-  top: 14px;
-  left: 14px;
+  top: 12px;
+  left: 12px;
   font-family: var(--font-eng);
   font-size: 11px;
   font-weight: 700;
@@ -1154,7 +1158,6 @@ a {
   margin: 28px 0 18px;
 }
 
-/* メンバー一覧（正方形アー写を活かす3列グリッド） */
 .members-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1230,7 +1233,7 @@ a {
   height: 10px;
   border-radius: 50%;
   display: inline-block;
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.55);
 }
 
 .member-sub {
