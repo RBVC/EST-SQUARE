@@ -2,33 +2,6 @@
    EST SQUARE - Official Database (Artists, History, News)
    ========================================================================== */
 
-// カラー名 → 表示用CSSカラーコード変換
-const COLOR_MAP = {
-  "ブルー": "#3b82f6",
-  "ホワイト": "#f8fafc",
-  "パープル": "#a855f7",
-  "ピンク": "#ec4899",
-  "ライトブルー": "#7dd3fc",
-  "アイスブルー": "#bae6fd",
-  "グリーン": "#22c55e",
-  "ブラック": "#000000",
-  "イエロー": "#eab308",
-  "オレンジ": "#f97316",
-  "ストロベリー": "#fb7185",
-  "グレープ": "#9333ea",
-  "ピーチ": "#fda4af",
-  "メロン": "#4ade80",
-  "レモン": "#facc15",
-  "アクア": "#06b6d4",
-  "バイオレット": "#8b5cf6",
-  "ブラウン": "#92400e",
-  "ラベンダー": "#c4b5fd",
-  "マゼンタ": "#d946ef",
-  "ダークグリーン": "#15803d",
-  "レッド": "#ef4444",
-  "グレー": "#94a3b8"
-};
-
 // アーティスト部門 沿革（2012 - 2025）
 const HISTORY_DATA = [
   {
@@ -132,8 +105,8 @@ const ARTISTS_DATA = [
     reading: "アッセンブル",
     hangul: "어셈블",
     period: "2025 - PRESENT",
-    colorName: "ブラック",
-    accentHex: "#000000",
+    colorName: "オブシディアンブラック",
+    accentHex: "#0A0A0A",
     image: "",
     origin: "「集結（Assemble）」を語源とし、それぞれの活動領域を越えて一つに交わる特別プロジェクトを象徴する。",
     concept: "サイバーパンクとダーク・ヒロイズムを掲げるスペシャルユニット。異なるルーツを持つ7名の表現者が年に一度集結し、既存の枠組みを更新する先鋭的なステージを提示する。",
@@ -146,7 +119,8 @@ const ARTISTS_DATA = [
         birth: "1997.02.11",
         origin: "韓国",
         height: "168cm",
-        color: "ホワイト",
+        colorName: "パールホワイト",
+        colorHex: "#F4F4F5",
         position: "MAIN VOCAL",
         bio: "圧倒的な声量と繊細な表現力を兼ね備え、ユニットのサウンドの軸を担うメインボーカル。ソロ活動で培った確固たる存在感で、7名の中心として揺るぎないカリスマ性を放つ。"
       },
@@ -155,7 +129,8 @@ const ARTISTS_DATA = [
         birth: "1998.03.19",
         origin: "日本",
         height: "163cm",
-        color: "レッド",
+        colorName: "ストロベリーレッド",
+        colorHex: "#E11D48",
         position: "LEAD VOCAL",
         bio: "透明感のある歌声と洗練されたビジュアルで、ステージの視覚的魅力を牽引するリードボーカル。多彩なキャリアに裏打ちされた表現力により、楽曲の表情に豊かな彩りを添える。"
       },
@@ -164,7 +139,8 @@ const ARTISTS_DATA = [
         birth: "2000.01.06",
         origin: "韓国",
         height: "161cm",
-        color: "ピンク",
+        colorName: "ダスティローズ",
+        colorHex: "#F472B6",
         position: "LEADER / LEAD VOCAL",
         bio: "多言語を操る高い発信力と冷静な判断力で、混成ユニットを一つにまとめるリーダー。安定感のあるボーカルワークと包容力のある姿勢で、グループの精神的支柱を務める。"
       },
@@ -173,7 +149,8 @@ const ARTISTS_DATA = [
         birth: "2000.04.11",
         origin: "韓国",
         height: "168cm",
-        color: "アイスブルー",
+        colorName: "アイスブルー",
+        colorHex: "#BAE6FD",
         position: "MAIN DANCER",
         bio: "鋭利で緻密なダンススキルと近未来的な佇まいで、パフォーマンスのセンターを担うメインダンサー。一糸乱れぬムーブと確かな存在感により、ステージの緊張感を極限まで高める。"
       },
@@ -182,7 +159,8 @@ const ARTISTS_DATA = [
         birth: "2000.10.30",
         origin: "日本・韓国",
         height: "166cm",
-        color: "パープル",
+        colorName: "グレープパープル",
+        colorHex: "#9333EA",
         position: "LEAD RAPPER / SUB VOCAL",
         bio: "バイリンガルとしての言語適性と知性あふれるラップフロウで、楽曲に独自の奥行きを与えるラッパー。冷静な観察眼と柔軟な対応力により、グループ全体のバランスを巧みに支える。"
       },
@@ -191,7 +169,8 @@ const ARTISTS_DATA = [
         birth: "2002.08.10",
         origin: "日本",
         height: "167cm",
-        color: "ブラウン",
+        colorName: "エスプレッソブラウン",
+        colorHex: "#78350F",
         position: "MAIN RAPPER",
         bio: "重厚かつ攻撃的なラップデリバリーで、楽曲のダイナミズムを切り拓くメインラッパー。ストリートで培った圧倒的な身体能力とリズム感を武器に、ステージに強烈な推進力を生み出す。"
       },
@@ -200,7 +179,8 @@ const ARTISTS_DATA = [
         birth: "2007.04.11",
         origin: "韓国",
         height: "161cm",
-        color: "イエロー",
+        colorName: "アシッドライム",
+        colorHex: "#A3E635",
         position: "MAIN DANCER",
         bio: "ボーカル、ダンス、ラップのすべてを高次元で体現する新世代のオールラウンダー。若きパフォーマーならではの爆発的なエネルギーで、最前線からグループの勢いを加速させる。"
       }
@@ -218,8 +198,8 @@ const ARTISTS_DATA = [
     reading: "グラウル",
     hangul: "그라울",
     period: "2024 - PRESENT",
-    colorName: "グレー",
-    accentHex: "#94a3b8",
+    colorName: "アーバンスレート",
+    accentHex: "#64748B",
     image: "",
     origin: "情熱的な咆哮を意味する「Growl」と、グループを象徴する記号「VV」を掛け合わせた造語。",
     concept: "本格派ヒップホップとハイレベルなパフォーマンスに特化した5人組ガールズグループ。野心と情熱を剥き出しにしたアグレッシブかつ洗練された音楽性を追求する。",
@@ -232,7 +212,8 @@ const ARTISTS_DATA = [
         birth: "2002.08.10",
         origin: "日本",
         height: "167cm",
-        color: "ブラウン",
+        colorName: "エスプレッソブラウン",
+        colorHex: "#78350F",
         position: "LEADER / MAIN RAPPER",
         bio: "ストリートダンスとヒップホップをルーツに持つGROVVLのリーダー。鋭利で力強いラップパフォーマンスにより、グループが掲げる音楽性の先陣を切る。"
       },
@@ -241,7 +222,8 @@ const ARTISTS_DATA = [
         birth: "2004.03.20",
         origin: "韓国",
         height: "154cm",
-        color: "ラベンダー",
+        colorName: "スモーキーラベンダー",
+        colorHex: "#C4B5FD",
         position: "MAIN VOCAL",
         bio: "正統派R&Bに根ざしたソウルフルな歌声と豊かな声量を持つメインボーカル。品格ある佇まいと芯の通ったハイトーンで、重厚なサウンドの核を支える。"
       },
@@ -250,7 +232,8 @@ const ARTISTS_DATA = [
         birth: "2004.07.27",
         origin: "フランス",
         height: "158cm",
-        color: "マゼンタ",
+        colorName: "エレクトリックマゼンタ",
+        colorHex: "#D946EF",
         position: "LEAD VOCAL / SUB RAPPER",
         bio: "モデル部門出身の洗練されたスタイルと華やかな歌声が際立つパフォーマー。フランスと韓国のルーツが生む優雅な存在感で、グループの世界観に独自の品格をもたらす。"
       },
@@ -259,7 +242,8 @@ const ARTISTS_DATA = [
         birth: "2007.04.11",
         origin: "韓国",
         height: "161cm",
-        color: "イエロー",
+        colorName: "アシッドライム",
+        colorHex: "#A3E635",
         position: "MAIN DANCER",
         bio: "高い身体能力と精密な表現管理でステージを牽引するセンター。ダンス、歌唱、ラップの全領域を自在に行き来し、グループのパフォーマンス基準を体現する。"
       },
@@ -268,7 +252,8 @@ const ARTISTS_DATA = [
         birth: "2007.08.15",
         origin: "韓国",
         height: "172cm",
-        color: "ダークグリーン",
+        colorName: "フォレストグリーン",
+        colorHex: "#14532D",
         position: "MAIN RAPPER",
         bio: "トレンディでクールなラップフロウと端正なビジュアルを併せ持つ最年少メンバー。シックでエッジの効いた佇まいが、GROVVLのスタイリッシュな側面を際立たせる。"
       }
@@ -287,8 +272,8 @@ const ARTISTS_DATA = [
     reading: "ノクターン",
     hangul: "녹턴",
     period: "2022 - PRESENT",
-    colorName: "グリーン",
-    accentHex: "#2ec4b6",
+    colorName: "ノクターンジェイド",
+    accentHex: "#0F766E",
     image: "",
     origin: "心を揺さぶる「Knock」、時代を転換する「Turn」、夜想曲を意味する「Nocturne」を掛け合わせた造語。",
     concept: "オリエンタルな美学と夜想曲のような神秘性を融合させた4人組ボーイズグループ。流艶で洗練されたビジュアルと叙情的なサウンドを届ける。",
@@ -301,7 +286,8 @@ const ARTISTS_DATA = [
         birth: "2000.06.06",
         origin: "韓国",
         height: "178cm",
-        color: "アクア",
+        colorName: "アクアターコイズ",
+        colorHex: "#2DD4BF",
         position: "MAIN VOCAL",
         bio: "澄み渡るハイトーンボイスと圧倒的な歌唱力で楽曲を支配するメインボーカル。グループ最年長としての深い音楽的理解により、KNOCKTURNの叙情性を支える。"
       },
@@ -310,7 +296,8 @@ const ARTISTS_DATA = [
         birth: "2000.12.28",
         origin: "台湾",
         height: "174cm",
-        color: "オレンジ",
+        colorName: "テラコッタ",
+        colorHex: "#D95D39",
         position: "MAIN DANCER / SUB VOCAL",
         bio: "伝統舞踊をベースにしたしなやかで流麗なダンスが持ち味のセンター。指先まで神経の行き届いた妖艶な表現力により、ステージに唯一無二の美的空間を創り出す。"
       },
@@ -319,7 +306,8 @@ const ARTISTS_DATA = [
         birth: "2002.08.14",
         origin: "フランス",
         height: "183cm",
-        color: "イエロー",
+        colorName: "シャンパンゴールド",
+        colorHex: "#EAB308",
         position: "LEAD VOCAL",
         bio: "3カ国語を操る知性と彫刻のように端正なビジュアルを備えたリードボーカル。モデル部門出身の豊かな表現力を活かし、グループの気品ある世界観を体現する。"
       },
@@ -328,7 +316,8 @@ const ARTISTS_DATA = [
         birth: "2005.12.09",
         origin: "日本",
         height: "183cm",
-        color: "バイオレット",
+        colorName: "ディープバイオレット",
+        colorHex: "#4C1D95",
         position: "MAIN RAPPER / LEAD DANCER",
         bio: "深みのある低音ラップとシャープでキレのあるダンスを武器とする最年少メンバー。ダークで洗練された音色が、グループの神秘的な楽曲に鋭い輪郭を与える。"
       }
@@ -346,8 +335,8 @@ const ARTISTS_DATA = [
     reading: "メルティフィズ",
     hangul: "멜티피즈",
     period: "2020 - PRESENT",
-    colorName: "アクア",
-    accentHex: "#00d4ff",
+    colorName: "フィズアクア",
+    accentHex: "#00E5FF",
     image: "",
     origin: "甘美さを意味する「Melty」と、弾ける炭酸を表す「Fizz」を掛け合わせた造語。",
     concept: "「Y2K」と「ティーンフレッシュ」をテーマに掲げる6人組ガールズグループ。とろけるような甘さと弾ける爽快感が同居する、ポップで躍動的なステージを展開する。",
@@ -360,7 +349,8 @@ const ARTISTS_DATA = [
         birth: "1998.03.19",
         origin: "日本",
         height: "163cm",
-        color: "ストロベリー",
+        colorName: "ストロベリーレッド",
+        colorHex: "#E11D48",
         position: "LEAD VOCAL",
         bio: "圧倒的な透明感と気品あふれるビジュアルでグループを牽引するリードボーカル。日韓での豊富な活動経験に裏打ちされた表現力により、楽曲の世界観に洗練された輝きをもたらす。"
       },
@@ -369,7 +359,8 @@ const ARTISTS_DATA = [
         birth: "2000.10.30",
         origin: "日本・韓国",
         height: "166cm",
-        color: "グレープ",
+        colorName: "グレープパープル",
+        colorHex: "#9333EA",
         position: "LEADER / LEAD RAPPER / SUB VOCAL",
         bio: "落ち着いた人柄と確かな統率力で6名をまとめるMeltyFizzのリーダー。日韓のルーツを活かした豊かな言語感覚と安定感のあるラップで、グループの調和を保つ。"
       },
@@ -378,7 +369,8 @@ const ARTISTS_DATA = [
         birth: "2001.10.01",
         origin: "日本",
         height: "158cm",
-        color: "ピーチ",
+        colorName: "ピーチブロッサム",
+        colorHex: "#FDA4AF",
         position: "SUB VOCAL",
         bio: "愛らしく可憐な佇まいと、甘く澄んだ歌声が魅力のサブボーカル。軽やかで親しみやすいパフォーマンスが、グループのフレッシュでポジティブな空気感を引き立てる。"
       },
@@ -387,7 +379,8 @@ const ARTISTS_DATA = [
         birth: "2002.01.26",
         origin: "日本",
         height: "165cm",
-        color: "メロン",
+        colorName: "メロンミント",
+        colorHex: "#4ADE80",
         position: "MAIN RAPPER / LEAD DANCER",
         bio: "深みのある低音ラップと切れ味鋭いダンスでステージを引き締める実力派。ポップなサウンドの中にシャープなエッジを加え、グループの表現の幅を広げている。"
       },
@@ -396,7 +389,8 @@ const ARTISTS_DATA = [
         birth: "2002.10.08",
         origin: "日本",
         height: "157cm",
-        color: "オレンジ",
+        colorName: "マンダリンオレンジ",
+        colorHex: "#FB923C",
         position: "MAIN VOCAL",
         bio: "卓越した声量とダイナミックな歌唱表現を誇る絶対的なメインボーカル。伸びやかで芯のある歌声がサビに圧倒的な説得力を与え、楽曲の完成度を決定づける。"
       },
@@ -405,7 +399,8 @@ const ARTISTS_DATA = [
         birth: "2004.03.12",
         origin: "日本",
         height: "155cm",
-        color: "レモン",
+        colorName: "レモンイエロー",
+        colorHex: "#FDE047",
         position: "MAIN DANCER / SUB VOCAL",
         bio: "躍動感あふれるダイナミックなダンスでパフォーマンスの中核を担うセンター。小柄な体躯を感じさせないエネルギッシュな表現力で、ステージに弾けるような活力を生み出す。"
       }
@@ -422,8 +417,8 @@ const ARTISTS_DATA = [
     reading: "ビビディ",
     hangul: "비비디",
     period: "2018 - PRESENT",
-    colorName: "パープル",
-    accentHex: "#a855f7",
+    colorName: "ミスティックパープル",
+    accentHex: "#7B2CBF",
     image: "",
     origin: "魔法の呪文「ビビディ・バビディ・ブー」の冒頭に由来し、7名が放つ幻想的な魅力を象徴する。",
     concept: "ゴシック・ロックとダークファンタジーを基盤とする7人組ガールズグループ。童話の残酷さや変身をテーマに、ドラマチックで重厚な物語を紡ぎ出す。",
@@ -436,7 +431,8 @@ const ARTISTS_DATA = [
         birth: "2000.01.06",
         origin: "韓国",
         height: "161cm",
-        color: "ピンク",
+        colorName: "ダスティローズ",
+        colorHex: "#F472B6",
         position: "LEADER / LEAD VOCAL",
         bio: "卓越した語学力と揺るぎない責任感でグループを牽引するBiBBiDiのリーダー。精神的な大黒柱としてメンバーを支えながら、端正なボーカルで楽曲の骨格を整える。"
       },
@@ -445,7 +441,8 @@ const ARTISTS_DATA = [
         birth: "2000.04.11",
         origin: "韓国",
         height: "168cm",
-        color: "アイスブルー",
+        colorName: "アイスブルー",
+        colorHex: "#BAE6FD",
         position: "MAIN DANCER",
         bio: "氷の刃のように研ぎ澄まされた超高速ダンスで魅了するパフォーマンスセンター。近未来的かつクールなビジュアルが、グループの幻想的なコンセプトを鋭く際立たせる。"
       },
@@ -454,7 +451,8 @@ const ARTISTS_DATA = [
         birth: "2000.12.29",
         origin: "中国",
         height: "163cm",
-        color: "グリーン",
+        colorName: "エメラルド",
+        colorHex: "#10B981",
         position: "LEAD VOCAL",
         bio: "気品あるドールのような佇まいと圧倒的な透明感を放つビジュアルセンター。優雅で端正なボーカルワークにより、ダークファンタジーの世界観に純粋な美しさを添える。"
       },
@@ -463,7 +461,8 @@ const ARTISTS_DATA = [
         birth: "2001.04.17",
         origin: "韓国",
         height: "164cm",
-        color: "ブラック",
+        colorName: "チャコールブラック",
+        colorHex: "#1E1B18",
         position: "MAIN RAPPER",
         bio: "重みと凄みを感じさせるディープな低音ラップを操るメインラッパー。クールで揺るぎない存在感により、ゴシック調の重厚なトラックをさらに深く沈み込ませる。"
       },
@@ -472,7 +471,8 @@ const ARTISTS_DATA = [
         birth: "2001.10.08",
         origin: "韓国",
         height: "172cm",
-        color: "イエロー",
+        colorName: "アンバーゴールド",
+        colorHex: "#D97706",
         position: "SUB VOCAL",
         bio: "ソウルフルで深みのある音色と豊かな表現力を持つボーカリスト。繊細な感情の機微を捉えた歌唱により、ドラマチックなメロディラインに圧倒的な奥行きを与える。"
       },
@@ -481,7 +481,8 @@ const ARTISTS_DATA = [
         birth: "2002.09.21",
         origin: "日本",
         height: "165cm",
-        color: "ブルー",
+        colorName: "ミッドナイトブルー",
+        colorHex: "#1E3A8A",
         position: "SUB VOCAL / SUB RAPPER",
         bio: "緻密な表情演技と緩急あるパフォーマンスに定評があるオールラウンダー。無垢な愛らしさから冷徹な眼差しまで自在に操り、ステージに鮮烈なコントラストを描く。"
       },
@@ -490,7 +491,8 @@ const ARTISTS_DATA = [
         birth: "2002.10.17",
         origin: "オーストラリア",
         height: "165cm",
-        color: "オレンジ",
+        colorName: "バーミリオン",
+        colorHex: "#EA580C",
         position: "MAIN VOCAL",
         bio: "事務所屈指の広い音域と圧倒的な声量を誇るメインボーカル。クライマックスを貫く力強いハイトーンシャウトにより、グループの音楽的スケールを決定づける。"
       }
@@ -510,8 +512,8 @@ const ARTISTS_DATA = [
     reading: "ズィーライズ",
     hangul: "지라이즈",
     period: "2016 - PRESENT",
-    colorName: "オレンジ",
-    accentHex: "#f97316",
+    colorName: "ブレイズオレンジ",
+    accentHex: "#FF5E1A",
     image: "",
     origin: "情熱を意味する「ZEST」と根源を意味する「RHIZ」を組み合わせた、「すべての情熱の始まり」を意味する造語。",
     concept: "「Neo-Chic & Edge」を掲げる5人組ボーイズグループ。ハイファッションの洗練された美学と、妥協なき攻撃的パフォーマンスの融合によりEST SQUAREの音楽的基盤を築いた。",
@@ -524,7 +526,8 @@ const ARTISTS_DATA = [
         birth: "1997.09.01",
         origin: "韓国",
         height: "175cm",
-        color: "ブルー",
+        colorName: "ロイヤルブルー",
+        colorHex: "#2563EB",
         position: "MAIN VOCAL",
         bio: "圧倒的な声量と誠実で包容力のある歌声で楽曲の軸を支えるメインボーカル。創設期から積み上げた揺るぎない実力により、グループのサウンドに絶対的な安定感をもたらす。"
       },
@@ -533,7 +536,8 @@ const ARTISTS_DATA = [
         birth: "1997.10.03",
         origin: "韓国",
         height: "179cm",
-        color: "ホワイト",
+        colorName: "プラチナシルバー",
+        colorHex: "#CBD5E1",
         position: "LEADER / LEAD VOCAL / LEAD RAPPER",
         bio: "グループのリーダーであり、地下スタジオを拠点に楽曲制作を統括するプロデューサー。メロウなボーカルから鋭いラップまで自在に操り、EST SQUAREの音楽的アイデンティティを牽引する。"
       },
@@ -542,7 +546,8 @@ const ARTISTS_DATA = [
         birth: "1999.07.10",
         origin: "韓国",
         height: "175cm",
-        color: "パープル",
+        colorName: "ディープインディゴ",
+        colorHex: "#6D28D9",
         position: "MAIN DANCER / LEAD VOCAL",
         bio: "強靭な体幹から繰り出されるしなやかかつ力強いダンスが武器のセンター。ステージに立った瞬間に空気を一変させる憑依的なパフォーマンスで、観る者を圧倒する。"
       },
@@ -551,7 +556,8 @@ const ARTISTS_DATA = [
         birth: "1999.08.02",
         origin: "カナダ",
         height: "171cm",
-        color: "ピンク",
+        colorName: "ネオンコーラル",
+        colorHex: "#F43F5E",
         position: "MAIN RAPPER / SUB VOCAL",
         bio: "超高速のトラップラップと重低音フロウを操るメインラッパー。独自のグルーヴ感と緻密なライミングにより、ハイセンスなトラックへ鋭利なアクセントを刻み込む。"
       },
@@ -560,7 +566,8 @@ const ARTISTS_DATA = [
         birth: "2000.01.17",
         origin: "韓国",
         height: "177cm",
-        color: "ライトブルー",
+        colorName: "クリアスカイ",
+        colorHex: "#38BDF8",
         position: "MAIN DANCER / SUB RAPPER",
         bio: "俳優部門出身ならではの豊かな表情演技と気品ある低音ラップが光るビジュアルセンター。高身長を活かしたダイナミックなダンスで、ステージの視覚的完成度を高める。"
       }
@@ -580,8 +587,8 @@ const ARTISTS_DATA = [
     reading: "ナリ",
     hangul: "백나리",
     period: "2021 - PRESENT",
-    colorName: "ホワイト",
-    accentHex: "#f8fafc",
+    colorName: "ピュアホワイト",
+    accentHex: "#F8FAFC",
     image: "",
     origin: "2012年入所の創設期メンバー。グループ活動を経て2021年にソロアーティストとして新たなキャリアをスタートさせた。",
     concept: "繊細な叙情性と孤高のカリスマを併せ持つソロアーティスト。圧倒的な歌唱表現により、EST SQUAREの音楽的象徴として独自の領域を築いている。",
@@ -594,7 +601,8 @@ const ARTISTS_DATA = [
         birth: "1997.02.11",
         origin: "韓国",
         height: "168cm",
-        color: "ホワイト",
+        colorName: "パールホワイト",
+        colorHex: "#F4F4F5",
         position: "SOLO ARTIST / MAIN VOCAL",
         bio: "繊細なブレスから圧倒的なロングトーンまで自在に操るEST SQUAREの代表ボーカリスト。創設期からのキャリアとグループ活動を経てソロとして覚醒し、韓国音楽シーンに確かな足跡を刻み続けている。"
       }
