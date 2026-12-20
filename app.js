@@ -182,7 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ------------------------------------------------------------------------
-  // 4. アーティスト個別ページ（全幅・統一高さバナー）
+  // 4. アーティスト個別ページ（NARIは横長 nari_header.jpg を優先表示）
   // ------------------------------------------------------------------------
   const artistDetailRoot = document.getElementById("artist-detail-root");
 
@@ -195,11 +195,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const nextArtist = ARTISTS_DATA[(index + 1) % ARTISTS_DATA.length];
     const isSolo = artist.members.length === 1;
 
-    const stripHTML = artist.members.map((m) => `
-      <div class="detail-strip-item">
-        <img src="${getMemberImage(m.name)}" alt="${m.name}" onerror="this.style.display='none'" />
-      </div>
-    `).join("");
+    // NARIは横長専用画像 nari_header.jpg を優先（image/profile/, image/, ルート直下を自動探索）
+    let stripHTML = "";
+    if (artist.id === "nari") {
+      const nariFallback = "if(!this.dataset.step){this.dataset.step='1';this.src='./image/nari_header.jpg';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='./nari_header.jpg';}else if(this.dataset.step==='2'){this.dataset.step='3';this.src='./image/profile/nari.png';}else{this.style.display='none';}";
+      stripHTML = `
+        <div class="detail-strip-item">
+          <img src="./image/profile/nari_header.jpg" alt="${artist.name}" onerror="${nariFallback}" />
+        </div>
+      `;
+    } else {
+      stripHTML = artist.members.map((m) => `
+        <div class="detail-strip-item">
+          <img src="${getMemberImage(m.name)}" alt="${m.name}" onerror="this.style.display='none'" />
+        </div>
+      `).join("");
+    }
 
     const membersHTML = artist.members.map((m) => {
       const { eng, kana } = parseMemberName(m.name);
@@ -233,9 +244,9 @@ document.addEventListener("DOMContentLoaded", () => {
     `).join("");
 
     artistDetailRoot.innerHTML = `
-      <!-- 最上部：全幅・縦サイズ統一の横1列メンバーバナー -->
+      <!-- 最上部：全幅・縦サイズ統一バナー -->
       <div class="artist-detail-banner" style="--detail-accent: ${artist.accentHex};">
-        <div class="detail-member-strip ${isSolo ? "is-solo" : ""}" style="grid-template-columns: repeat(${artist.members.length}, 1fr);">
+        <div class="detail-member-strip ${isSolo ? "is-solo" : ""}" style="${isSolo ? "" : `grid-template-columns: repeat(${artist.members.length}, 1fr);`}">
           ${stripHTML}
         </div>
       </div>
