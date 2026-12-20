@@ -1,16 +1,16 @@
 /* ==========================================================================
-   EST SQUARE - Stylesheet (Icon + Transparent Font Logo Edition)
+   EST SQUARE - Stylesheet (#1A1A1A Base & Clean Card Edition)
    ========================================================================== */
 
 :root {
-  --bg-black: #000000;
-  --bg-card: #0e0e0e;
-  --bg-elevated: #161616;
+  --bg-base: #1A1A1A;
+  --bg-card: #222222;
+  --bg-elevated: #282828;
   --text-white: #ffffff;
   --text-offwhite: #e9e6e2;
-  --text-muted: #9a9a9a;
-  --border-subtle: rgba(255, 255, 255, 0.16);
-  --border-strong: rgba(255, 255, 255, 0.75);
+  --text-muted: #a0a0a0;
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.7);
   --font-sans: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-eng: "Roboto Condensed", "Noto Sans JP", sans-serif;
   --header-height: 76px;
@@ -24,7 +24,7 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-black);
+  background-color: var(--bg-base);
   color: var(--text-white);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -34,7 +34,7 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background-color: var(--bg-black);
+  background-color: var(--bg-base);
   overflow-x: hidden;
   line-height: 1.7;
 }
@@ -82,7 +82,7 @@ a {
   right: 0;
   height: var(--header-height);
   z-index: 100;
-  background: rgba(0, 0, 0, 0.8);
+  background: rgba(26, 26, 26, 0.86);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -149,7 +149,7 @@ a {
 }
 
 .header-logo-img {
-  height: 40px;
+  height: 36px;
   width: auto;
   max-width: 200px;
   object-fit: contain;
@@ -185,7 +185,7 @@ a {
 }
 
 .social-link:hover {
-  color: #000;
+  color: #1A1A1A;
   background: #fff;
   border-color: #fff;
 }
@@ -221,7 +221,7 @@ a {
 .mobile-menu {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.96);
+  background: rgba(26, 26, 26, 0.97);
   backdrop-filter: blur(12px);
   z-index: 95;
   display: flex;
@@ -356,7 +356,7 @@ a {
   padding: 0 28px;
   border-radius: 40px;
   background: #fff;
-  color: #111;
+  color: #1A1A1A;
   font-family: var(--font-eng);
   font-size: 16px;
   font-weight: 700;
@@ -406,7 +406,7 @@ a {
 }
 
 /* ==========================================================================
-   HOME PAGE & HERO LOGO / ICON BACKDROP
+   HOME PAGE & HERO SLIDER (Clean Aura + Icon Badge + Font Logo)
    ========================================================================== */
 .hero-section {
   position: relative;
@@ -415,6 +415,7 @@ a {
   max-height: 820px;
   overflow: hidden;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--bg-base);
 }
 
 .hero-slider {
@@ -442,42 +443,12 @@ a {
   pointer-events: auto;
 }
 
-.hero-icon-backdrop {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 0;
-  opacity: 0.24;
-  pointer-events: none;
-}
-
-.hero-icon-backdrop img {
-  max-height: 80%;
-  max-width: 80%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-}
-
-.hero-icon-backdrop.is-solo img {
-  width: 100%;
-  height: 100%;
-  max-height: none;
-  max-width: none;
-  object-fit: cover;
-  object-position: center 20%;
-  filter: grayscale(35%) contrast(1.08);
-}
-
 .hero-slide-bg {
   position: absolute;
   inset: 0;
   z-index: 0;
   background:
-    radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--slide-accent, #ffffff) 26%, transparent) 0%, rgba(0, 0, 0, 0.84) 72%),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.88));
+    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--slide-accent, #ffffff) 22%, transparent) 0%, #1A1A1A 68%);
 }
 
 .hero-slide-content {
@@ -498,37 +469,56 @@ a {
   border: 1px solid color-mix(in srgb, var(--slide-accent, #ffffff) 55%, rgba(255, 255, 255, 0.3));
   border-radius: 999px;
   margin-bottom: 20px;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(26, 26, 26, 0.7);
   color: var(--text-offwhite);
 }
 
+.hero-icon-badge {
+  width: 96px;
+  height: 96px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.hero-icon-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-icon-badge.is-solo img {
+  object-position: center 15%;
+}
+
 .hero-logo-wrap {
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   display: flex;
   justify-content: center;
 }
 
 .hero-logo-img {
-  height: clamp(64px, 11vw, 110px);
+  height: clamp(36px, 6vw, 56px);
   width: auto;
-  max-width: min(460px, 88vw);
+  max-width: min(380px, 84vw);
   object-fit: contain;
-  filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.85));
 }
 
 .hero-title {
   font-family: var(--font-eng);
-  font-size: clamp(48px, 10vw, 96px);
+  font-size: clamp(44px, 8vw, 72px);
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   line-height: 0.95;
-  margin-bottom: 16px;
-  text-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+  margin-bottom: 14px;
 }
 
 .hero-hangul {
-  font-size: 15px;
-  color: var(--text-offwhite);
+  font-size: 14px;
+  color: var(--text-muted);
   letter-spacing: 0.2em;
   margin-bottom: 14px;
 }
@@ -536,9 +526,9 @@ a {
 .hero-desc {
   font-size: 14px;
   color: var(--text-offwhite);
-  max-width: 520px;
-  margin: 0 auto 26px;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+  max-width: 580px;
+  margin: 0 auto 28px;
+  line-height: 1.85;
 }
 
 .hero-overlay-bottom {
@@ -584,9 +574,9 @@ a {
 }
 
 .statement-logo-img {
-  height: 54px;
+  height: 44px;
   width: auto;
-  max-width: min(320px, 82vw);
+  max-width: min(300px, 80vw);
   object-fit: contain;
   margin: 0 auto 12px;
   display: block;
@@ -648,12 +638,13 @@ a {
 }
 
 .company-logo-img {
-  height: 150px;
+  height: 140px;
   width: auto;
-  max-width: 260px;
+  max-width: 240px;
   object-fit: contain;
-  margin: 10px auto 14px;
+  margin: 12px auto 16px;
   display: block;
+  border-radius: 20px;
 }
 
 .intro-desc {
@@ -665,7 +656,7 @@ a {
 
 .company-info-card {
   background: var(--bg-card);
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 28px;
   padding: 32px 36px;
   text-align: left;
@@ -716,7 +707,7 @@ a {
 
 .facility-card {
   background: linear-gradient(120deg, #d9d9d9 0%, #ffffff 100%);
-  color: #000;
+  color: #1A1A1A;
   border-radius: 20px;
   padding: 28px 24px 56px;
   position: relative;
@@ -756,7 +747,7 @@ a {
   bottom: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(90deg, #000000 0%, #555555 100%);
+  background: linear-gradient(90deg, #1A1A1A 0%, #4a4a4a 100%);
   color: #fff;
   font-family: var(--font-eng);
   font-size: 12px;
@@ -832,7 +823,7 @@ a {
 }
 
 /* ==========================================================================
-   FILTER BAR & ARTISTS GRID (Group Icon Visual + Font Transparent Logo)
+   FILTER BAR & ARTISTS GRID (Clean Neutral Cards + Full-Bleed Icons)
    ========================================================================== */
 .filter-bar {
   display: flex;
@@ -861,7 +852,7 @@ a {
 
 .filter-btn.active {
   background: #fff;
-  color: #000;
+  color: #1A1A1A;
   border-color: #fff;
 }
 
@@ -872,13 +863,8 @@ a {
 }
 
 .artist-card {
-  background: linear-gradient(
-    180deg,
-    #0e0e0e 55%,
-    color-mix(in srgb, var(--artist-color, #ffffff) 12%, #0e0e0e) 100%
-  );
-  border: 1px solid color-mix(in srgb, var(--artist-color, #ffffff) 32%, rgba(255, 255, 255, 0.14));
-  border-top: 3px solid var(--artist-color, #ffffff);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
   border-radius: 18px;
   overflow: hidden;
   cursor: pointer;
@@ -889,46 +875,35 @@ a {
 
 .artist-card:hover {
   transform: translateY(-6px);
-  border-color: var(--artist-color, #ffffff);
-  box-shadow: 0 12px 32px color-mix(in srgb, var(--artist-color, #ffffff) 22%, transparent);
+  border-color: rgba(255, 255, 255, 0.58);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
 }
 
 .artist-visual {
   aspect-ratio: 1 / 1;
   position: relative;
-  background: radial-gradient(
-    circle at 50% 45%,
-    color-mix(in srgb, var(--artist-color, #ffffff) 18%, #101010) 0%,
-    #060606 82%
-  );
-  border-bottom: 1px solid color-mix(in srgb, var(--artist-color, #ffffff) 35%, rgba(255, 255, 255, 0.12));
+  background: #141414;
+  border-bottom: 1px solid var(--border-subtle);
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
-.artist-icon-img {
-  width: 72%;
-  height: 72%;
-  object-fit: contain;
-  display: block;
-  transition: transform 0.45s ease;
-  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.7));
-}
-
+/* 枠いっぱいにフィット！ */
+.artist-icon-img,
 .artist-solo-photo {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 15%;
   display: block;
-  transition: transform 0.55s ease;
+  transition: transform 0.5s ease;
+}
+
+.artist-solo-photo {
+  object-position: center 15%;
 }
 
 .artist-card:hover .artist-icon-img,
 .artist-card:hover .artist-solo-photo {
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
 
 .artist-type-pill {
@@ -941,8 +916,9 @@ a {
   letter-spacing: 0.14em;
   padding: 3px 10px;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.78);
-  border: 1px solid color-mix(in srgb, var(--artist-color, #ffffff) 60%, rgba(255, 255, 255, 0.3));
+  background: rgba(26, 26, 26, 0.78);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   z-index: 2;
 }
 
@@ -953,30 +929,29 @@ a {
   flex-direction: column;
 }
 
-/* カード内ロゴエリア（各グループの _font_transparent.png） */
+/* KNOCKTURN基準で全グループのフォントロゴを統一サイズに */
 .artist-card-brand {
-  height: 56px;
+  height: 52px;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 14px;
-  padding-bottom: 12px;
+  padding-bottom: 10px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .artist-card-logo {
-  max-height: 100%;
-  max-width: 86%;
+  max-height: 36px;
+  max-width: 82%;
   width: auto;
   height: auto;
   object-fit: contain;
   display: block;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.65));
 }
 
 .artist-card-textlogo {
   font-family: var(--font-eng);
-  font-size: 32px;
+  font-size: 28px;
   font-weight: 700;
   letter-spacing: 0.1em;
   line-height: 1;
@@ -997,7 +972,7 @@ a {
   font-size: 13px;
   color: var(--text-offwhite);
   margin-bottom: 14px;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .artist-card-link {
@@ -1080,13 +1055,13 @@ a {
 }
 
 /* ==========================================================================
-   MODAL (Group Font Logo + Member Color Cards)
+   MODAL
    ========================================================================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(0, 0, 0, 0.85);
+  background: rgba(16, 16, 16, 0.85);
   backdrop-filter: blur(8px);
   display: flex;
   justify-content: center;
@@ -1109,15 +1084,15 @@ a {
   overflow-y: auto;
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--modal-accent, #ffffff) 12%, #0b0b0b) 0%,
-    #0b0b0b 32%
+    color-mix(in srgb, var(--modal-accent, #ffffff) 12%, #1C1C1C) 0%,
+    #1A1A1A 35%
   );
   border: 1px solid color-mix(in srgb, var(--modal-accent, #ffffff) 42%, rgba(255, 255, 255, 0.22));
   border-top: 3px solid var(--modal-accent, #ffffff);
   border-radius: 24px;
   padding: 36px 32px;
   position: relative;
-  box-shadow: 0 24px 64px color-mix(in srgb, var(--modal-accent, #000000) 18%, rgba(0, 0, 0, 0.9));
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
 }
 
 .modal-close-btn {
@@ -1139,7 +1114,7 @@ a {
 
 .modal-close-btn:hover {
   background: #fff;
-  color: #000;
+  color: #1A1A1A;
 }
 
 .modal-artist-header {
@@ -1153,12 +1128,11 @@ a {
 }
 
 .modal-artist-logo {
-  height: 64px;
+  height: 44px;
   width: auto;
-  max-width: min(360px, 100%);
+  max-width: min(340px, 100%);
   object-fit: contain;
   display: block;
-  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.7));
 }
 
 .modal-artist-title {
@@ -1184,7 +1158,7 @@ a {
 }
 
 .modal-info-box {
-  background: rgba(22, 22, 22, 0.85);
+  background: rgba(34, 34, 34, 0.9);
   padding: 12px 14px;
   border-radius: 10px;
   border: 1px solid color-mix(in srgb, var(--modal-accent, #ffffff) 22%, rgba(255, 255, 255, 0.08));
@@ -1223,8 +1197,8 @@ a {
 .member-card {
   background: linear-gradient(
     165deg,
-    color-mix(in srgb, var(--member-color, #ffffff) 14%, #151515) 0%,
-    #111111 72%
+    color-mix(in srgb, var(--member-color, #ffffff) 14%, #242424) 0%,
+    #202020 72%
   );
   border: 1px solid color-mix(in srgb, var(--member-color, #ffffff) 35%, rgba(255, 255, 255, 0.12));
   border-radius: 16px;
@@ -1243,7 +1217,7 @@ a {
 .member-photo-wrap {
   width: 100%;
   aspect-ratio: 1 / 1;
-  background: #080808;
+  background: #141414;
   overflow: hidden;
   border-bottom: 2px solid color-mix(in srgb, var(--member-color, #ffffff) 80%, rgba(255, 255, 255, 0.2));
 }
@@ -1321,7 +1295,7 @@ a {
   letter-spacing: 0.06em;
   padding: 2px 9px;
   border: 1px solid color-mix(in srgb, var(--member-color, #ffffff) 55%, rgba(255, 255, 255, 0.25));
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(26, 26, 26, 0.5);
   border-radius: 4px;
   margin-bottom: 10px;
 }
@@ -1339,8 +1313,8 @@ a {
 }
 
 .history-box-item {
-  background: var(--bg-elevated);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 12px 16px;
   border-radius: 10px;
   font-size: 13px;
@@ -1359,7 +1333,7 @@ a {
 .site-footer {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   padding: 40px 0;
-  background: #000;
+  background: var(--bg-base);
 }
 
 .footer-inner {
@@ -1378,9 +1352,9 @@ a {
 }
 
 .footer-logo-img {
-  height: 36px;
+  height: 32px;
   width: auto;
-  max-width: 220px;
+  max-width: 200px;
   object-fit: contain;
   display: block;
 }
@@ -1412,7 +1386,7 @@ a {
   font-family: var(--font-eng);
   font-size: 11px;
   letter-spacing: 0.14em;
-  color: #666;
+  color: #777;
 }
 
 /* ==========================================================================

@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileMenu = document.getElementById("mobile-menu");
 
   // ------------------------------------------------------------------------
-  // ヘルパー：メンバー名の英字/カタカナ分割、./image/profile/ パス生成
+  // ヘルパー：名前分割、画像パス生成、「。」ごとの改行整形
   // ------------------------------------------------------------------------
   function parseMemberName(fullName) {
     const match = fullName.match(/^([^（]+)（([^）]+)）$/);
@@ -22,6 +22,10 @@ document.addEventListener("DOMContentLoaded", () => {
   function getMemberImage(memberName) {
     const { eng } = parseMemberName(memberName);
     return `./image/profile/${eng.toLowerCase()}.png`;
+  }
+
+  function formatConcept(text) {
+    return text.replace(/。(?!$)/g, "。<br />");
   }
 
   // ------------------------------------------------------------------------
@@ -78,7 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ------------------------------------------------------------------------
-  // 3. HOME ヒーロースライダー（背景アイコン + 透過フォントロゴ）
+  // 3. HOME ヒーロースライダー（#1A1A1A＋淡いオーラ / アイコン＋ロゴ）
   // ------------------------------------------------------------------------
   const heroSlider = document.getElementById("hero-slider");
   const heroDots = document.getElementById("hero-dots");
@@ -90,18 +94,18 @@ document.addEventListener("DOMContentLoaded", () => {
       const isSolo = artist.type === "SOLO";
       return `
         <div class="hero-slide ${idx === 0 ? "active" : ""}" style="--slide-accent: ${artist.accentHex};">
-          <div class="hero-icon-backdrop ${isSolo ? "is-solo" : ""}">
-            <img src="${artist.icon}" alt="" onerror="this.style.display='none'" />
-          </div>
           <div class="hero-slide-bg"></div>
           <div class="hero-slide-content">
             <span class="hero-tag">${artist.type} / ${artist.period}</span>
+            <div class="hero-icon-badge ${isSolo ? "is-solo" : ""}">
+              <img src="${artist.icon}" alt="${artist.name}" onerror="this.style.display='none'" />
+            </div>
             ${artist.logo
               ? `<div class="hero-logo-wrap"><img src="${artist.logo}" alt="${artist.name}" class="hero-logo-img" /></div>`
               : `<h1 class="hero-title">${artist.name}</h1>`
             }
             <p class="hero-hangul">${artist.hangul} &middot; ${artist.reading}</p>
-            <p class="hero-desc">${artist.concept}</p>
+            <p class="hero-desc">${formatConcept(artist.concept)}</p>
             <button class="tbl-pill-btn hero-detail-trigger" data-artist-id="${artist.id}">
               <span>DISCOVER</span>
             </button>
@@ -163,7 +167,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ------------------------------------------------------------------------
-  // 5. ARTISTS 一覧 & フィルター（グループアイコン + 透過フォントロゴ）
+  // 5. ARTISTS 一覧 & フィルター（シンプル枠 + フルサイズアイコン + 統一ロゴ）
   // ------------------------------------------------------------------------
   const artistsGrid = document.getElementById("artists-grid");
   const artistFilters = document.getElementById("artist-filters");
@@ -176,7 +180,7 @@ document.addEventListener("DOMContentLoaded", () => {
     artistsGrid.innerHTML = list.map((artist) => {
       const isSolo = artist.type === "SOLO";
       return `
-        <article class="artist-card" data-artist-id="${artist.id}" style="--artist-color: ${artist.accentHex};">
+        <article class="artist-card" data-artist-id="${artist.id}">
           <div class="artist-visual">
             <span class="artist-type-pill">${artist.type}</span>
             <img
@@ -197,7 +201,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <span>${artist.period}</span>
               <span>${artist.members.length} MEMBER${artist.members.length > 1 ? "S" : ""}</span>
             </div>
-            <p class="artist-card-concept">${artist.concept}</p>
+            <p class="artist-card-concept">${formatConcept(artist.concept)}</p>
             <span class="artist-card-link">VIEW PROFILE &rarr;</span>
           </div>
         </article>
@@ -335,13 +339,13 @@ document.addEventListener("DOMContentLoaded", () => {
           ? `<div class="modal-logo-wrap"><img src="${artist.logo}" alt="${artist.name}" class="modal-artist-logo" /></div>`
           : `<h2 class="modal-artist-title">${artist.name}</h2>`
         }
-        <p style="color:#9a9a9a; font-size:13px; margin-top:4px;">${artist.hangul}（${artist.reading}）</p>
+        <p style="color:#a0a0a0; font-size:13px; margin-top:4px;">${artist.hangul}（${artist.reading}）</p>
         <p class="modal-greeting">“${artist.greeting}”</p>
 
         <div class="modal-info-grid">
           <div class="modal-info-box">
             <strong>CONCEPT</strong>
-            <span>${artist.concept}</span>
+            <span>${formatConcept(artist.concept)}</span>
           </div>
           <div class="modal-info-box">
             <strong>NAME ORIGIN</strong>
@@ -349,13 +353,13 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
           <div class="modal-info-box">
             <strong>FANDOM</strong>
-            <span>${artist.fandom}<br /><small style="color:#9a9a9a;">${artist.fandomOrigin}</small></span>
+            <span>${artist.fandom}<br /><small style="color:#a0a0a0;">${artist.fandomOrigin}</small></span>
           </div>
           <div class="modal-info-box">
             <strong>GROUP COLOR</strong>
             <span style="display:inline-flex; align-items:center; gap:8px;">
               <i style="width:12px;height:12px;border-radius:50%;background:${artist.accentHex};border:1px solid rgba(255,255,255,0.7);display:inline-block;"></i>
-              ${artist.colorName} <small style="color:#9a9a9a; font-family:var(--font-eng);">${artist.accentHex}</small>
+              ${artist.colorName} <small style="color:#a0a0a0; font-family:var(--font-eng);">${artist.accentHex}</small>
             </span>
           </div>
         </div>
