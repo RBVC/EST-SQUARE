@@ -182,7 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ------------------------------------------------------------------------
-  // 4. アーティスト個別ページ（NARIは横長 nari_header.jpg を優先表示）
+  // 4. アーティスト個別ページ（NARIは左右ぼかし融合の16:9バナー）
   // ------------------------------------------------------------------------
   const artistDetailRoot = document.getElementById("artist-detail-root");
 
@@ -195,12 +195,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const nextArtist = ARTISTS_DATA[(index + 1) % ARTISTS_DATA.length];
     const isSolo = artist.members.length === 1;
 
-    // NARIは横長専用画像 nari_header.jpg を優先（image/profile/, image/, ルート直下を自動探索）
     let stripHTML = "";
     if (artist.id === "nari") {
       const nariFallback = "if(!this.dataset.step){this.dataset.step='1';this.src='./image/nari_header.jpg';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='./nari_header.jpg';}else if(this.dataset.step==='2'){this.dataset.step='3';this.src='./image/profile/nari.png';}else{this.style.display='none';}";
       stripHTML = `
-        <div class="detail-strip-item">
+        <div class="detail-strip-solo-bg">
+          <img src="./image/profile/nari_header.jpg" alt="" aria-hidden="true" onerror="${nariFallback}" />
+        </div>
+        <div class="detail-strip-item detail-strip-solo-fg">
           <img src="./image/profile/nari_header.jpg" alt="${artist.name}" onerror="${nariFallback}" />
         </div>
       `;

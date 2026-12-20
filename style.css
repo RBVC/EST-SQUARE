@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EST SQUARE - Stylesheet (Z-RHIZ Height Unified & NARI Wide Header)
+   EST SQUARE - Stylesheet (Unified Banner + NARI Soft-Edge Blend Edition)
    ========================================================================== */
 
 :root {
@@ -1118,7 +1118,7 @@ a {
 }
 
 /* ==========================================================================
-   ARTIST DETAIL PAGE (Z-RHIZ Height Unified + NARI Wide Banner)
+   ARTIST DETAIL PAGE (Z-RHIZ Height Unified + NARI Soft-Edge Blend)
    ========================================================================== */
 .artist-detail-banner {
   width: 100%;
@@ -1126,7 +1126,7 @@ a {
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* 全グループ・NARI共通：全幅100%、縦サイズをZ-RHIZ（5人）のバランスに統一 */
+/* 全グループ・NARI共通：Z-RHIZ（5人）と同じ縦幅で統一 */
 .detail-member-strip {
   width: 100%;
   height: clamp(100px, 25vw, 340px);
@@ -1153,20 +1153,49 @@ a {
   display: block;
 }
 
-/* NARI（ソロ）：nari_header.jpg（1344x756）を横幅いっぱいに美しく表示 */
+/* NARI（ソロ）：同じ高さのまま中央に16:9写真を収め、左右をぼかして背景へ溶け込ませる */
 .detail-member-strip.is-solo {
-  display: block;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   gap: 0;
-  background: #121212;
+  overflow: hidden;
+  background: #1A1A1A;
 }
 
-.detail-member-strip.is-solo .detail-strip-item {
+.detail-strip-solo-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.detail-strip-solo-bg img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  filter: blur(30px) brightness(0.86);
+  transform: scale(1.12);
+  display: block;
 }
 
-.detail-member-strip.is-solo .detail-strip-item img {
-  object-position: center 28%;
+.detail-member-strip.is-solo .detail-strip-solo-fg {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  max-width: 100%;
+  background: transparent;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+
+.detail-member-strip.is-solo .detail-strip-solo-fg img {
+  object-fit: cover;
+  object-position: center;
 }
 
 .artist-detail-body {
@@ -1730,10 +1759,16 @@ a {
     grid-template-columns: 1fr;
   }
 
-  /* スマホ時はNARIの16:9バナーをそのままの比率で美しく表示 */
+  /* スマホ時はNARIの16:9バナーを横幅いっぱいにそのまま表示 */
   .detail-member-strip.is-solo {
     height: auto;
     aspect-ratio: 16 / 9;
+  }
+
+  .detail-member-strip.is-solo .detail-strip-solo-fg {
+    width: 100%;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   .detail-brand-header {
