@@ -15,6 +15,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileArtistTrigger = document.getElementById("mobile-artist-trigger");
   const mobileArtistMenu = document.getElementById("mobile-artist-menu");
 
+  const modal = document.getElementById("detail-modal");
+  const modalDialog = modal.querySelector(".modal-dialog");
+  const modalBody = document.getElementById("modal-body");
+  const modalCloseBtn = document.getElementById("modal-close");
+
   // ------------------------------------------------------------------------
   // ヘルパー：名前分割、画像パス生成、「。」ごとの改行整形
   // ------------------------------------------------------------------------
@@ -126,6 +131,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const targetEl = document.getElementById(`page-${pageName}`);
     if (!targetEl) return;
 
+    closeModal();
     pageViews.forEach((view) => view.classList.remove("active"));
     targetEl.classList.add("active");
 
@@ -182,7 +188,97 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ------------------------------------------------------------------------
-  // 4. アーティスト個別ページ（NARIは左右ぼかし融合の16:9バナー）
+  // 4. モーダル共通制御（メンバー詳細 & ニュース詳細）
+  // ------------------------------------------------------------------------
+  function openModal(html, accentHex = "#ffffff") {
+    modalDialog.style.setProperty("--modal-accent", accentHex);
+    modalBody.innerHTML = html;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    modalDialog.scrollTop = 0;
+  }
+
+  function closeModal() {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  modalCloseBtn.addEventListener("click", closeModal);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+  });
+
+  function openMemberModal(artistId, memberIndex) {
+    const artist = ARTISTS_DATA.find((a) => a.id === artistId);
+    if (!artist || !artist.members[memberIndex]) return;
+
+    const m = artist.members[memberIndex];
+    const { eng, kana } = parseMemberName(m.name);
+    const imgSrc = getMemberImage(m.name);
+    const total = artist.members.length;
+    const prevIdx = (memberIndex - 1 + total) % total;
+    const nextIdx = (memberIndex + 1) % total;
+    const prevEng = parseMemberName(artist.members[prevIdx].name).eng;
+    const nextEng = parseMemberName(artist.members[nextIdx].name).eng;
+
+    const navHTML = total > 1 ? `
+      <div class="member-modal-nav">
+        <button class="member-modal-nav-btn" data-jump-member="${prevIdx}">&larr; ${prevEng}</button>
+        <span style="font-family:var(--font-eng); font-size:11px; color:#888; letter-spacing:0.14em;">${memberIndex + 1} / ${total}</span>
+        <button class="member-modal-nav-btn" data-jump-member="${nextIdx}">${nextEng} &rarr;</button>
+      </div>
+    ` : "";
+
+    openModal(`
+      <div class="member-modal-layout">
+        <div class="member-modal-photo">
+          <img src="${imgSrc}" alt="${m.name}" onerror="this.style.display='none'" />
+        </div>
+        <div class="member-modal-info">
+          <span class="member-modal-group">${artist.name}</span>
+          <h2 class="member-modal-name">${eng}</h2>
+          ${kana ? `<p class="member-modal-kana">${kana}</p>` : ""}
+
+          <div class="member-modal-specs">
+            <div class="member-spec-box">
+              <strong>BIRTHDAY</strong>
+              <span>${m.birth}</span>
+            </div>
+            <div class="member-spec-box">
+              <strong>ORIGIN / HEIGHT</strong>
+              <span>${m.origin} &middot; ${m.height}</span>
+            </div>
+            <div class="member-spec-box">
+              <strong>POSITION</strong>
+              <span>${m.position}</span>
+            </div>
+            <div class="member-spec-box">
+              <strong>MEMBER COLOR</strong>
+              <span style="display:inline-flex; align-items:center; gap:6px;">
+                <i style="width:10px;height:10px;border-radius:50%;background:${m.colorHex};border:1px solid rgba(255,255,255,0.6);display:inline-block;"></i>
+                ${m.colorName}
+              </span>
+            </div>
+          </div>
+
+          <p class="member-modal-bio">${m.bio}</p>
+        </div>
+      </div>
+      ${navHTML}
+    `, m.colorHex);
+
+    modalBody.querySelectorAll("[data-jump-member]").forEach((btn) => {
+      btn.addEventListener("click", () => openMemberModal(artistId, Number(btn.dataset.jumpMember)));
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // 5. アーティスト個別ページ（ミニマルグリッド＋クリックで詳細モーダル）
   // ------------------------------------------------------------------------
   const artistDetailRoot = document.getElementById("artist-detail-root");
 
@@ -214,27 +310,18 @@ document.addEventListener("DOMContentLoaded", () => {
       `).join("");
     }
 
-    const membersHTML = artist.members.map((m) => {
+    // ページ上は画像＋名前だけのミニマル表示（押したら詳細モーダル！）
+    const membersHTML = artist.members.map((m, idx) => {
       const { eng, kana } = parseMemberName(m.name);
       const imgSrc = getMemberImage(m.name);
       return `
-        <div class="member-card" style="--member-color: ${m.colorHex};">
-          <div class="member-photo-wrap">
+        <button class="member-tile" data-member-index="${idx}" type="button">
+          <div class="member-tile-photo">
             <img src="${imgSrc}" alt="${m.name}" loading="lazy" onerror="this.style.display='none'" />
           </div>
-          <div class="member-info">
-            <div class="member-top">
-              <span class="member-name">${eng}</span>
-              <span class="member-color-dot" title="${m.colorHex}">
-                <i style="background:${m.colorHex};"></i>${m.colorName}
-              </span>
-            </div>
-            ${kana ? `<div class="member-kana">${kana}</div>` : ""}
-            <div class="member-sub">${m.birth} &middot; ${m.origin} &middot; ${m.height}</div>
-            <div class="member-pos">${m.position}</div>
-            <p class="member-bio">${m.bio}</p>
-          </div>
-        </div>
+          <span class="member-tile-name">${eng}</span>
+          ${kana ? `<span class="member-tile-kana">${kana}</span>` : ""}
+        </button>
       `;
     }).join("");
 
@@ -246,14 +333,12 @@ document.addEventListener("DOMContentLoaded", () => {
     `).join("");
 
     artistDetailRoot.innerHTML = `
-      <!-- 最上部：全幅・縦サイズ統一バナー -->
       <div class="artist-detail-banner" style="--detail-accent: ${artist.accentHex};">
         <div class="detail-member-strip ${isSolo ? "is-solo" : ""}" style="${isSolo ? "" : `grid-template-columns: repeat(${artist.members.length}, 1fr);`}">
           ${stripHTML}
         </div>
       </div>
 
-      <!-- 下部：戻るボタン・アイコン・ロゴ・プロフィール -->
       <div class="artist-detail-body">
         <div class="detail-top-nav">
           <button class="artist-back-btn" id="detail-back-list">&larr; ALL ARTISTS</button>
@@ -302,7 +387,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         <div class="detail-section">
           <h2 class="detail-section-heading">MEMBERS (${artist.members.length})</h2>
-          <div class="members-grid ${isSolo ? "is-solo" : ""}">${membersHTML}</div>
+          <div class="members-minimal-grid ${isSolo ? "is-solo" : ""}" style="--member-cols: ${Math.min(artist.members.length, 7)};">
+            ${membersHTML}
+          </div>
         </div>
 
         <div class="detail-section">
@@ -318,12 +405,18 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
     `;
 
+    // メンバータイルクリックで詳細モーダルを開く
+    artistDetailRoot.querySelectorAll(".member-tile").forEach((tile) => {
+      tile.addEventListener("click", () => openMemberModal(artistId, Number(tile.dataset.memberIndex)));
+    });
+
     document.getElementById("detail-back-list").addEventListener("click", () => switchPage("artists"));
     document.getElementById("detail-pager-all").addEventListener("click", () => switchPage("artists"));
     artistDetailRoot.querySelectorAll("[data-jump-artist]").forEach((btn) => {
       btn.addEventListener("click", () => openArtistPage(btn.dataset.jumpArtist));
     });
 
+    closeModal();
     pageViews.forEach((view) => view.classList.remove("active"));
     document.getElementById("page-artist-detail").classList.add("active");
     updateActiveNav("artist-detail", artistId);
@@ -338,7 +431,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ------------------------------------------------------------------------
-  // 5. HOME ヒーロースライダー
+  // 6. HOME ヒーロースライダー
   // ------------------------------------------------------------------------
   const heroSlider = document.getElementById("hero-slider");
   const heroDots = document.getElementById("hero-dots");
@@ -408,7 +501,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ------------------------------------------------------------------------
-  // 6. COMPANY 沿革タイムライン描画
+  // 7. COMPANY 沿革タイムライン描画
   // ------------------------------------------------------------------------
   function renderHistory() {
     const container = document.getElementById("company-history-list");
@@ -423,7 +516,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ------------------------------------------------------------------------
-  // 7. ARTISTS 一覧ページ描画
+  // 8. ARTISTS 一覧ページ描画
   // ------------------------------------------------------------------------
   const artistsGrid = document.getElementById("artists-grid");
   const artistFilters = document.getElementById("artist-filters");
@@ -478,7 +571,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ------------------------------------------------------------------------
-  // 8. NEWS 一覧 & 詳細モーダル
+  // 9. NEWS 一覧 & 詳細モーダル
   // ------------------------------------------------------------------------
   const homeNewsPreview = document.getElementById("home-news-preview");
   const newsList = document.getElementById("news-list");
@@ -523,29 +616,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  const modal = document.getElementById("detail-modal");
-  const modalBody = document.getElementById("modal-body");
-  const modalCloseBtn = document.getElementById("modal-close");
-
-  function closeModal() {
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-  }
-
-  modalCloseBtn.addEventListener("click", closeModal);
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) closeModal();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
-  });
-
   function openNewsModal(newsId) {
     const item = NEWS_DATA.find((n) => n.id === newsId);
     if (!item) return;
 
-    modalBody.innerHTML = `
+    openModal(`
       <div style="padding-top: 8px;">
         <div class="news-meta" style="margin-bottom: 14px;">
           <span class="news-cat">${item.category}</span>
@@ -554,11 +629,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <h2 style="font-size: 24px; font-weight: 700; line-height: 1.4; margin-bottom: 24px;">${item.title}</h2>
         <div style="font-size: 14.5px; color: #e9e6e2; line-height: 1.9; white-space: pre-line;">${item.body}</div>
       </div>
-    `;
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    modal.querySelector(".modal-dialog").scrollTop = 0;
+    `, "#ffffff");
   }
 
   // 初期実行

@@ -95,6 +95,38 @@ const HISTORY_DATA = [
   }
 ];
 
+// 個人固有ポテンシャルコメント（ポジション・序列・グループ依存表現なし）
+const MEMBER_BIOS = {
+  NARI: "繊細なブレスから圧倒的なロングトーンまで自在に操る稀有なボーカリスト。情感豊かな表現力と揺るぎないカリスマ性により、楽曲の世界観に深い余韻と説得力を刻み込む。",
+  MIYU: "透明感のある澄んだ歌声と、視線を奪う洗練されたビジュアルを併せ持つ表現者。多彩な経験に裏打ちされた表現力により、楽曲の繊細なニュアンスに鮮やかな彩りを添える。",
+  SOHUI: "多言語を操る高い発信力と、澄み渡る端正なボーカルワークが持ち味のアーティスト。落ち着いた佇まいと豊かな包容力により、聴き手の心に寄り添う安定した表現を届ける。",
+  UNA: "氷の刃のように研ぎ澄まされた超高速かつ精密なダンススキルを誇るパフォーマー。近未来的なクールさと一糸乱れぬムーブにより、ステージの緊張感と視覚的インパクトを極限まで高める。",
+  SENA: "バイリンガルとしての豊かな言語適性と、知性あふれるラップフロウが光る表現者。柔らかな歌声と冷静なリズム感を自在に操り、楽曲のサウンドに独自の奥行きをもたらす。",
+  SAE: "ストリートで培った圧倒的な身体能力と、重厚かつ攻撃的なラップデリバリーを持つアーティスト。鋭利なリズム感と力強いエネルギーにより、楽曲に強烈な推進力を生み出す。",
+  CHAERYN: "ボーカル、ダンス、ラップのすべてを高次元で体現するオールラウンダー。精密な表現管理と爆発的なエネルギーを兼ね備え、あらゆるコンセプトを自らの色に染め上げる。",
+  JIWOO: "正統派R&Bに根ざしたソウルフルな歌声と豊かな声量を持つボーカリスト。品格ある佇まいと芯の通ったハイトーンにより、重厚なサウンドの中で揺るぎない存在感を放つ。",
+  LIZZIE: "洗練されたプロポーションと華やかな歌声が際立つマルチな表現者。フランスと韓国のルーツが生む優雅な存在感により、ステージ全体に気品ある空気感をまとう。",
+  IHYUN: "トレンディでクールなラップフロウと、端正でエッジの効いたビジュアルを併せ持つアーティスト。シックかつ都会的な佇まいが、楽曲のスタイリッシュな魅力を鋭く際立たせる。",
+  WOOJIN: "澄み渡るハイトーンボイスと圧倒的な歌唱力で楽曲を牽引するボーカリスト。深い音楽的理解に裏打ちされた豊かな表現力により、叙情的なメロディラインを力強く描き出す。",
+  CHENG: "伝統舞踊をベースにしたしなやかで流麗なダンスが持ち味のパフォーマー。指先まで神経の行き届いた妖艶な表現力により、ステージ上に唯一無二の美的空間を創り出す。",
+  ELIO: "3カ国語を操る知性と、彫刻のように端正なビジュアルを備えた表現者。モデル経験で培われた豊かな表現力を活かし、気品あふれる佇まいと柔らかな歌声で魅了する。",
+  KIRA: "深みのある低音ラップと、シャープでキレのあるダンスを武器とするパフォーマー。ダークで洗練された音色と圧倒的な身体表現により、楽曲の世界観に鋭い輪郭を与える。",
+  YUA: "愛らしく可憐な佇まいと、甘く透明感のある歌声が魅力のボーカリスト。軽やかでみずみずしいパフォーマンスにより、聴く者の心を明るく照らすポジティブな空気感を生み出す。",
+  MAHIRO: "深みのある低音ラップと、切れ味鋭いダンスで魅せる実力派パフォーマー。緻密なリズムアプローチによってサウンドにシャープなエッジを加え、表現の幅を大きく広げている。",
+  KANON: "卓越した声量とダイナミックな歌唱表現を誇るパワフルなボーカリスト。伸びやかで芯のある歌声がサビに圧倒的な説得力を与え、楽曲のクライマックスを力強く支える。",
+  MEI: "躍動感あふれるダイナミックなダンスで視線を惹きつけるパフォーマー。小柄な体躯を感じさせないエネルギッシュな表現力により、ステージに弾けるような活力を生み出す。",
+  SUI: "気品あるドールのような佇まいと圧倒的な透明感を放つ表現者。優雅で端正なボーカルワークにより、幻想的な楽曲の世界観に純粋で凛とした美しさを添える。",
+  GARAM: "重みと凄みを感じさせるディープな低音ラップを操るラッパー。クールで揺るぎない存在感と重心の低いフロウにより、重厚なトラックをさらに深く印象づける。",
+  HEEJIN: "ソウルフルで深みのある音色と豊かな表現力を持つボーカリスト。繊細な感情の機微を捉えた歌唱により、ドラマチックなメロディラインに圧倒的な奥行きを与える。",
+  RURI: "緻密な表情演技と緩急あるパフォーマンスに定評があるオールラウンダー。無垢な愛らしさから冷徹な眼差しまで自在に操り、ステージに鮮烈なコントラストを描く。",
+  CYRA: "屈指の広い音域と圧倒的な声量を誇るダイナミックなボーカリスト。楽曲のクライマックスを貫く力強いハイトーンシャウトにより、圧倒的な音楽的スケールを体現する。",
+  JIHO: "圧倒的な声量と誠実で包容力のある歌声を持つボーカリスト。長年の研鑽によって培われた揺るぎない実力により、どのような楽曲にも絶対的な安定感をもたらす。",
+  DOHYUN: "メロウなボーカルから鋭いラップまで自在に操り、楽曲制作も手掛けるマルチアーティスト。地下スタジオを拠点に音作りを追求するクリエイティブな感性で、独自の音楽性を切り拓く。",
+  IAN: "強靭な体幹から繰り出されるしなやかかつ力強いダンスを武器とするパフォーマー。ステージに立った瞬間に空気を一変させる憑依的な表現力で、観る者を圧倒する。",
+  ZAK: "超高速のトラップラップと重低音フロウを操る実力派ラッパー。独自のグルーヴ感と緻密なライミングにより、ハイセンスなトラックへ鋭利なアクセントを刻み込む。",
+  TAEHEE: "俳優経験ならではの豊かな表情演技と、気品ある低音ラップが光る表現者。高身長を活かしたダイナミックなダンスにより、ステージの視覚的完成度を一段と高める。"
+};
+
 const ARTISTS_DATA = [
   {
     id: "assemble",
@@ -113,76 +145,13 @@ const ARTISTS_DATA = [
     fandom: "ALLY（アライ）",
     fandomOrigin: "グループと歩みを共にし、新たな時代を切り拓く「同盟者（Ally）」を意味する。",
     members: [
-      {
-        name: "NARI（ナリ）",
-        birth: "1997.02.11",
-        origin: "韓国",
-        height: "168cm",
-        colorName: "シルクアイボリー",
-        colorHex: "#F5EFE6",
-        position: "MAIN VOCAL",
-        bio: "圧倒的な声量と繊細な表現力を兼ね備え、ユニットのサウンドの軸を担うメインボーカル。ソロ活動で培った確固たる存在感で、7名の中心として揺るぎないカリスマ性を放つ。"
-      },
-      {
-        name: "MIYU（ミユ）",
-        birth: "1998.03.19",
-        origin: "日本",
-        height: "163cm",
-        colorName: "ストロベリーレッド",
-        colorHex: "#E11D48",
-        position: "LEAD VOCAL",
-        bio: "透明感のある歌声と洗練されたビジュアルで、ステージの視覚的魅力を牽引するリードボーカル。多彩なキャリアに裏打ちされた表現力により、楽曲の表情に豊かな彩りを添える。"
-      },
-      {
-        name: "SOHUI（ソヒ）",
-        birth: "2000.01.06",
-        origin: "韓国",
-        height: "161cm",
-        colorName: "ダスティローズ",
-        colorHex: "#F472B6",
-        position: "LEADER / LEAD VOCAL",
-        bio: "多言語を操る高い発信力と冷静な判断力で、混成ユニットを一つにまとめるリーダー。安定感のあるボーカルワークと包容力のある姿勢で、グループの精神的支柱を務める。"
-      },
-      {
-        name: "UNA（ウナ）",
-        birth: "2000.04.11",
-        origin: "韓国",
-        height: "168cm",
-        colorName: "アイスブルー",
-        colorHex: "#BAE6FD",
-        position: "MAIN DANCER",
-        bio: "鋭利で緻密なダンススキルと近未来的な佇まいで、パフォーマンスのセンターを担うメインダンサー。一糸乱れぬムーブと確かな存在感により、ステージの緊張感を極限まで高める。"
-      },
-      {
-        name: "SENA（セナ）",
-        birth: "2000.10.30",
-        origin: "日本・韓国",
-        height: "166cm",
-        colorName: "グレープパープル",
-        colorHex: "#9333EA",
-        position: "LEAD RAPPER / SUB VOCAL",
-        bio: "バイリンガルとしての言語適性と知性あふれるラップフロウで、楽曲に独自の奥行きを与えるラッパー。冷静な観察眼と柔軟な対応力により、グループ全体のバランスを巧みに支える。"
-      },
-      {
-        name: "SAE（サエ）",
-        birth: "2002.08.10",
-        origin: "日本",
-        height: "167cm",
-        colorName: "エスプレッソブラウン",
-        colorHex: "#78350F",
-        position: "MAIN RAPPER",
-        bio: "重厚かつ攻撃的なラップデリバリーで、楽曲のダイナミズムを切り拓くメインラッパー。ストリートで培った圧倒的な身体能力とリズム感を武器に、ステージに強烈な推進力を生み出す。"
-      },
-      {
-        name: "CHAERYN（チェリン）",
-        birth: "2007.04.11",
-        origin: "韓国",
-        height: "161cm",
-        colorName: "アシッドライム",
-        colorHex: "#A3E635",
-        position: "MAIN DANCER",
-        bio: "ボーカル、ダンス、ラップのすべてを高次元で体現する新世代のオールラウンダー。若きパフォーマーならではの爆発的なエネルギーで、最前線からグループの勢いを加速させる。"
-      }
+      { name: "NARI（ナリ）", birth: "1997.02.11", origin: "韓国", height: "168cm", colorName: "シルクアイボリー", colorHex: "#F5EFE6", position: "MAIN VOCAL", bio: MEMBER_BIOS.NARI },
+      { name: "MIYU（ミユ）", birth: "1998.03.19", origin: "日本", height: "163cm", colorName: "ストロベリーレッド", colorHex: "#E11D48", position: "LEAD VOCAL", bio: MEMBER_BIOS.MIYU },
+      { name: "SOHUI（ソヒ）", birth: "2000.01.06", origin: "韓国", height: "161cm", colorName: "ダスティローズ", colorHex: "#F472B6", position: "LEADER / LEAD VOCAL", bio: MEMBER_BIOS.SOHUI },
+      { name: "UNA（ウナ）", birth: "2000.04.11", origin: "韓国", height: "168cm", colorName: "アイスブルー", colorHex: "#BAE6FD", position: "MAIN DANCER", bio: MEMBER_BIOS.UNA },
+      { name: "SENA（セナ）", birth: "2000.10.30", origin: "日本・韓国", height: "166cm", colorName: "グレープパープル", colorHex: "#9333EA", position: "LEAD RAPPER / SUB VOCAL", bio: MEMBER_BIOS.SENA },
+      { name: "SAE（サエ）", birth: "2002.08.10", origin: "日本", height: "167cm", colorName: "エスプレッソブラウン", colorHex: "#78350F", position: "MAIN RAPPER", bio: MEMBER_BIOS.SAE },
+      { name: "CHAERYN（チェリン）", birth: "2007.04.11", origin: "韓国", height: "161cm", colorName: "アシッドライム", colorHex: "#A3E635", position: "MAIN DANCER", bio: MEMBER_BIOS.CHAERYN }
     ],
     history: [
       { year: "2017", text: "サバイバル番組『DAY-FLY GIRLS』放送（NARIが合格しデビュー）。同年、UNAおよびSAEがスカウトにより入所" },
@@ -207,56 +176,11 @@ const ARTISTS_DATA = [
     fandom: "PROVVL（プラウル）",
     fandomOrigin: "獲物を狙い歩み進む「Prowl」とグループ名を掛け合わせ、音楽と共に世界へ踏み出す仲間を意味する。",
     members: [
-      {
-        name: "SAE（サエ）",
-        birth: "2002.08.10",
-        origin: "日本",
-        height: "167cm",
-        colorName: "エスプレッソブラウン",
-        colorHex: "#78350F",
-        position: "LEADER / MAIN RAPPER",
-        bio: "ストリートダンスとヒップホップをルーツに持つGROVVLのリーダー。鋭利で力強いラップパフォーマンスにより、グループが掲げる音楽性の先陣を切る。"
-      },
-      {
-        name: "JIWOO（ジウ）",
-        birth: "2004.03.20",
-        origin: "韓国",
-        height: "154cm",
-        colorName: "アイリスバイオレット",
-        colorHex: "#818CF8",
-        position: "MAIN VOCAL",
-        bio: "正統派R&Bに根ざしたソウルフルな歌声と豊かな声量を持つメインボーカル。品格ある佇まいと芯の通ったハイトーンで、重厚なサウンドの核を支える。"
-      },
-      {
-        name: "LIZZIE（リジー）",
-        birth: "2004.07.27",
-        origin: "フランス",
-        height: "158cm",
-        colorName: "エレクトリックマゼンタ",
-        colorHex: "#D946EF",
-        position: "LEAD VOCAL / SUB RAPPER",
-        bio: "モデル部門出身の洗練されたスタイルと華やかな歌声が際立つパフォーマー。フランスと韓国のルーツが生む優雅な存在感で、グループの世界観に独自の品格をもたらす。"
-      },
-      {
-        name: "CHAERYN（チェリン）",
-        birth: "2007.04.11",
-        origin: "韓国",
-        height: "161cm",
-        colorName: "アシッドライム",
-        colorHex: "#A3E635",
-        position: "MAIN DANCER",
-        bio: "高い身体能力と精密な表現管理でステージを牽引するセンター。ダンス、歌唱、ラップの全領域を自在に行き来し、グループのパフォーマンス基準を体現する。"
-      },
-      {
-        name: "IHYUN（イヒョン）",
-        birth: "2007.08.15",
-        origin: "韓国",
-        height: "172cm",
-        colorName: "フォレストグリーン",
-        colorHex: "#14532D",
-        position: "MAIN RAPPER",
-        bio: "トレンディでクールなラップフロウと端正なビジュアルを併せ持つ最年少メンバー。シックでエッジの効いた佇まいが、GROVVLのスタイリッシュな側面を際立たせる。"
-      }
+      { name: "SAE（サエ）", birth: "2002.08.10", origin: "日本", height: "167cm", colorName: "エスプレッソブラウン", colorHex: "#78350F", position: "LEADER / MAIN RAPPER", bio: MEMBER_BIOS.SAE },
+      { name: "JIWOO（ジウ）", birth: "2004.03.20", origin: "韓国", height: "154cm", colorName: "アイリスバイオレット", colorHex: "#818CF8", position: "MAIN VOCAL", bio: MEMBER_BIOS.JIWOO },
+      { name: "LIZZIE（リジー）", birth: "2004.07.27", origin: "フランス", height: "158cm", colorName: "エレクトリックマゼンタ", colorHex: "#D946EF", position: "LEAD VOCAL / SUB RAPPER", bio: MEMBER_BIOS.LIZZIE },
+      { name: "CHAERYN（チェリン）", birth: "2007.04.11", origin: "韓国", height: "161cm", colorName: "アシッドライム", colorHex: "#A3E635", position: "MAIN DANCER", bio: MEMBER_BIOS.CHAERYN },
+      { name: "IHYUN（イヒョン）", birth: "2007.08.15", origin: "韓国", height: "172cm", colorName: "フォレストグリーン", colorHex: "#14532D", position: "MAIN RAPPER", bio: MEMBER_BIOS.IHYUN }
     ],
     history: [
       { year: "2017", text: "スカウトにより日本からSAEが入所" },
@@ -282,46 +206,10 @@ const ARTISTS_DATA = [
     fandom: "KNOCKIS（ノキス）",
     fandomOrigin: "心の扉を開く「Knock」と愛を贈る「Kiss」を合わせ、グループと深く共鳴する存在を意味する。",
     members: [
-      {
-        name: "WOOJIN（ウジン）",
-        birth: "2000.06.06",
-        origin: "韓国",
-        height: "178cm",
-        colorName: "アクアターコイズ",
-        colorHex: "#2DD4BF",
-        position: "MAIN VOCAL",
-        bio: "澄み渡るハイトーンボイスと圧倒的な歌唱力で楽曲を支配するメインボーカル。グループ最年長としての深い音楽的理解により、KNOCKTURNの叙情性を支える。"
-      },
-      {
-        name: "CHENG（チェン）",
-        birth: "2000.12.28",
-        origin: "台湾",
-        height: "174cm",
-        colorName: "テラコッタ",
-        colorHex: "#D95D39",
-        position: "MAIN DANCER / SUB VOCAL",
-        bio: "伝統舞踊をベースにしたしなやかで流麗なダンスが持ち味のセンター。指先まで神経の行き届いた妖艶な表現力により、ステージに唯一無二の美的空間を創り出す。"
-      },
-      {
-        name: "ELIO（エリオ）",
-        birth: "2002.08.14",
-        origin: "フランス",
-        height: "183cm",
-        colorName: "シャンパンゴールド",
-        colorHex: "#EAB308",
-        position: "LEAD VOCAL",
-        bio: "3カ国語を操る知性と彫刻のように端正なビジュアルを備えたリードボーカル。モデル部門出身の豊かな表現力を活かし、グループの気品ある世界観を体現する。"
-      },
-      {
-        name: "KIRA（キラ）",
-        birth: "2005.12.09",
-        origin: "日本",
-        height: "183cm",
-        colorName: "ディープバイオレット",
-        colorHex: "#4C1D95",
-        position: "MAIN RAPPER / LEAD DANCER",
-        bio: "深みのある低音ラップとシャープでキレのあるダンスを武器とする最年少メンバー。ダークで洗練された音色が、グループの神秘的な楽曲に鋭い輪郭を与える。"
-      }
+      { name: "WOOJIN（ウジン）", birth: "2000.06.06", origin: "韓国", height: "178cm", colorName: "アクアターコイズ", colorHex: "#2DD4BF", position: "MAIN VOCAL", bio: MEMBER_BIOS.WOOJIN },
+      { name: "CHENG（チェン）", birth: "2000.12.28", origin: "台湾", height: "174cm", colorName: "テラコッタ", colorHex: "#D95D39", position: "MAIN DANCER / SUB VOCAL", bio: MEMBER_BIOS.CHENG },
+      { name: "ELIO（エリオ）", birth: "2002.08.14", origin: "フランス", height: "183cm", colorName: "シャンパンゴールド", colorHex: "#EAB308", position: "LEAD VOCAL", bio: MEMBER_BIOS.ELIO },
+      { name: "KIRA（キラ）", birth: "2005.12.09", origin: "日本", height: "183cm", colorName: "ディープバイオレット", colorHex: "#4C1D95", position: "MAIN RAPPER / LEAD DANCER", bio: MEMBER_BIOS.KIRA }
     ],
     history: [
       { year: "2018", text: "オーディションによりWOOJINが入所し、モデル部門よりELIOが合流" },
@@ -346,66 +234,12 @@ const ARTISTS_DATA = [
     fandom: "Yumms（ヤムズ）",
     fandomOrigin: "グループが届ける音楽の幸福感を「Yummy」になぞらえ、共に楽しむファンを意味する。",
     members: [
-      {
-        name: "MIYU（ミユ）",
-        birth: "1998.03.19",
-        origin: "日本",
-        height: "163cm",
-        colorName: "ストロベリーレッド",
-        colorHex: "#E11D48",
-        position: "LEAD VOCAL",
-        bio: "圧倒的な透明感と気品あふれるビジュアルでグループを牽引するリードボーカル。日韓での豊富な活動経験に裏打ちされた表現力により、楽曲の世界観に洗練された輝きをもたらす。"
-      },
-      {
-        name: "SENA（セナ）",
-        birth: "2000.10.30",
-        origin: "日本・韓国",
-        height: "166cm",
-        colorName: "グレープパープル",
-        colorHex: "#9333EA",
-        position: "LEADER / LEAD RAPPER / SUB VOCAL",
-        bio: "落ち着いた人柄と確かな統率力で6名をまとめるMeltyFizzのリーダー。日韓のルーツを活かした豊かな言語感覚と安定感のあるラップで、グループの調和を保つ。"
-      },
-      {
-        name: "YUA（ユア）",
-        birth: "2001.10.01",
-        origin: "日本",
-        height: "158cm",
-        colorName: "ピーチブロッサム",
-        colorHex: "#FDA4AF",
-        position: "SUB VOCAL",
-        bio: "愛らしく可憐な佇まいと、甘く澄んだ歌声が魅力のサブボーカル。軽やかで親しみやすいパフォーマンスが、グループのフレッシュでポジティブな空気感を引き立てる。"
-      },
-      {
-        name: "MAHIRO（マヒロ）",
-        birth: "2002.01.26",
-        origin: "日本",
-        height: "165cm",
-        colorName: "メロンミント",
-        colorHex: "#4ADE80",
-        position: "MAIN RAPPER / LEAD DANCER",
-        bio: "深みのある低音ラップと切れ味鋭いダンスでステージを引き締める実力派。ポップなサウンドの中にシャープなエッジを加え、グループの表現の幅を広げている。"
-      },
-      {
-        name: "KANON（カノン）",
-        birth: "2002.10.08",
-        origin: "日本",
-        height: "157cm",
-        colorName: "マンダリンオレンジ",
-        colorHex: "#FB923C",
-        position: "MAIN VOCAL",
-        bio: "卓越した声量とダイナミックな歌唱表現を誇る絶対的なメインボーカル。伸びやかで芯のある歌声がサビに圧倒的な説得力を与え、楽曲の完成度を決定づける。"
-      },
-      {
-        name: "MEI（メイ）",
-        birth: "2004.03.12",
-        origin: "日本",
-        height: "155cm",
-        colorName: "レモンイエロー",
-        colorHex: "#FDE047",
-        position: "MAIN DANCER / SUB VOCAL",
-        bio: "躍動感あふれるダイナミックなダンスでパフォーマンスの中核を担うセンター。小柄な体躯を感じさせないエネルギッシュな表現力で、ステージに弾けるような活力を生み出す。"
-      }
+      { name: "MIYU（ミユ）", birth: "1998.03.19", origin: "日本", height: "163cm", colorName: "ストロベリーレッド", colorHex: "#E11D48", position: "LEAD VOCAL", bio: MEMBER_BIOS.MIYU },
+      { name: "SENA（セナ）", birth: "2000.10.30", origin: "日本・韓国", height: "166cm", colorName: "グレープパープル", colorHex: "#9333EA", position: "LEADER / LEAD RAPPER / SUB VOCAL", bio: MEMBER_BIOS.SENA },
+      { name: "YUA（ユア）", birth: "2001.10.01", origin: "日本", height: "158cm", colorName: "ピーチブロッサム", colorHex: "#FDA4AF", position: "SUB VOCAL", bio: MEMBER_BIOS.YUA },
+      { name: "MAHIRO（マヒロ）", birth: "2002.01.26", origin: "日本", height: "165cm", colorName: "メロンミント", colorHex: "#4ADE80", position: "MAIN RAPPER / LEAD DANCER", bio: MEMBER_BIOS.MAHIRO },
+      { name: "KANON（カノン）", birth: "2002.10.08", origin: "日本", height: "157cm", colorName: "マンダリンオレンジ", colorHex: "#FB923C", position: "MAIN VOCAL", bio: MEMBER_BIOS.KANON },
+      { name: "MEI（メイ）", birth: "2004.03.12", origin: "日本", height: "155cm", colorName: "レモンイエロー", colorHex: "#FDE047", position: "MAIN DANCER / SUB VOCAL", bio: MEMBER_BIOS.MEI }
     ],
     history: [
       { year: "2018", text: "MIYUがサバイバル番組『DAY-FLY GIRLS』に出演し、注目を集める" },
@@ -429,76 +263,13 @@ const ARTISTS_DATA = [
     fandom: "Boo（ブー）",
     fandomOrigin: "呪文の結びの言葉であり、英語で「愛しい存在」を意味する語から名付けられた。",
     members: [
-      {
-        name: "SOHUI（ソヒ）",
-        birth: "2000.01.06",
-        origin: "韓国",
-        height: "161cm",
-        colorName: "ダスティローズ",
-        colorHex: "#F472B6",
-        position: "LEADER / LEAD VOCAL",
-        bio: "卓越した語学力と揺るぎない責任感でグループを牽引するBiBBiDiのリーダー。精神的な大黒柱としてメンバーを支えながら、端正なボーカルで楽曲の骨格を整える。"
-      },
-      {
-        name: "UNA（ウナ）",
-        birth: "2000.04.11",
-        origin: "韓国",
-        height: "168cm",
-        colorName: "アイスブルー",
-        colorHex: "#BAE6FD",
-        position: "MAIN DANCER",
-        bio: "氷の刃のように研ぎ澄まされた超高速ダンスで魅了するパフォーマンスセンター。近未来的かつクールなビジュアルが、グループの幻想的なコンセプトを鋭く際立たせる。"
-      },
-      {
-        name: "SUI（スイ）",
-        birth: "2000.12.29",
-        origin: "中国",
-        height: "163cm",
-        colorName: "エメラルド",
-        colorHex: "#10B981",
-        position: "LEAD VOCAL",
-        bio: "気品あるドールのような佇まいと圧倒的な透明感を放つビジュアルセンター。優雅で端正なボーカルワークにより、ダークファンタジーの世界観に純粋な美しさを添える。"
-      },
-      {
-        name: "GARAM（ガラム）",
-        birth: "2001.04.17",
-        origin: "韓国",
-        height: "164cm",
-        colorName: "スモーキーチャコール",
-        colorHex: "#52525B",
-        position: "MAIN RAPPER",
-        bio: "重みと凄みを感じさせるディープな低音ラップを操るメインラッパー。クールで揺るぎない存在感により、ゴシック調の重厚なトラックをさらに深く沈み込ませる。"
-      },
-      {
-        name: "HEEJIN（ヒジン）",
-        birth: "2001.10.08",
-        origin: "韓国",
-        height: "172cm",
-        colorName: "アンバーゴールド",
-        colorHex: "#D97706",
-        position: "SUB VOCAL",
-        bio: "ソウルフルで深みのある音色と豊かな表現力を持つボーカリスト。繊細な感情の機微を捉えた歌唱により、ドラマチックなメロディラインに圧倒的な奥行きを与える。"
-      },
-      {
-        name: "RURI（ルリ）",
-        birth: "2002.09.21",
-        origin: "日本",
-        height: "165cm",
-        colorName: "ミッドナイトブルー",
-        colorHex: "#1E3A8A",
-        position: "SUB VOCAL / SUB RAPPER",
-        bio: "緻密な表情演技と緩急あるパフォーマンスに定評があるオールラウンダー。無垢な愛らしさから冷徹な眼差しまで自在に操り、ステージに鮮烈なコントラストを描く。"
-      },
-      {
-        name: "CYRA（サイラ）",
-        birth: "2002.10.17",
-        origin: "オーストラリア",
-        height: "165cm",
-        colorName: "バーミリオン",
-        colorHex: "#EA580C",
-        position: "MAIN VOCAL",
-        bio: "事務所屈指の広い音域と圧倒的な声量を誇るメインボーカル。クライマックスを貫く力強いハイトーンシャウトにより、グループの音楽的スケールを決定づける。"
-      }
+      { name: "SOHUI（ソヒ）", birth: "2000.01.06", origin: "韓国", height: "161cm", colorName: "ダスティローズ", colorHex: "#F472B6", position: "LEADER / LEAD VOCAL", bio: MEMBER_BIOS.SOHUI },
+      { name: "UNA（ウナ）", birth: "2000.04.11", origin: "韓国", height: "168cm", colorName: "アイスブルー", colorHex: "#BAE6FD", position: "MAIN DANCER", bio: MEMBER_BIOS.UNA },
+      { name: "SUI（スイ）", birth: "2000.12.29", origin: "中国", height: "163cm", colorName: "エメラルド", colorHex: "#10B981", position: "LEAD VOCAL", bio: MEMBER_BIOS.SUI },
+      { name: "GARAM（ガラム）", birth: "2001.04.17", origin: "韓国", height: "164cm", colorName: "スモーキーチャコール", colorHex: "#52525B", position: "MAIN RAPPER", bio: MEMBER_BIOS.GARAM },
+      { name: "HEEJIN（ヒジン）", birth: "2001.10.08", origin: "韓国", height: "172cm", colorName: "アンバーゴールド", colorHex: "#D97706", position: "SUB VOCAL", bio: MEMBER_BIOS.HEEJIN },
+      { name: "RURI（ルリ）", birth: "2002.09.21", origin: "日本", height: "165cm", colorName: "ミッドナイトブルー", colorHex: "#1E3A8A", position: "SUB VOCAL / SUB RAPPER", bio: MEMBER_BIOS.RURI },
+      { name: "CYRA（サイラ）", birth: "2002.10.17", origin: "オーストラリア", height: "165cm", colorName: "バーミリオン", colorHex: "#EA580C", position: "MAIN VOCAL", bio: MEMBER_BIOS.CYRA }
     ],
     history: [
       { year: "2014", text: "オーディションによりSOHUIが入所" },
@@ -525,56 +296,11 @@ const ARTISTS_DATA = [
     fandom: "EN-CORE（アンコール）",
     fandomOrigin: "「情熱の核（CORE）の中に（EN）存在する」という意味と、鳴り止まぬ「アンコール」の二重の意味を持つ。",
     members: [
-      {
-        name: "JIHO（ジホ）",
-        birth: "1997.09.01",
-        origin: "韓国",
-        height: "175cm",
-        colorName: "ロイヤルブルー",
-        colorHex: "#2563EB",
-        position: "MAIN VOCAL",
-        bio: "圧倒的な声量と誠実で包容力のある歌声で楽曲の軸を支えるメインボーカル。創設期から積み上げた揺るぎない実力により、グループのサウンドに絶対的な安定感をもたらす。"
-      },
-      {
-        name: "DOHYUN（ドヒョン）",
-        birth: "1997.10.03",
-        origin: "韓国",
-        height: "179cm",
-        colorName: "プラチナシルバー",
-        colorHex: "#D1D5DB",
-        position: "LEADER / LEAD VOCAL / LEAD RAPPER",
-        bio: "グループのリーダーであり、地下スタジオを拠点に楽曲制作を統括するプロデューサー。メロウなボーカルから鋭いラップまで自在に操り、EST SQUAREの音楽的アイデンティティを牽引する。"
-      },
-      {
-        name: "IAN（イアン）",
-        birth: "1999.07.10",
-        origin: "韓国",
-        height: "175cm",
-        colorName: "ディープインディゴ",
-        colorHex: "#6D28D9",
-        position: "MAIN DANCER / LEAD VOCAL",
-        bio: "強靭な体幹から繰り出されるしなやかかつ力強いダンスが武器のセンター。ステージに立った瞬間に空気を一変させる憑依的なパフォーマンスで、観る者を圧倒する。"
-      },
-      {
-        name: "ZAK（ザック）",
-        birth: "1999.08.02",
-        origin: "カナダ",
-        height: "171cm",
-        colorName: "ネオンコーラル",
-        colorHex: "#F43F5E",
-        position: "MAIN RAPPER / SUB VOCAL",
-        bio: "超高速のトラップラップと重低音フロウを操るメインラッパー。独自のグルーヴ感と緻密なライミングにより、ハイセンスなトラックへ鋭利なアクセントを刻み込む。"
-      },
-      {
-        name: "TAEHEE（テヒ）",
-        birth: "2000.01.17",
-        origin: "韓国",
-        height: "177cm",
-        colorName: "クリアスカイ",
-        colorHex: "#38BDF8",
-        position: "MAIN DANCER / SUB RAPPER",
-        bio: "俳優部門出身ならではの豊かな表情演技と気品ある低音ラップが光るビジュアルセンター。高身長を活かしたダイナミックなダンスで、ステージの視覚的完成度を高める。"
-      }
+      { name: "JIHO（ジホ）", birth: "1997.09.01", origin: "韓国", height: "175cm", colorName: "ロイヤルブルー", colorHex: "#2563EB", position: "MAIN VOCAL", bio: MEMBER_BIOS.JIHO },
+      { name: "DOHYUN（ドヒョン）", birth: "1997.10.03", origin: "韓国", height: "179cm", colorName: "プラチナシルバー", colorHex: "#D1D5DB", position: "LEADER / LEAD VOCAL / LEAD RAPPER", bio: MEMBER_BIOS.DOHYUN },
+      { name: "IAN（イアン）", birth: "1999.07.10", origin: "韓国", height: "175cm", colorName: "ディープインディゴ", colorHex: "#6D28D9", position: "MAIN DANCER / LEAD VOCAL", bio: MEMBER_BIOS.IAN },
+      { name: "ZAK（ザック）", birth: "1999.08.02", origin: "カナダ", height: "171cm", colorName: "ネオンコーラル", colorHex: "#F43F5E", position: "MAIN RAPPER / SUB VOCAL", bio: MEMBER_BIOS.ZAK },
+      { name: "TAEHEE（テヒ）", birth: "2000.01.17", origin: "韓国", height: "177cm", colorName: "クリアスカイ", colorHex: "#38BDF8", position: "MAIN DANCER / SUB RAPPER", bio: MEMBER_BIOS.TAEHEE }
     ],
     history: [
       { year: "2012", text: "音楽部門の設立とともに、創設期メンバーとしてJIHO、DOHYUNが入所" },
@@ -601,16 +327,7 @@ const ARTISTS_DATA = [
     fandom: "—",
     fandomOrigin: "ソロアーティストとして確固たる地位を築き、現在はスペシャルユニット「ASƧEMBLE」でも中核を担う。",
     members: [
-      {
-        name: "NARI（ナリ）",
-        birth: "1997.02.11",
-        origin: "韓国",
-        height: "168cm",
-        colorName: "シルクアイボリー",
-        colorHex: "#F5EFE6",
-        position: "SOLO ARTIST / MAIN VOCAL",
-        bio: "繊細なブレスから圧倒的なロングトーンまで自在に操るEST SQUAREの代表ボーカリスト。創設期からのキャリアとグループ活動を経てソロとして覚醒し、韓国音楽シーンに確かな足跡を刻み続けている。"
-      }
+      { name: "NARI（ナリ）", birth: "1997.02.11", origin: "韓国", height: "168cm", colorName: "シルクアイボリー", colorHex: "#F5EFE6", position: "SOLO ARTIST / MAIN VOCAL", bio: MEMBER_BIOS.NARI }
     ],
     history: [
       { year: "2012", text: "スカウトによりEST SQUARE音楽部門の創設期メンバーとして入所" },

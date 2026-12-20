@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EST SQUARE - Stylesheet (Noto Sans & Fully Unified Banner Height)
+   EST SQUARE - Stylesheet (Minimal Member Grid + Member Detail Modal)
    ========================================================================== */
 
 :root {
@@ -1118,7 +1118,7 @@ a {
 }
 
 /* ==========================================================================
-   ARTIST DETAIL PAGE (PC & スマホ完全統一縦幅 + NARI Soft-Edge Blend)
+   ARTIST DETAIL PAGE (Banner + Minimal 7-Col/2-Col Member Grid)
    ========================================================================== */
 .artist-detail-banner {
   width: 100%;
@@ -1197,7 +1197,7 @@ a {
 }
 
 .artist-detail-body {
-  max-width: 960px;
+  max-width: 1080px;
   margin: 0 auto;
   padding: 36px 24px 96px;
 }
@@ -1364,128 +1364,71 @@ a {
   margin-bottom: 28px;
 }
 
-.members-grid {
+/* ==========================================================================
+   MINIMAL MEMBER GRID (BABYMONSTER風: 枠なし写真+名前 / PC最大7列・スマホ2列)
+   ========================================================================== */
+.members-minimal-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(var(--member-cols, 7), minmax(0, 1fr));
+  gap: 20px 14px;
 }
 
-.members-grid.is-solo {
-  grid-template-columns: minmax(0, 340px);
+.members-minimal-grid.is-solo {
+  grid-template-columns: minmax(0, 200px);
 }
 
-.member-card {
-  background: linear-gradient(
-    165deg,
-    color-mix(in srgb, var(--member-color, #ffffff) 14%, #242424) 0%,
-    #202020 72%
-  );
-  border: 1px solid color-mix(in srgb, var(--member-color, #ffffff) 35%, rgba(255, 255, 255, 0.12));
-  border-radius: 16px;
-  overflow: hidden;
+.member-tile {
   display: flex;
   flex-direction: column;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+  background: transparent;
+  border: none;
+  transition: opacity 0.25s ease;
 }
 
-.member-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--member-color, #ffffff);
-  box-shadow: 0 10px 26px color-mix(in srgb, var(--member-color, #ffffff) 22%, transparent);
-}
-
-.member-photo-wrap {
+.member-tile-photo {
   width: 100%;
   aspect-ratio: 1 / 1;
   background: #141414;
   overflow: hidden;
-  border-bottom: 2px solid color-mix(in srgb, var(--member-color, #ffffff) 80%, rgba(255, 255, 255, 0.2));
+  margin-bottom: 10px;
+  position: relative;
 }
 
-.member-photo-wrap img {
+.member-tile-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.45s ease;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
 }
 
-.member-card:hover .member-photo-wrap img {
-  transform: scale(1.04);
+.member-tile:hover .member-tile-photo img {
+  transform: scale(1.06);
+  filter: brightness(1.08);
 }
 
-.member-info {
-  padding: 16px;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.member-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 2px;
-}
-
-.member-name {
+.member-tile-name {
   font-family: var(--font-eng);
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  line-height: 1.2;
 }
 
-.member-color-dot {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 10.5px;
-  color: var(--text-offwhite);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.member-color-dot i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  display: inline-block;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-}
-
-.member-kana {
-  font-size: 12px;
-  color: var(--text-offwhite);
-  line-height: 1.3;
-  margin-bottom: 4px;
-}
-
-.member-sub {
+.member-tile-kana {
   font-size: 11.5px;
   color: var(--text-muted);
-  margin-bottom: 8px;
+  margin-top: 2px;
+  line-height: 1.3;
 }
 
-.member-pos {
-  display: inline-block;
-  align-self: flex-start;
-  font-family: var(--font-eng);
-  font-size: 10.5px;
-  letter-spacing: 0.05em;
-  padding: 2px 9px;
-  border: 1px solid color-mix(in srgb, var(--member-color, #ffffff) 55%, rgba(255, 255, 255, 0.25));
-  background: rgba(26, 26, 26, 0.5);
-  border-radius: 4px;
-  margin-bottom: 10px;
-}
-
-.member-bio {
-  font-size: 12.5px;
-  color: var(--text-offwhite);
-  line-height: 1.65;
-}
-
+/* ==========================================================================
+   HISTORY & PAGER
+   ========================================================================== */
 .detail-history-list {
   display: flex;
   flex-direction: column;
@@ -1531,7 +1474,7 @@ a {
 }
 
 /* ==========================================================================
-   NEWSROOM & NEWS MODAL
+   NEWSROOM & MODALS (News + Individual Member Modal)
    ========================================================================== */
 .news-grid {
   display: grid;
@@ -1599,7 +1542,7 @@ a {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(16, 16, 16, 0.85);
+  background: rgba(16, 16, 16, 0.86);
   backdrop-filter: blur(8px);
   display: flex;
   justify-content: center;
@@ -1618,12 +1561,17 @@ a {
 .modal-dialog {
   width: 100%;
   max-width: 720px;
-  max-height: 85dvh;
+  max-height: 88dvh;
   overflow-y: auto;
-  background: #1E1E1E;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--modal-accent, #ffffff) 10%, #1E1E1E) 0%,
+    #1C1C1C 45%
+  );
+  border: 1px solid color-mix(in srgb, var(--modal-accent, #ffffff) 38%, rgba(255, 255, 255, 0.22));
+  border-top: 3px solid var(--modal-accent, #ffffff);
   border-radius: 24px;
-  padding: 36px 32px;
+  padding: 32px;
   position: relative;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
 }
@@ -1648,6 +1596,118 @@ a {
 .modal-close-btn:hover {
   background: #fff;
   color: #1A1A1A;
+}
+
+/* メンバー詳細モーダル専用レイアウト */
+.member-modal-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 28px;
+  align-items: start;
+  padding-top: 6px;
+}
+
+.member-modal-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #141414;
+  border: 1px solid color-mix(in srgb, var(--modal-accent, #ffffff) 45%, rgba(255, 255, 255, 0.15));
+}
+
+.member-modal-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.member-modal-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.member-modal-group {
+  font-family: var(--font-eng);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.member-modal-name {
+  font-family: var(--font-eng);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+}
+
+.member-modal-kana {
+  font-size: 13px;
+  color: var(--text-offwhite);
+  margin-top: 4px;
+  margin-bottom: 14px;
+}
+
+.member-modal-specs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.member-spec-box {
+  background: rgba(26, 26, 26, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.member-spec-box strong {
+  display: block;
+  font-family: var(--font-eng);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.member-spec-box span {
+  font-size: 13px;
+  color: #fff;
+}
+
+.member-modal-bio {
+  font-size: 13.5px;
+  color: var(--text-offwhite);
+  line-height: 1.8;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.member-modal-nav {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.member-modal-nav-btn {
+  font-family: var(--font-eng);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+
+.member-modal-nav-btn:hover {
+  color: #fff;
 }
 
 /* ==========================================================================
@@ -1715,12 +1775,15 @@ a {
 /* ==========================================================================
    RESPONSIVE
    ========================================================================== */
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .facility-grid,
   .artists-grid,
-  .news-grid,
-  .members-grid {
+  .news-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .members-minimal-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -1751,10 +1814,28 @@ a {
   .facility-grid,
   .artists-grid,
   .news-grid,
-  .detail-meta-strip,
-  .members-grid,
-  .members-grid.is-solo {
+  .detail-meta-strip {
     grid-template-columns: 1fr;
+  }
+
+  /* スマホ時は確実に2列！ */
+  .members-minimal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+
+  .members-minimal-grid.is-solo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .member-modal-layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .member-modal-photo {
+    max-width: 240px;
+    margin: 0 auto;
   }
 
   .detail-brand-header {
