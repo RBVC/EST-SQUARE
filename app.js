@@ -190,7 +190,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // ------------------------------------------------------------------------
   // 4. モーダル共通制御（メンバー詳細 & ニュース詳細）
   // ------------------------------------------------------------------------
-  function openModal(html, accentHex = "#ffffff") {
+  function openModal(html, accentHex = "#ffffff", isMember = false) {
+    modalDialog.classList.toggle("is-member-modal", isMember);
     modalDialog.style.setProperty("--modal-accent", accentHex);
     modalBody.innerHTML = html;
     modal.classList.add("open");
@@ -270,7 +271,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
       </div>
       ${navHTML}
-    `, m.colorHex);
+    `, m.colorHex, true);
 
     modalBody.querySelectorAll("[data-jump-member]").forEach((btn) => {
       btn.addEventListener("click", () => openMemberModal(artistId, Number(btn.dataset.jumpMember)));
@@ -278,7 +279,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ------------------------------------------------------------------------
-  // 5. アーティスト個別ページ（ミニマルグリッド＋クリックで詳細モーダル）
+  // 5. アーティスト個別ページ
   // ------------------------------------------------------------------------
   const artistDetailRoot = document.getElementById("artist-detail-root");
 
@@ -310,7 +311,6 @@ document.addEventListener("DOMContentLoaded", () => {
       `).join("");
     }
 
-    // ページ上は画像＋名前だけのミニマル表示（押したら詳細モーダル！）
     const membersHTML = artist.members.map((m, idx) => {
       const { eng, kana } = parseMemberName(m.name);
       const imgSrc = getMemberImage(m.name);
@@ -387,7 +387,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         <div class="detail-section">
           <h2 class="detail-section-heading">MEMBERS (${artist.members.length})</h2>
-          <div class="members-minimal-grid ${isSolo ? "is-solo" : ""}" style="--member-cols: ${Math.min(artist.members.length, 7)};">
+          <div class="members-minimal-grid">
             ${membersHTML}
           </div>
         </div>
@@ -405,7 +405,6 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
     `;
 
-    // メンバータイルクリックで詳細モーダルを開く
     artistDetailRoot.querySelectorAll(".member-tile").forEach((tile) => {
       tile.addEventListener("click", () => openMemberModal(artistId, Number(tile.dataset.memberIndex)));
     });
@@ -629,7 +628,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <h2 style="font-size: 24px; font-weight: 700; line-height: 1.4; margin-bottom: 24px;">${item.title}</h2>
         <div style="font-size: 14.5px; color: #e9e6e2; line-height: 1.9; white-space: pre-line;">${item.body}</div>
       </div>
-    `, "#ffffff");
+    `, "#ffffff", false);
   }
 
   // 初期実行
