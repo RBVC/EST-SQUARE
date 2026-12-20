@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EST SQUARE - Stylesheet (Full-Width Unified Banner Edition)
+   EST SQUARE - Stylesheet (Z-RHIZ Height Unified & Solo Square Edition)
    ========================================================================== */
 
 :root {
@@ -1118,7 +1118,7 @@ a {
 }
 
 /* ==========================================================================
-   ARTIST DETAIL PAGE (Full-Width Banner with Unified Height)
+   ARTIST DETAIL PAGE (Z-RHIZ 5-Member Height Unified + NARI Square)
    ========================================================================== */
 .artist-detail-banner {
   width: 100%;
@@ -1126,10 +1126,10 @@ a {
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* 全グループ・NARI共通：全幅100%、縦サイズをKNOCKTURN基準の高さに統一 */
+/* 全グループ共通：全幅100%、縦サイズをZ-RHIZ（5人・4:5相当）の高さに統一 */
 .detail-member-strip {
   width: 100%;
-  height: clamp(120px, 28vw, 400px);
+  height: clamp(100px, 25vw, 340px);
   display: grid;
   grid-template-rows: 100%;
   gap: 2px;
@@ -1153,15 +1153,28 @@ a {
   display: block;
 }
 
+/* NARI（ソロ）：中央に正方形ドン！PCでは同じ高さ340pxで綺麗に揃う */
 .detail-member-strip.is-solo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   gap: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--detail-accent, #ffffff) 16%, transparent) 0%,
+    #121212 70%
+  );
+}
+
+.detail-member-strip.is-solo .detail-strip-item {
+  width: clamp(220px, 25vw, 340px);
+  height: 100%;
 }
 
 .detail-member-strip.is-solo .detail-strip-item img {
-  object-position: center 22%;
+  object-position: center 15%;
 }
 
-/* バナー下のボディ */
 .artist-detail-body {
   max-width: 960px;
   margin: 0 auto;
@@ -1721,6 +1734,14 @@ a {
   .members-grid,
   .members-grid.is-solo {
     grid-template-columns: 1fr;
+  }
+
+  .detail-member-strip.is-solo {
+    height: 240px;
+  }
+
+  .detail-member-strip.is-solo .detail-strip-item {
+    width: 240px;
   }
 
   .detail-brand-header {
