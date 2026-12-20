@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EST SQUARE - Stylesheet (Logo & Dynamic Color Edition)
+   EST SQUARE - Stylesheet (Icon + Transparent Font Logo Edition)
    ========================================================================== */
 
 :root {
@@ -149,9 +149,9 @@ a {
 }
 
 .header-logo-img {
-  height: 54px;
+  height: 40px;
   width: auto;
-  max-width: 180px;
+  max-width: 200px;
   object-fit: contain;
   display: block;
 }
@@ -406,30 +406,7 @@ a {
 }
 
 /* ==========================================================================
-   2-ROW MOSAIC COLLAGE
-   ========================================================================== */
-.collage-row {
-  flex: 1;
-  display: flex;
-  gap: 2px;
-  min-height: 0;
-}
-
-.collage-row img {
-  flex: 1;
-  min-width: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
-}
-
-.collage-row.is-solo img {
-  object-position: center 15%;
-}
-
-/* ==========================================================================
-   HOME PAGE & HERO LOGO / COLLAGE
+   HOME PAGE & HERO LOGO / ICON BACKDROP
    ========================================================================== */
 .hero-section {
   position: relative;
@@ -465,15 +442,32 @@ a {
   pointer-events: auto;
 }
 
-.hero-photo-backdrop {
+.hero-icon-backdrop {
   position: absolute;
   inset: 0;
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  background: #000;
+  align-items: center;
+  justify-content: center;
   z-index: 0;
-  opacity: 0.4;
+  opacity: 0.24;
+  pointer-events: none;
+}
+
+.hero-icon-backdrop img {
+  max-height: 80%;
+  max-width: 80%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.hero-icon-backdrop.is-solo img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 20%;
   filter: grayscale(35%) contrast(1.08);
 }
 
@@ -503,23 +497,23 @@ a {
   padding: 4px 14px;
   border: 1px solid color-mix(in srgb, var(--slide-accent, #ffffff) 55%, rgba(255, 255, 255, 0.3));
   border-radius: 999px;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
   background: rgba(0, 0, 0, 0.55);
   color: var(--text-offwhite);
 }
 
 .hero-logo-wrap {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   display: flex;
   justify-content: center;
 }
 
 .hero-logo-img {
-  height: clamp(120px, 20vw, 190px);
+  height: clamp(64px, 11vw, 110px);
   width: auto;
-  max-width: min(360px, 85vw);
+  max-width: min(460px, 88vw);
   object-fit: contain;
-  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.85));
+  filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.85));
 }
 
 .hero-title {
@@ -590,9 +584,9 @@ a {
 }
 
 .statement-logo-img {
-  height: 110px;
+  height: 54px;
   width: auto;
-  max-width: 260px;
+  max-width: min(320px, 82vw);
   object-fit: contain;
   margin: 0 auto 12px;
   display: block;
@@ -654,11 +648,11 @@ a {
 }
 
 .company-logo-img {
-  height: 140px;
+  height: 150px;
   width: auto;
-  max-width: 300px;
+  max-width: 260px;
   object-fit: contain;
-  margin: 8px auto 12px;
+  margin: 10px auto 14px;
   display: block;
 }
 
@@ -838,7 +832,7 @@ a {
 }
 
 /* ==========================================================================
-   FILTER BAR & ARTISTS GRID (Clean Face Photo + Logo Below)
+   FILTER BAR & ARTISTS GRID (Group Icon Visual + Font Transparent Logo)
    ========================================================================== */
 .filter-bar {
   display: flex;
@@ -900,27 +894,41 @@ a {
 }
 
 .artist-visual {
-  aspect-ratio: 6 / 5;
+  aspect-ratio: 1 / 1;
   position: relative;
-  background: #080808;
+  background: radial-gradient(
+    circle at 50% 45%,
+    color-mix(in srgb, var(--artist-color, #ffffff) 18%, #101010) 0%,
+    #060606 82%
+  );
   border-bottom: 1px solid color-mix(in srgb, var(--artist-color, #ffffff) 35%, rgba(255, 255, 255, 0.12));
   overflow: hidden;
-}
-
-.artist-collage {
-  position: absolute;
-  inset: 0;
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  background: #000;
-  transition: transform 0.6s ease, filter 0.4s ease;
-  filter: brightness(0.9) contrast(1.04);
+  align-items: center;
+  justify-content: center;
 }
 
-.artist-card:hover .artist-collage {
-  transform: scale(1.04);
-  filter: brightness(1) contrast(1.06);
+.artist-icon-img {
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.45s ease;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.7));
+}
+
+.artist-solo-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+  transition: transform 0.55s ease;
+}
+
+.artist-card:hover .artist-icon-img,
+.artist-card:hover .artist-solo-photo {
+  transform: scale(1.05);
 }
 
 .artist-type-pill {
@@ -945,9 +953,9 @@ a {
   flex-direction: column;
 }
 
-/* カード内ロゴエリア（上イラスト＋下文字を切らずに表示） */
+/* カード内ロゴエリア（各グループの _font_transparent.png） */
 .artist-card-brand {
-  height: 82px;
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -958,11 +966,12 @@ a {
 
 .artist-card-logo {
   max-height: 100%;
-  max-width: 100%;
+  max-width: 86%;
   width: auto;
   height: auto;
   object-fit: contain;
   display: block;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.65));
 }
 
 .artist-card-textlogo {
@@ -1071,7 +1080,7 @@ a {
 }
 
 /* ==========================================================================
-   MODAL (Group Logo & Member Color Dynamic Theme)
+   MODAL (Group Font Logo + Member Color Cards)
    ========================================================================== */
 .modal-backdrop {
   position: fixed;
@@ -1144,11 +1153,12 @@ a {
 }
 
 .modal-artist-logo {
-  height: 115px;
+  height: 64px;
   width: auto;
-  max-width: min(300px, 100%);
+  max-width: min(360px, 100%);
   object-fit: contain;
   display: block;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.7));
 }
 
 .modal-artist-title {
@@ -1364,13 +1374,13 @@ a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .footer-logo-img {
-  height: 68px;
+  height: 36px;
   width: auto;
-  max-width: 180px;
+  max-width: 220px;
   object-fit: contain;
   display: block;
 }

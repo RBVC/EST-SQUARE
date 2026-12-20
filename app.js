@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileMenu = document.getElementById("mobile-menu");
 
   // ------------------------------------------------------------------------
-  // ヘルパー：名前分割、./image/profile/ パス生成、2段モザイク生成
+  // ヘルパー：メンバー名の英字/カタカナ分割、./image/profile/ パス生成
   // ------------------------------------------------------------------------
   function parseMemberName(fullName) {
     const match = fullName.match(/^([^（]+)（([^）]+)）$/);
@@ -22,25 +22,6 @@ document.addEventListener("DOMContentLoaded", () => {
   function getMemberImage(memberName) {
     const { eng } = parseMemberName(memberName);
     return `./image/profile/${eng.toLowerCase()}.png`;
-  }
-
-  function buildCollageHTML(members) {
-    const count = members.length;
-    const imgTag = (m) =>
-      `<img src="${getMemberImage(m.name)}" alt="${m.name}" loading="lazy" onerror="this.style.display='none'" />`;
-
-    if (count === 1) {
-      return `<div class="collage-row is-solo">${imgTag(members[0])}</div>`;
-    }
-
-    const topCount = Math.ceil(count / 2);
-    const topMembers = members.slice(0, topCount);
-    const bottomMembers = members.slice(topCount);
-
-    return `
-      <div class="collage-row">${topMembers.map(imgTag).join("")}</div>
-      <div class="collage-row">${bottomMembers.map(imgTag).join("")}</div>
-    `;
   }
 
   // ------------------------------------------------------------------------
@@ -97,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ------------------------------------------------------------------------
-  // 3. HOME ヒーロースライダー（公式ロゴ＆2段モザイク背景）
+  // 3. HOME ヒーロースライダー（背景アイコン + 透過フォントロゴ）
   // ------------------------------------------------------------------------
   const heroSlider = document.getElementById("hero-slider");
   const heroDots = document.getElementById("hero-dots");
@@ -105,26 +86,29 @@ document.addEventListener("DOMContentLoaded", () => {
   let slideInterval = null;
 
   function renderHeroSlider() {
-    heroSlider.innerHTML = ARTISTS_DATA.map((artist, idx) => `
-      <div class="hero-slide ${idx === 0 ? "active" : ""}" style="--slide-accent: ${artist.accentHex};">
-        <div class="hero-photo-backdrop">
-          ${buildCollageHTML(artist.members)}
+    heroSlider.innerHTML = ARTISTS_DATA.map((artist, idx) => {
+      const isSolo = artist.type === "SOLO";
+      return `
+        <div class="hero-slide ${idx === 0 ? "active" : ""}" style="--slide-accent: ${artist.accentHex};">
+          <div class="hero-icon-backdrop ${isSolo ? "is-solo" : ""}">
+            <img src="${artist.icon}" alt="" onerror="this.style.display='none'" />
+          </div>
+          <div class="hero-slide-bg"></div>
+          <div class="hero-slide-content">
+            <span class="hero-tag">${artist.type} / ${artist.period}</span>
+            ${artist.logo
+              ? `<div class="hero-logo-wrap"><img src="${artist.logo}" alt="${artist.name}" class="hero-logo-img" /></div>`
+              : `<h1 class="hero-title">${artist.name}</h1>`
+            }
+            <p class="hero-hangul">${artist.hangul} &middot; ${artist.reading}</p>
+            <p class="hero-desc">${artist.concept}</p>
+            <button class="tbl-pill-btn hero-detail-trigger" data-artist-id="${artist.id}">
+              <span>DISCOVER</span>
+            </button>
+          </div>
         </div>
-        <div class="hero-slide-bg"></div>
-        <div class="hero-slide-content">
-          <span class="hero-tag">${artist.type} / ${artist.period}</span>
-          ${artist.logo
-            ? `<div class="hero-logo-wrap"><img src="${artist.logo}" alt="${artist.name}" class="hero-logo-img" /></div>`
-            : `<h1 class="hero-title">${artist.name}</h1>`
-          }
-          <p class="hero-hangul">${artist.hangul} &middot; ${artist.reading}</p>
-          <p class="hero-desc">${artist.concept}</p>
-          <button class="tbl-pill-btn hero-detail-trigger" data-artist-id="${artist.id}">
-            <span>DISCOVER</span>
-          </button>
-        </div>
-      </div>
-    `).join("");
+      `;
+    }).join("");
 
     heroDots.innerHTML = ARTISTS_DATA.map((_, idx) => `
       <button class="hero-dot ${idx === 0 ? "active" : ""}" data-slide="${idx}" aria-label="Slide ${idx + 1}"></button>
@@ -179,7 +163,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ------------------------------------------------------------------------
-  // 5. ARTISTS 一覧 & フィルター（モザイク＋下部に公式ロゴ配置）
+  // 5. ARTISTS 一覧 & フィルター（グループアイコン + 透過フォントロゴ）
   // ------------------------------------------------------------------------
   const artistsGrid = document.getElementById("artists-grid");
   const artistFilters = document.getElementById("artist-filters");
@@ -189,30 +173,36 @@ document.addEventListener("DOMContentLoaded", () => {
       ? ARTISTS_DATA
       : ARTISTS_DATA.filter((a) => a.type === filter);
 
-    artistsGrid.innerHTML = list.map((artist) => `
-      <article class="artist-card" data-artist-id="${artist.id}" style="--artist-color: ${artist.accentHex};">
-        <div class="artist-visual">
-          <span class="artist-type-pill">${artist.type}</span>
-          <div class="artist-collage">
-            ${buildCollageHTML(artist.members)}
+    artistsGrid.innerHTML = list.map((artist) => {
+      const isSolo = artist.type === "SOLO";
+      return `
+        <article class="artist-card" data-artist-id="${artist.id}" style="--artist-color: ${artist.accentHex};">
+          <div class="artist-visual">
+            <span class="artist-type-pill">${artist.type}</span>
+            <img
+              src="${artist.icon}"
+              alt="${artist.name}"
+              class="${isSolo ? "artist-solo-photo" : "artist-icon-img"}"
+              loading="lazy"
+            />
           </div>
-        </div>
-        <div class="artist-card-body">
-          <div class="artist-card-brand">
-            ${artist.logo
-              ? `<img src="${artist.logo}" alt="${artist.name}" class="artist-card-logo" />`
-              : `<div class="artist-card-textlogo">${artist.name}</div>`
-            }
+          <div class="artist-card-body">
+            <div class="artist-card-brand">
+              ${artist.logo
+                ? `<img src="${artist.logo}" alt="${artist.name}" class="artist-card-logo" />`
+                : `<div class="artist-card-textlogo">${artist.name}</div>`
+              }
+            </div>
+            <div class="artist-card-meta">
+              <span>${artist.period}</span>
+              <span>${artist.members.length} MEMBER${artist.members.length > 1 ? "S" : ""}</span>
+            </div>
+            <p class="artist-card-concept">${artist.concept}</p>
+            <span class="artist-card-link">VIEW PROFILE &rarr;</span>
           </div>
-          <div class="artist-card-meta">
-            <span>${artist.period}</span>
-            <span>${artist.members.length} MEMBER${artist.members.length > 1 ? "S" : ""}</span>
-          </div>
-          <p class="artist-card-concept">${artist.concept}</p>
-          <span class="artist-card-link">VIEW PROFILE &rarr;</span>
-        </div>
-      </article>
-    `).join("");
+        </article>
+      `;
+    }).join("");
 
     artistsGrid.querySelectorAll(".artist-card").forEach((card) => {
       card.addEventListener("click", () => openArtistModal(card.dataset.artistId));
