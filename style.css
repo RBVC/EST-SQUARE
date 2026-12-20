@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EST SQUARE - Stylesheet (Fira Sans Condensed & Unified Banner Edition)
+   EST SQUARE - Stylesheet (Noto Sans & Fully Unified Banner Height)
    ========================================================================== */
 
 :root {
@@ -11,8 +11,8 @@
   --text-muted: #a0a0a0;
   --border-subtle: rgba(255, 255, 255, 0.14);
   --border-strong: rgba(255, 255, 255, 0.7);
-  --font-sans: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-eng: "Fira Sans Condensed", "Noto Sans JP", sans-serif;
+  --font-sans: "Noto Sans JP", "Noto Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-eng: "Noto Sans", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
   --header-height: 76px;
 }
 
@@ -106,7 +106,7 @@ a {
 
 .nav-btn {
   font-family: var(--font-eng);
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.14em;
   color: rgba(255, 255, 255, 0.65);
@@ -143,7 +143,7 @@ a {
   position: absolute;
   top: calc(100% + 12px);
   left: 0;
-  min-width: 196px;
+  min-width: 210px;
   background: #1A1A1A;
   border: 1px solid rgba(255, 255, 255, 0.55);
   padding: 12px 0;
@@ -176,7 +176,7 @@ a {
   text-align: left;
   padding: 7px 22px 7px 26px;
   font-family: var(--font-eng);
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.08em;
   color: rgba(255, 255, 255, 0.72);
@@ -248,7 +248,7 @@ a {
 
 .social-link {
   font-family: var(--font-eng);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--text-muted);
@@ -328,7 +328,7 @@ a {
 
 .mobile-nav-btn {
   font-family: var(--font-eng);
-  font-size: 30px;
+  font-size: 26px;
   font-weight: 700;
   letter-spacing: 0.14em;
   color: rgba(255, 255, 255, 0.58);
@@ -378,7 +378,7 @@ a {
 
 .mobile-sub-btn {
   font-family: var(--font-eng);
-  font-size: 16px;
+  font-size: 15px;
   letter-spacing: 0.12em;
   color: rgba(255, 255, 255, 0.72);
   padding: 3px 12px;
@@ -438,10 +438,10 @@ a {
 
 .page-hero-title {
   font-family: var(--font-eng);
-  font-size: clamp(40px, 6vw, 64px);
+  font-size: clamp(36px, 5.5vw, 56px);
   font-weight: 700;
   letter-spacing: 0.08em;
-  line-height: 1.05;
+  line-height: 1.08;
 }
 
 /* ==========================================================================
@@ -459,7 +459,7 @@ a {
 
 .tbl-heading h2 {
   font-family: var(--font-eng);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.14em;
 }
@@ -486,7 +486,7 @@ a {
   background: #fff;
   color: #1A1A1A;
   font-family: var(--font-eng);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.1em;
   position: relative;
@@ -592,8 +592,8 @@ a {
 .hero-tag {
   display: inline-block;
   font-family: var(--font-eng);
-  font-size: 12px;
-  letter-spacing: 0.24em;
+  font-size: 11px;
+  letter-spacing: 0.22em;
   padding: 4px 14px;
   border: 1px solid color-mix(in srgb, var(--slide-accent, #ffffff) 55%, rgba(255, 255, 255, 0.3));
   border-radius: 999px;
@@ -638,7 +638,7 @@ a {
 
 .hero-title {
   font-family: var(--font-eng);
-  font-size: clamp(44px, 8vw, 72px);
+  font-size: clamp(40px, 7.5vw, 64px);
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 0.95;
@@ -741,13 +741,13 @@ a {
 }
 
 .section-header-row .eng-title {
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 700;
 }
 
 .text-link-btn {
   font-family: var(--font-eng);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.1em;
   color: var(--text-muted);
@@ -806,7 +806,7 @@ a {
 
 .info-label {
   font-family: var(--font-eng);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
   color: var(--text-muted);
@@ -853,14 +853,14 @@ a {
   font-family: var(--font-eng);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   color: #555;
   margin-bottom: 8px;
 }
 
 .facility-card h3 {
   font-family: var(--font-eng);
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 700;
   letter-spacing: 0.06em;
   margin-bottom: 14px;
@@ -880,7 +880,7 @@ a {
   background: linear-gradient(90deg, #1A1A1A 0%, #4a4a4a 100%);
   color: #fff;
   font-family: var(--font-eng);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-align: center;
@@ -909,7 +909,7 @@ a {
 
 .history-year {
   font-family: var(--font-eng);
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 700;
   letter-spacing: 0.1em;
   padding: 8px 0;
@@ -965,7 +965,7 @@ a {
 
 .filter-btn {
   font-family: var(--font-eng);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.14em;
   padding: 7px 20px;
@@ -1040,7 +1040,7 @@ a {
   top: 12px;
   left: 12px;
   font-family: var(--font-eng);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.14em;
   padding: 3px 10px;
@@ -1079,7 +1079,7 @@ a {
 
 .artist-card-textlogo {
   font-family: var(--font-eng);
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 700;
   letter-spacing: 0.1em;
   line-height: 1;
@@ -1090,7 +1090,7 @@ a {
   display: flex;
   justify-content: space-between;
   font-family: var(--font-eng);
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   color: var(--text-muted);
   margin-bottom: 8px;
@@ -1106,9 +1106,9 @@ a {
 .artist-card-link {
   margin-top: auto;
   font-family: var(--font-eng);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   color: #fff;
   opacity: 0.8;
 }
@@ -1126,7 +1126,6 @@ a {
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* 全グループ・NARI共通：PCでもスマホでも同じ縦幅 */
 .detail-member-strip {
   width: 100%;
   height: clamp(100px, 25vw, 340px);
@@ -1153,7 +1152,6 @@ a {
   display: block;
 }
 
-/* NARI（ソロ）：PCでもスマホでも同じ高さのまま中央に16:9を収め、左右をぼかす */
 .detail-member-strip.is-solo {
   position: relative;
   display: flex;
@@ -1214,7 +1212,7 @@ a {
 
 .artist-back-btn {
   font-family: var(--font-eng);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.14em;
   color: var(--text-muted);
@@ -1227,7 +1225,7 @@ a {
 
 .detail-category-pill {
   font-family: var(--font-eng);
-  font-size: 12px;
+  font-size: 11.5px;
   letter-spacing: 0.16em;
   color: var(--text-muted);
 }
@@ -1280,7 +1278,7 @@ a {
 
 .detail-text-title {
   font-family: var(--font-eng);
-  font-size: clamp(34px, 5vw, 48px);
+  font-size: clamp(30px, 5vw, 44px);
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1;
@@ -1335,7 +1333,7 @@ a {
   display: block;
   font-family: var(--font-eng);
   font-size: 11px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   color: var(--text-muted);
   margin-bottom: 4px;
 }
@@ -1358,7 +1356,7 @@ a {
 
 .detail-section-heading {
   font-family: var(--font-eng);
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: 0.1em;
   padding-bottom: 12px;
@@ -1433,9 +1431,9 @@ a {
 
 .member-name {
   font-family: var(--font-eng);
-  font-size: 19px;
+  font-size: 17px;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
 }
 
 .member-color-dot {
@@ -1473,8 +1471,8 @@ a {
   display: inline-block;
   align-self: flex-start;
   font-family: var(--font-eng);
-  font-size: 11px;
-  letter-spacing: 0.06em;
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
   padding: 2px 9px;
   border: 1px solid color-mix(in srgb, var(--member-color, #ffffff) 55%, rgba(255, 255, 255, 0.25));
   background: rgba(26, 26, 26, 0.5);
@@ -1496,7 +1494,7 @@ a {
 
 .detail-history-entry h4 {
   font-family: var(--font-eng);
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
   letter-spacing: 0.08em;
   margin-bottom: 6px;
@@ -1521,9 +1519,9 @@ a {
 
 .detail-pager-btn {
   font-family: var(--font-eng);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   color: var(--text-muted);
   transition: color 0.2s;
 }
@@ -1568,7 +1566,7 @@ a {
   gap: 12px;
   align-items: center;
   font-family: var(--font-eng);
-  font-size: 12px;
+  font-size: 11.5px;
   letter-spacing: 0.12em;
   margin-bottom: 10px;
 }
@@ -1698,7 +1696,7 @@ a {
 
 .footer-link-btn {
   font-family: var(--font-eng);
-  font-size: 12px;
+  font-size: 11.5px;
   letter-spacing: 0.14em;
   color: var(--text-muted);
 }
