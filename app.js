@@ -15,8 +15,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileArtistTrigger = document.getElementById("mobile-artist-trigger");
   const mobileArtistMenu = document.getElementById("mobile-artist-menu");
 
-  let currentActiveArtistId = null;
-
   // ------------------------------------------------------------------------
   // ヘルパー：名前分割、画像パス生成、「。」ごとの改行整形
   // ------------------------------------------------------------------------
@@ -78,7 +76,6 @@ document.addEventListener("DOMContentLoaded", () => {
     desktopTrigger.setAttribute("aria-expanded", "false");
   }
 
-  // PC：ホバーでもクリックでも開閉
   desktopDropdown.addEventListener("mouseenter", () => {
     desktopDropdown.classList.add("open");
     desktopTrigger.setAttribute("aria-expanded", "true");
@@ -98,7 +95,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // スマホ：ARTISTSアコーディオン開閉
   mobileArtistTrigger.addEventListener("click", () => {
     const isOpen = mobileAccordion.classList.toggle("open");
     mobileArtistTrigger.setAttribute("aria-expanded", String(isOpen));
@@ -130,7 +126,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const targetEl = document.getElementById(`page-${pageName}`);
     if (!targetEl) return;
 
-    currentActiveArtistId = null;
     pageViews.forEach((view) => view.classList.remove("active"));
     targetEl.classList.add("active");
 
@@ -187,7 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ------------------------------------------------------------------------
-  // 4. アーティスト個別ページ描画（モーダルではなく直接ページ遷移）
+  // 4. アーティスト個別ページ（上部に横1列メンバー写真バナー、下にロゴ等）
   // ------------------------------------------------------------------------
   const artistDetailRoot = document.getElementById("artist-detail-root");
 
@@ -200,7 +195,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const nextArtist = ARTISTS_DATA[(index + 1) % ARTISTS_DATA.length];
     const isSolo = artist.members.length === 1;
 
-    currentActiveArtistId = artistId;
+    const stripHTML = artist.members.map((m) => `
+      <div class="detail-strip-item">
+        <img src="${getMemberImage(m.name)}" alt="${m.name}" onerror="this.style.display='none'" />
+      </div>
+    `).join("");
 
     const membersHTML = artist.members.map((m) => {
       const { eng, kana } = parseMemberName(m.name);
@@ -234,23 +233,33 @@ document.addEventListener("DOMContentLoaded", () => {
     `).join("");
 
     artistDetailRoot.innerHTML = `
-      <div class="artist-detail-hero" style="--detail-accent: ${artist.accentHex};">
-        <div class="artist-detail-hero-inner">
-          <div class="artist-back-row">
-            <button class="artist-back-btn" id="detail-back-list">&larr; ALL ARTISTS</button>
-          </div>
-          <div class="detail-visual-box ${isSolo ? "is-solo" : ""}">
-            <img src="${artist.icon}" alt="${artist.name}" />
-          </div>
-          ${artist.logo
-            ? `<div class="detail-logo-wrap"><img src="${artist.logo}" alt="${artist.name}" class="detail-logo-img" /></div>`
-            : `<h1 class="detail-text-title">${artist.name}</h1>`
-          }
-          <p class="detail-sub-reading">${artist.hangul} &middot; ${artist.reading} &middot; ${artist.period}</p>
+      <!-- 最上部：メンバー横1列バナー（文字被りゼロ） -->
+      <div class="artist-detail-banner" style="--detail-accent: ${artist.accentHex};">
+        <div class="detail-member-strip ${isSolo ? "is-solo" : ""}" style="${isSolo ? "" : `grid-template-columns: repeat(${artist.members.length}, 1fr);`}">
+          ${stripHTML}
         </div>
       </div>
 
+      <!-- 下部：戻るボタン・アイコン・ロゴ・プロフィール -->
       <div class="artist-detail-body">
+        <div class="detail-top-nav">
+          <button class="artist-back-btn" id="detail-back-list">&larr; ALL ARTISTS</button>
+          <span class="detail-category-pill">${artist.type} &middot; ${artist.period}</span>
+        </div>
+
+        <div class="detail-brand-header">
+          <div class="detail-visual-box ${isSolo ? "is-solo" : ""}">
+            <img src="${artist.icon}" alt="${artist.name}" />
+          </div>
+          <div class="detail-brand-titles">
+            ${artist.logo
+              ? `<div class="detail-logo-wrap"><img src="${artist.logo}" alt="${artist.name}" class="detail-logo-img" /></div>`
+              : `<h1 class="detail-text-title">${artist.name}</h1>`
+            }
+            <p class="detail-sub-reading">${artist.hangul} &middot; ${artist.reading}</p>
+          </div>
+        </div>
+
         <div class="detail-intro-block">
           <p class="detail-greeting">“${artist.greeting}”</p>
           <p class="detail-concept-lead">${formatConcept(artist.concept)}</p>
