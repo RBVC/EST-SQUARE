@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EST SQUARE - Stylesheet (1-Row Member Banner & Clean Hero Edition)
+   EST SQUARE - Stylesheet (Full-Width Unified Banner Edition)
    ========================================================================== */
 
 :root {
@@ -579,7 +579,6 @@ a {
     radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--slide-accent, #ffffff) 22%, transparent) 0%, #1A1A1A 68%);
 }
 
-/* 2行が途中で折り返されないよう十分な横幅を確保 */
 .hero-slide-content {
   position: relative;
   z-index: 1;
@@ -1119,41 +1118,31 @@ a {
 }
 
 /* ==========================================================================
-   ARTIST DETAIL PAGE (1-Row Member Photo Banner + Clean Body Below)
+   ARTIST DETAIL PAGE (Full-Width Banner with Unified Height)
    ========================================================================== */
 .artist-detail-banner {
+  width: 100%;
   background: #121212;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* PCでもスマホでも常に横1列！ */
+/* 全グループ・NARI共通：全幅100%、縦サイズをKNOCKTURN基準の高さに統一 */
 .detail-member-strip {
-  max-width: 1280px;
-  margin: 0 auto;
+  width: 100%;
+  height: clamp(120px, 28vw, 400px);
   display: grid;
+  grid-template-rows: 100%;
   gap: 2px;
   background: #1A1A1A;
 }
 
-.detail-member-strip.is-solo {
-  display: flex;
-  justify-content: center;
-  background: radial-gradient(
-    circle at 50% 50%,
-    color-mix(in srgb, var(--detail-accent, #ffffff) 16%, transparent) 0%,
-    #121212 72%
-  );
-}
-
 .detail-strip-item {
-  aspect-ratio: 4 / 5;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
   overflow: hidden;
   background: #141414;
-}
-
-.detail-member-strip.is-solo .detail-strip-item {
-  width: min(320px, 75vw);
-  aspect-ratio: 1 / 1;
 }
 
 .detail-strip-item img {
@@ -1162,6 +1151,14 @@ a {
   object-fit: cover;
   object-position: center 20%;
   display: block;
+}
+
+.detail-member-strip.is-solo {
+  gap: 0;
+}
+
+.detail-member-strip.is-solo .detail-strip-item img {
+  object-position: center 22%;
 }
 
 /* バナー下のボディ */
@@ -1199,7 +1196,6 @@ a {
   color: var(--text-muted);
 }
 
-/* バナーの下に左揃えで配置したアイコン + ロゴ */
 .detail-brand-header {
   display: flex;
   align-items: center;

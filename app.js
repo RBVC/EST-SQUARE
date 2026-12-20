@@ -182,7 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ------------------------------------------------------------------------
-  // 4. アーティスト個別ページ（上部に横1列メンバー写真バナー、下にロゴ等）
+  // 4. アーティスト個別ページ（全幅・統一高さバナー）
   // ------------------------------------------------------------------------
   const artistDetailRoot = document.getElementById("artist-detail-root");
 
@@ -233,9 +233,9 @@ document.addEventListener("DOMContentLoaded", () => {
     `).join("");
 
     artistDetailRoot.innerHTML = `
-      <!-- 最上部：メンバー横1列バナー（文字被りゼロ） -->
+      <!-- 最上部：全幅・縦サイズ統一の横1列メンバーバナー -->
       <div class="artist-detail-banner" style="--detail-accent: ${artist.accentHex};">
-        <div class="detail-member-strip ${isSolo ? "is-solo" : ""}" style="${isSolo ? "" : `grid-template-columns: repeat(${artist.members.length}, 1fr);`}">
+        <div class="detail-member-strip ${isSolo ? "is-solo" : ""}" style="grid-template-columns: repeat(${artist.members.length}, 1fr);">
           ${stripHTML}
         </div>
       </div>
