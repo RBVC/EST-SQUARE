@@ -18,7 +18,17 @@
     <div class="header-inner">
       <nav class="nav-desktop" aria-label="Main Navigation">
         <button class="nav-btn" data-page="company">COMPANY</button>
-        <button class="nav-btn" data-page="artists">ARTISTS</button>
+
+        <!-- THEBLACKLABEL風 ドロップダウン付き ARTISTS メニュー -->
+        <div class="nav-dropdown" id="desktop-artist-dropdown">
+          <button class="nav-btn nav-dropdown-trigger" id="desktop-artist-trigger" aria-expanded="false">
+            ARTISTS <span class="nav-chevron">⌄</span>
+          </button>
+          <div class="nav-dropdown-panel" id="desktop-artist-menu" role="menu">
+            <!-- JSで自動生成 -->
+          </div>
+        </div>
+
         <button class="nav-btn" data-page="news">NEWS</button>
       </nav>
 
@@ -41,11 +51,21 @@
     </div>
   </header>
 
+  <!-- スマホ用ドロワー（アコーディオン対応） -->
   <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
     <nav class="mobile-nav">
       <button class="mobile-nav-btn" data-page="home">HOME</button>
       <button class="mobile-nav-btn" data-page="company">COMPANY</button>
-      <button class="mobile-nav-btn" data-page="artists">ARTISTS</button>
+
+      <div class="mobile-accordion">
+        <button class="mobile-nav-btn mobile-accordion-trigger" id="mobile-artist-trigger" aria-expanded="false">
+          ARTISTS <span class="mobile-chevron">⌄</span>
+        </button>
+        <div class="mobile-accordion-panel" id="mobile-artist-menu">
+          <!-- JSで自動生成 -->
+        </div>
+      </div>
+
       <button class="mobile-nav-btn" data-page="news">NEWS</button>
     </nav>
     <div class="mobile-menu-footer">
@@ -165,7 +185,7 @@
       </div>
     </section>
 
-    <!-- ==================== ARTISTS PAGE ==================== -->
+    <!-- ==================== ARTISTS LIST PAGE ==================== -->
     <section id="page-artists" class="page-view">
       <div class="container page-container">
         <div class="page-top-header">
@@ -181,6 +201,11 @@
 
         <div id="artists-grid" class="artists-grid"></div>
       </div>
+    </section>
+
+    <!-- ==================== ARTIST DETAIL PAGE (個別ページ) ==================== -->
+    <section id="page-artist-detail" class="page-view">
+      <div id="artist-detail-root"></div>
     </section>
 
     <!-- ==================== NEWS PAGE ==================== -->
@@ -217,6 +242,7 @@
     </div>
   </footer>
 
+  <!-- ニュース詳細モーダル -->
   <div id="detail-modal" class="modal-backdrop" aria-hidden="true">
     <div class="modal-dialog" role="dialog" aria-modal="true">
       <button id="modal-close" class="modal-close-btn" aria-label="閉じる">&times;</button>
