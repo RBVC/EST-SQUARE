@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileMenu = document.getElementById("mobile-menu");
 
   // ------------------------------------------------------------------------
-  // ヘルパー：メンバー名の英字/カタカナ分割、画像パス生成、2段モザイク生成
+  // ヘルパー：名前分割、./image/profile/ パス生成、2段モザイク生成
   // ------------------------------------------------------------------------
   function parseMemberName(fullName) {
     const match = fullName.match(/^([^（]+)（([^）]+)）$/);
@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function getMemberImage(memberName) {
     const { eng } = parseMemberName(memberName);
-    return `./image/${eng.toLowerCase()}.png`;
+    return `./image/profile/${eng.toLowerCase()}.png`;
   }
 
   function buildCollageHTML(members) {
@@ -44,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ------------------------------------------------------------------------
-  // 1. ページ切り替え（SPA風ルーター）
+  // 1. ページ切り替え
   // ------------------------------------------------------------------------
   function switchPage(pageName, updateHash = true) {
     const targetId = `page-${pageName}`;
@@ -97,7 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ------------------------------------------------------------------------
-  // 3. HOME ヒーロースライダー
+  // 3. HOME ヒーロースライダー（公式ロゴ＆2段モザイク背景）
   // ------------------------------------------------------------------------
   const heroSlider = document.getElementById("hero-slider");
   const heroDots = document.getElementById("hero-dots");
@@ -113,7 +113,10 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="hero-slide-bg"></div>
         <div class="hero-slide-content">
           <span class="hero-tag">${artist.type} / ${artist.period}</span>
-          <h1 class="hero-title">${artist.name}</h1>
+          ${artist.logo
+            ? `<div class="hero-logo-wrap"><img src="${artist.logo}" alt="${artist.name}" class="hero-logo-img" /></div>`
+            : `<h1 class="hero-title">${artist.name}</h1>`
+          }
           <p class="hero-hangul">${artist.hangul} &middot; ${artist.reading}</p>
           <p class="hero-desc">${artist.concept}</p>
           <button class="tbl-pill-btn hero-detail-trigger" data-artist-id="${artist.id}">
@@ -176,7 +179,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ------------------------------------------------------------------------
-  // 5. ARTISTS 一覧 & フィルター（グループカラー反映カード）
+  // 5. ARTISTS 一覧 & フィルター（モザイク＋下部に公式ロゴ配置）
   // ------------------------------------------------------------------------
   const artistsGrid = document.getElementById("artists-grid");
   const artistFilters = document.getElementById("artist-filters");
@@ -193,10 +196,14 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="artist-collage">
             ${buildCollageHTML(artist.members)}
           </div>
-          <div class="artist-monogram">${artist.name}</div>
-          <div class="artist-hangul-sub">${artist.hangul}</div>
         </div>
         <div class="artist-card-body">
+          <div class="artist-card-brand">
+            ${artist.logo
+              ? `<img src="${artist.logo}" alt="${artist.name}" class="artist-card-logo" />`
+              : `<div class="artist-card-textlogo">${artist.name}</div>`
+            }
+          </div>
           <div class="artist-card-meta">
             <span>${artist.period}</span>
             <span>${artist.members.length} MEMBER${artist.members.length > 1 ? "S" : ""}</span>
@@ -221,7 +228,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ------------------------------------------------------------------------
-  // 6. NEWS 一覧（HOMEプレビュー & NEWSROOM）
+  // 6. NEWS 一覧
   // ------------------------------------------------------------------------
   const homeNewsPreview = document.getElementById("home-news-preview");
   const newsList = document.getElementById("news-list");
@@ -267,7 +274,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ------------------------------------------------------------------------
-  // 7. 詳細モーダル（グループ＆メンバーカラー動的テーマ適用）
+  // 7. 詳細モーダル
   // ------------------------------------------------------------------------
   const modal = document.getElementById("detail-modal");
   const modalDialog = modal.querySelector(".modal-dialog");
@@ -334,7 +341,10 @@ document.addEventListener("DOMContentLoaded", () => {
     openModal(`
       <div class="modal-artist-header">
         <p class="eng-eyebrow">${artist.type} &middot; ${artist.period}</p>
-        <h2 class="modal-artist-title">${artist.name}</h2>
+        ${artist.logo
+          ? `<div class="modal-logo-wrap"><img src="${artist.logo}" alt="${artist.name}" class="modal-artist-logo" /></div>`
+          : `<h2 class="modal-artist-title">${artist.name}</h2>`
+        }
         <p style="color:#9a9a9a; font-size:13px; margin-top:4px;">${artist.hangul}（${artist.reading}）</p>
         <p class="modal-greeting">“${artist.greeting}”</p>
 
@@ -385,7 +395,6 @@ document.addEventListener("DOMContentLoaded", () => {
     `, "#ffffff");
   }
 
-  // 初期レンダリング実行
   renderHeroSlider();
   renderHistory();
   renderArtists("ALL");

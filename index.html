@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EST SQUARE | Artistic Platform & Lifestyle</title>
   <meta name="description" content="EST SQUARE Official Website - Artistic Platform & Lifestyle" />
+  <link rel="icon" type="image/png" href="./image/logo/est_square_logo_v2.png" />
 
-  <!-- Google Fonts: Roboto Condensed (英字見出し) & Noto Sans JP (日本語本文) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Roboto+Condensed:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -14,23 +14,18 @@
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <!-- ヘッダー（THEBLACKLABEL風 3カラム構成） -->
   <header class="site-header">
     <div class="header-inner">
-      <!-- 左：デスクトップ用ナビ -->
       <nav class="nav-desktop" aria-label="Main Navigation">
         <button class="nav-btn" data-page="company">COMPANY</button>
         <button class="nav-btn" data-page="artists">ARTISTS</button>
         <button class="nav-btn" data-page="news">NEWS</button>
       </nav>
 
-      <!-- 中央：ロゴ（クリックでHOMEへ） -->
       <button class="brand-logo" data-page="home" aria-label="EST SQUARE Home">
-        <span class="logo-main">EST SQUARE</span>
-        <span class="logo-sub">ENTERTAINMENT</span>
+        <img src="./image/logo/est_square_logo_v2.png" alt="EST SQUARE" class="header-logo-img" />
       </button>
 
-      <!-- 右：SNS & 言語バッジ / スマホ用ハンバーガー -->
       <div class="header-right">
         <div class="social-links desktop-only">
           <a href="#instagram" class="social-link" aria-label="Instagram" onclick="return false;">IG</a>
@@ -46,7 +41,6 @@
     </div>
   </header>
 
-  <!-- スマホ用全画面ドロワーメニュー -->
   <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
     <nav class="mobile-nav">
       <button class="mobile-nav-btn" data-page="home">HOME</button>
@@ -60,11 +54,9 @@
     </div>
   </div>
 
-  <!-- メインコンテンツ（A：画面切り替え型） -->
   <main id="app-main">
     <!-- ==================== HOME PAGE ==================== -->
     <section id="page-home" class="page-view active">
-      <!-- ヒーロースライダー -->
       <div class="hero-section">
         <div id="hero-slider" class="hero-slider"></div>
         <div class="hero-overlay-bottom">
@@ -73,8 +65,8 @@
         </div>
       </div>
 
-      <!-- コンセプトバナー -->
       <div class="home-statement container">
+        <img src="./image/logo/est_square_logo_v2.png" alt="EST SQUARE" class="statement-logo-img" />
         <div class="tbl-heading">
           <h2>ARTISTIC PLATFORM &amp; LIFESTYLE</h2>
         </div>
@@ -88,7 +80,6 @@
         </div>
       </div>
 
-      <!-- 最新ニュースピックアップ -->
       <div class="home-news container">
         <div class="section-header-row">
           <h3 class="eng-title">LATEST NEWS</h3>
@@ -101,10 +92,9 @@
     <!-- ==================== COMPANY PAGE ==================== -->
     <section id="page-company" class="page-view">
       <div class="container page-container">
-        <!-- Introduction -->
         <div class="company-intro">
           <p class="eng-eyebrow">INTRODUCTION</p>
-          <h1 class="page-hero-title">EST SQUARE</h1>
+          <img src="./image/logo/est_square_logo_v2.png" alt="EST SQUARE" class="company-logo-img" />
           <div class="tbl-heading">
             <h2>ARTISTIC PLATFORM &amp; LIFESTYLE</h2>
           </div>
@@ -115,7 +105,6 @@
             圧倒的なビジュアル・音楽クオリティを追求し続けています。
           </p>
 
-          <!-- 事務所概要ボックス -->
           <div class="company-info-card">
             <div class="info-row">
               <span class="info-label">COMPANY NAME</span>
@@ -132,7 +121,6 @@
           </div>
         </div>
 
-        <!-- 施設・サービス（本家Serviceカード風シルバーグラデーション） -->
         <div class="company-facilities">
           <div class="tbl-heading">
             <h2>FACILITIES &amp; CULTURE</h2>
@@ -167,7 +155,6 @@
           </div>
         </div>
 
-        <!-- 沿革タイムライン（本家Historyデザイン） -->
         <div class="company-history">
           <div class="tbl-heading">
             <h2>HISTORY</h2>
@@ -215,11 +202,10 @@
     </section>
   </main>
 
-  <!-- フッター -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <span class="footer-logo">EST SQUARE</span>
+        <img src="./image/logo/est_square_logo_v2.png" alt="EST SQUARE" class="footer-logo-img" />
         <span class="footer-loc">HANNAM-DONG, YONGSAN-GU, SEOUL</span>
       </div>
       <div class="footer-links">
@@ -231,7 +217,6 @@
     </div>
   </footer>
 
-  <!-- 詳細表示モーダル（アーティスト詳細 & ニュース詳細共通） -->
   <div id="detail-modal" class="modal-backdrop" aria-hidden="true">
     <div class="modal-dialog" role="dialog" aria-modal="true">
       <button id="modal-close" class="modal-close-btn" aria-label="閉じる">&times;</button>

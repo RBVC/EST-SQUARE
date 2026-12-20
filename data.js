@@ -2,7 +2,6 @@
    EST SQUARE - Official Database (Artists, History, News)
    ========================================================================== */
 
-// アーティスト部門 沿革（2012 - 2025）
 const HISTORY_DATA = [
   {
     year: "2012",
@@ -96,7 +95,6 @@ const HISTORY_DATA = [
   }
 ];
 
-// 所属アーティスト全データ（SOLO / GROUP / PROJECT）
 const ARTISTS_DATA = [
   {
     id: "assemble",
@@ -107,7 +105,7 @@ const ARTISTS_DATA = [
     period: "2025 - PRESENT",
     colorName: "プリズムホワイト",
     accentHex: "#FFFFFF",
-    image: "",
+    logo: "./image/logo/assemble_logo_v7.png",
     origin: "「集結（Assemble）」を語源とし、それぞれの活動領域を越えて一つに交わる特別プロジェクトを象徴する。",
     concept: "サイバーパンクとダーク・ヒロイズムを掲げるスペシャルユニット。異なるルーツを持つ7名の表現者が年に一度集結し、既存の枠組みを更新する先鋭的なステージを提示する。",
     greeting: "All ready! こんにちは、ASƧEMBLEです。",
@@ -200,7 +198,7 @@ const ARTISTS_DATA = [
     period: "2024 - PRESENT",
     colorName: "アーバンスレート",
     accentHex: "#64748B",
-    image: "",
+    logo: "./image/logo/grovvl_logo_v5.png",
     origin: "情熱的な咆哮を意味する「Growl」と、グループを象徴する記号「VV」を掛け合わせた造語。",
     concept: "本格派ヒップホップとハイレベルなパフォーマンスに特化した5人組ガールズグループ。野心と情熱を剥き出しにしたアグレッシブかつ洗練された音楽性を追求する。",
     greeting: "Grrr! こんにちは、GROVVLです。",
@@ -274,7 +272,7 @@ const ARTISTS_DATA = [
     period: "2022 - PRESENT",
     colorName: "ノクターンジェイド",
     accentHex: "#0F766E",
-    image: "",
+    logo: "./image/logo/knockturn_logo.png",
     origin: "心を揺さぶる「Knock」、時代を転換する「Turn」、夜想曲を意味する「Nocturne」を掛け合わせた造語。",
     concept: "オリエンタルな美学と夜想曲のような神秘性を融合させた4人組ボーイズグループ。流艶で洗練されたビジュアルと叙情的なサウンドを届ける。",
     greeting: "Knock, Knock! こんにちは、KNOCKTURNです。",
@@ -337,7 +335,7 @@ const ARTISTS_DATA = [
     period: "2020 - PRESENT",
     colorName: "フィズアクア",
     accentHex: "#00E5FF",
-    image: "",
+    logo: "./image/logo/meltyfizz_logo.png",
     origin: "甘美さを意味する「Melty」と、弾ける炭酸を表す「Fizz」を掛け合わせた造語。",
     concept: "「Y2K」と「ティーンフレッシュ」をテーマに掲げる6人組ガールズグループ。とろけるような甘さと弾ける爽快感が同居する、ポップで躍動的なステージを展開する。",
     greeting: "Get it poppin'! こんにちは、MeltyFizzです。",
@@ -419,7 +417,7 @@ const ARTISTS_DATA = [
     period: "2018 - PRESENT",
     colorName: "ミスティックパープル",
     accentHex: "#7B2CBF",
-    image: "",
+    logo: "./image/logo/bibbidi_logo_v3.png",
     origin: "魔法の呪文「ビビディ・バビディ・ブー」の冒頭に由来し、7名が放つ幻想的な魅力を象徴する。",
     concept: "ゴシック・ロックとダークファンタジーを基盤とする7人組ガールズグループ。童話の残酷さや変身をテーマに、ドラマチックで重厚な物語を紡ぎ出す。",
     greeting: "Bibbidi-Bobbidi-Boo! こんにちは、BiBBiDiです。",
@@ -514,7 +512,7 @@ const ARTISTS_DATA = [
     period: "2016 - PRESENT",
     colorName: "ブレイズオレンジ",
     accentHex: "#FF5E1A",
-    image: "",
+    logo: "./image/logo/z_rhiz_logo_v3.png",
     origin: "情熱を意味する「ZEST」と根源を意味する「RHIZ」を組み合わせた、「すべての情熱の始まり」を意味する造語。",
     concept: "「Neo-Chic & Edge」を掲げる5人組ボーイズグループ。ハイファッションの洗練された美学と、妥協なき攻撃的パフォーマンスの融合によりEST SQUAREの音楽的基盤を築いた。",
     greeting: "ZEST & RHIZ! こんにちは、Z-RHIZです。",
@@ -589,7 +587,7 @@ const ARTISTS_DATA = [
     period: "2021 - PRESENT",
     colorName: "シルクアイボリー",
     accentHex: "#F5EFE6",
-    image: "",
+    logo: "",
     origin: "2012年入所の創設期メンバー。グループ活動を経て2021年にソロアーティストとして新たなキャリアをスタートさせた。",
     concept: "繊細な叙情性と孤高のカリスマを併せ持つソロアーティスト。圧倒的な歌唱表現により、EST SQUAREの音楽的象徴として独自の領域を築いている。",
     greeting: "こんにちは、NARIです。",
@@ -617,7 +615,6 @@ const ARTISTS_DATA = [
   }
 ];
 
-// ニュースデータ（公式プレスリリース調）
 const NEWS_DATA = [
   {
     id: 1,

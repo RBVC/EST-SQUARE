@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EST SQUARE - THEBLACKLABEL Inspired Stylesheet (Dynamic Color Edition)
+   EST SQUARE - Stylesheet (Logo & Dynamic Color Edition)
    ========================================================================== */
 
 :root {
@@ -13,8 +13,7 @@
   --border-strong: rgba(255, 255, 255, 0.75);
   --font-sans: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-eng: "Roboto Condensed", "Noto Sans JP", sans-serif;
-  --header-height: 72px;
-  --transition: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  --header-height: 76px;
 }
 
 *, *::before, *::after {
@@ -83,7 +82,7 @@ a {
   right: 0;
   height: var(--header-height);
   z-index: 100;
-  background: rgba(0, 0, 0, 0.78);
+  background: rgba(0, 0, 0, 0.8);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -140,29 +139,21 @@ a {
 
 .brand-logo {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  line-height: 1;
+  justify-content: center;
   transition: opacity 0.2s;
 }
 
 .brand-logo:hover {
-  opacity: 0.8;
+  opacity: 0.82;
 }
 
-.logo-main {
-  font-family: var(--font-eng);
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-}
-
-.logo-sub {
-  font-family: var(--font-eng);
-  font-size: 9px;
-  letter-spacing: 0.36em;
-  color: var(--text-muted);
-  margin-top: 3px;
+.header-logo-img {
+  height: 54px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+  display: block;
 }
 
 .header-right {
@@ -438,12 +429,12 @@ a {
 }
 
 /* ==========================================================================
-   HOME PAGE & HERO PHOTO COLLAGE
+   HOME PAGE & HERO LOGO / COLLAGE
    ========================================================================== */
 .hero-section {
   position: relative;
   height: calc(100dvh - var(--header-height));
-  min-height: 520px;
+  min-height: 540px;
   max-height: 820px;
   overflow: hidden;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
@@ -499,6 +490,9 @@ a {
   position: relative;
   z-index: 1;
   max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .hero-tag {
@@ -509,9 +503,23 @@ a {
   padding: 4px 14px;
   border: 1px solid color-mix(in srgb, var(--slide-accent, #ffffff) 55%, rgba(255, 255, 255, 0.3));
   border-radius: 999px;
-  margin-bottom: 20px;
-  background: rgba(0, 0, 0, 0.52);
+  margin-bottom: 18px;
+  background: rgba(0, 0, 0, 0.55);
   color: var(--text-offwhite);
+}
+
+.hero-logo-wrap {
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-logo-img {
+  height: clamp(120px, 20vw, 190px);
+  width: auto;
+  max-width: min(360px, 85vw);
+  object-fit: contain;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.85));
 }
 
 .hero-title {
@@ -525,17 +533,17 @@ a {
 }
 
 .hero-hangul {
-  font-size: 16px;
+  font-size: 15px;
   color: var(--text-offwhite);
   letter-spacing: 0.2em;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .hero-desc {
   font-size: 14px;
   color: var(--text-offwhite);
   max-width: 520px;
-  margin: 0 auto 28px;
+  margin: 0 auto 26px;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
 }
 
@@ -579,6 +587,15 @@ a {
   padding-top: 72px;
   padding-bottom: 72px;
   text-align: center;
+}
+
+.statement-logo-img {
+  height: 110px;
+  width: auto;
+  max-width: 260px;
+  object-fit: contain;
+  margin: 0 auto 12px;
+  display: block;
 }
 
 .statement-text {
@@ -628,12 +645,21 @@ a {
 }
 
 /* ==========================================================================
-   COMPANY PAGE (Overview, Silver Cards, Timeline)
+   COMPANY PAGE
    ========================================================================== */
 .company-intro {
   text-align: center;
   max-width: 760px;
   margin: 0 auto 88px;
+}
+
+.company-logo-img {
+  height: 140px;
+  width: auto;
+  max-width: 300px;
+  object-fit: contain;
+  margin: 8px auto 12px;
+  display: block;
 }
 
 .intro-desc {
@@ -812,7 +838,7 @@ a {
 }
 
 /* ==========================================================================
-   FILTER BAR & ARTISTS GRID (Group Color Accent Cards)
+   FILTER BAR & ARTISTS GRID (Clean Face Photo + Logo Below)
    ========================================================================== */
 .filter-bar {
   display: flex;
@@ -876,11 +902,6 @@ a {
 .artist-visual {
   aspect-ratio: 6 / 5;
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  padding: 16px;
   background: #080808;
   border-bottom: 1px solid color-mix(in srgb, var(--artist-color, #ffffff) 35%, rgba(255, 255, 255, 0.12));
   overflow: hidden;
@@ -894,44 +915,12 @@ a {
   gap: 2px;
   background: #000;
   transition: transform 0.6s ease, filter 0.4s ease;
-  filter: brightness(0.8) contrast(1.05);
+  filter: brightness(0.9) contrast(1.04);
 }
 
 .artist-card:hover .artist-collage {
   transform: scale(1.04);
-  filter: brightness(0.96) contrast(1.08);
-}
-
-.artist-visual::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.94) 0%,
-    rgba(0, 0, 0, 0.35) 38%,
-    rgba(0, 0, 0, 0.12) 100%
-  );
-  z-index: 1;
-}
-
-.artist-monogram {
-  font-family: var(--font-eng);
-  font-size: 32px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-align: center;
-  z-index: 2;
-  line-height: 1;
-  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.95);
-}
-
-.artist-hangul-sub {
-  font-size: 12px;
-  color: var(--text-offwhite);
-  letter-spacing: 0.2em;
-  margin-top: 5px;
-  z-index: 2;
+  filter: brightness(1) contrast(1.06);
 }
 
 .artist-type-pill {
@@ -950,10 +939,39 @@ a {
 }
 
 .artist-card-body {
-  padding: 20px 22px 22px;
+  padding: 18px 22px 22px;
   flex: 1;
   display: flex;
   flex-direction: column;
+}
+
+/* カード内ロゴエリア（上イラスト＋下文字を切らずに表示） */
+.artist-card-brand {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.artist-card-logo {
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.artist-card-textlogo {
+  font-family: var(--font-eng);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-align: center;
 }
 
 .artist-card-meta {
@@ -963,7 +981,7 @@ a {
   font-size: 12px;
   letter-spacing: 0.1em;
   color: var(--text-muted);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .artist-card-concept {
@@ -1053,7 +1071,7 @@ a {
 }
 
 /* ==========================================================================
-   MODAL (Group & Member Color Dynamic Theme)
+   MODAL (Group Logo & Member Color Dynamic Theme)
    ========================================================================== */
 .modal-backdrop {
   position: fixed;
@@ -1121,6 +1139,18 @@ a {
   margin-bottom: 28px;
 }
 
+.modal-logo-wrap {
+  margin: 10px 0 8px;
+}
+
+.modal-artist-logo {
+  height: 115px;
+  width: auto;
+  max-width: min(300px, 100%);
+  object-fit: contain;
+  display: block;
+}
+
 .modal-artist-title {
   font-family: var(--font-eng);
   font-size: clamp(32px, 5vw, 48px);
@@ -1170,7 +1200,6 @@ a {
   margin: 28px 0 18px;
 }
 
-/* メンバー一覧（各メンバー固有カラーがカードに反映！） */
 .members-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1334,14 +1363,16 @@ a {
 .footer-brand {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  align-items: center;
+  gap: 8px;
 }
 
-.footer-logo {
-  font-family: var(--font-eng);
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
+.footer-logo-img {
+  height: 68px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+  display: block;
 }
 
 .footer-loc {
