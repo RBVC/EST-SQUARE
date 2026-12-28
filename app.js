@@ -39,42 +39,43 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileMenuClose = document.getElementById("mobileMenuClose");
   const mobileDrawerBackdrop = document.getElementById("mobileDrawerBackdrop");
 
-  // 共通ヘルパー：メンバー詳細（ソロ直接表示＆グループモーダル共通レイアウト）
+  // 共通ヘルパー：スッキリ細線スペック＋写真右上LEADERバッジ＋名前横カラー
   function buildMemberDetailHTML(group, m) {
+    const roleBadge = m.role ? `<span class="member-role-pill">${m.role}</span>` : "";
+
     return `
       <div class="profile-detail-grid">
         <div class="profile-photo-frame" style="--gem-color: ${m.colorHex};">
           <img src="${m.image}" alt="${m.stageName}" onerror="this.style.display='none'" />
+          ${roleBadge}
         </div>
         <div class="profile-detail-body">
           <div class="profile-sub-group">${group.isSolo ? `SOLO ARTIST &middot; ${group.period}` : group.name}</div>
-          <h2 class="profile-main-name">${m.stageName}</h2>
-          <p class="profile-kana">${m.kana}</p>
-
-          <div class="profile-position-bar">
-            <strong>POSITION</strong>
-            <span>${m.position}</span>
+          <div class="profile-name-row">
+            <h2 class="profile-main-name">${m.stageName}</h2>
+            <span class="profile-kana-inline">${m.kana}</span>
+            <span class="profile-color-pill">
+              <i class="gem-dot" style="background:${m.colorHex}; box-shadow: 0 0 8px ${m.colorHex};"></i>
+              ${m.colorName}
+            </span>
           </div>
 
-          <div class="profile-specs-2x2">
-            <div class="profile-spec-cell">
-              <strong>BIRTHDAY</strong>
-              <span>${m.birth}</span>
+          <div class="modal-spec-list">
+            <div class="modal-spec-row">
+              <span class="modal-spec-label">BIRTHDAY</span>
+              <span class="modal-spec-val">${m.birth}</span>
             </div>
-            <div class="profile-spec-cell">
-              <strong>ORIGIN</strong>
-              <span>${m.origin}</span>
+            <div class="modal-spec-row">
+              <span class="modal-spec-label">ORIGIN</span>
+              <span class="modal-spec-val">${m.origin}</span>
             </div>
-            <div class="profile-spec-cell">
-              <strong>HEIGHT</strong>
-              <span>${m.height}</span>
+            <div class="modal-spec-row">
+              <span class="modal-spec-label">HEIGHT</span>
+              <span class="modal-spec-val">${m.height}</span>
             </div>
-            <div class="profile-spec-cell">
-              <strong>COLOR</strong>
-              <span>
-                <i class="gem-dot" style="background:${m.colorHex}; box-shadow: 0 0 8px ${m.colorHex};"></i>
-                ${m.colorName}
-              </span>
+            <div class="modal-spec-row">
+              <span class="modal-spec-label">POSITION</span>
+              <span class="modal-spec-val">${m.position}</span>
             </div>
           </div>
 
@@ -239,7 +240,6 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderArtist(groupId) {
     const group = SITE_DATA.groups[groupId] || SITE_DATA.groups.assemble;
 
-    // メインエリア：ソロ（NARI）なら直接プロフィール展開、グループならカード一覧
     const mainProfileSection = group.isSolo
       ? `<div class="solo-profile-box">${buildMemberDetailHTML(group, group.members[0])}</div>`
       : `
@@ -261,7 +261,6 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
       `;
 
-    // メンバー欄の下に追加情報（COMPANY風デザイン：INFORMATION & HISTORY）
     const extraInfoSection = `
       <div class="artist-extra-wrap">
         <div>
