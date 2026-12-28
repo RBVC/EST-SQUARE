@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EST SQUARE - Interactive Application Logic (ASSEMBLE Persona Edition)
+   EST SQUARE - Interactive Application Logic (Plan A: Modal Scroll PERSONA)
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -30,6 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const newsContainer = document.getElementById("newsContainer");
 
   const modal = document.getElementById("detailModal");
+  const modalBox = document.getElementById("modalBox");
   const modalContent = document.getElementById("modalContent");
   const modalClose = document.getElementById("modalClose");
   const modalBackdrop = document.getElementById("modalBackdrop");
@@ -257,7 +258,7 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
   }
 
-  // ================= 3. ARTIST PAGE =================
+  // ================= 3. ARTIST PAGE（本体は全グループ統一！） =================
   function renderArtist(groupId) {
     const group = SITE_DATA.groups[groupId] || SITE_DATA.groups.assemble;
 
@@ -281,45 +282,6 @@ document.addEventListener("DOMContentLoaded", () => {
             .join("")}
         </div>
       `;
-
-    // ASƧEMBLE専用：PERSONA（能力・武器・元グループ・バトルフレーバー）セクション（案B）
-    const personaSection = group.personas
-      ? `
-        <div class="artist-persona-wrap">
-          <h2 class="company-section-title">PERSONA</h2>
-          <div class="persona-grid">
-            ${group.personas
-              .map(
-                (p) => `
-              <article class="persona-card" style="--gem-color: ${p.colorHex};">
-                <div class="persona-card-head">
-                  <div class="persona-name-group">
-                    <span class="gem-dot" style="background:${p.colorHex}; box-shadow: 0 0 8px ${p.colorHex};"></span>
-                    <span class="persona-member-name">${p.stageName}</span>
-                  </div>
-                  <button type="button" class="persona-from-btn" data-switch-group="${p.fromGroupId}">
-                    <span>FROM : ${p.fromGroup}</span>
-                  </button>
-                </div>
-                <div class="persona-stats">
-                  <div class="persona-stat-item">
-                    <span class="persona-stat-label">ABILITY</span>
-                    <span class="persona-stat-val">${p.ability}</span>
-                  </div>
-                  <div class="persona-stat-item">
-                    <span class="persona-stat-label">WEAPON</span>
-                    <span class="persona-stat-val">${p.weapon}</span>
-                  </div>
-                </div>
-                <p class="persona-flavor">${p.flavor}</p>
-              </article>
-            `
-              )
-              .join("")}
-          </div>
-        </div>
-      `
-      : "";
 
     const informationBlock = group.isSolo
       ? ""
@@ -396,7 +358,6 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
 
         ${mainProfileSection}
-        ${personaSection}
         ${extraInfoSection}
       </div>
     `;
@@ -445,7 +406,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ================= 5. モーダル =================
+  // ================= 5. モーダル（ASƧEMBLEのみスクロール下にPERSONA出現！） =================
   function openMemberModal(groupId, memberId) {
     const group = SITE_DATA.groups[groupId];
     if (!group || group.isSolo) return;
@@ -456,13 +417,69 @@ document.addEventListener("DOMContentLoaded", () => {
     const prevMember = group.members[(idx - 1 + group.members.length) % group.members.length];
     const nextMember = group.members[(idx + 1) % group.members.length];
 
+    const persona = group.personas
+      ? group.personas.find((p) => p.stageName === m.stageName)
+      : null;
+
+    const personaBlockHTML = persona
+      ? `
+        <button type="button" class="modal-scroll-hint" id="scrollToPersona">
+          <span>PERSONA</span>
+          <span class="scroll-hint-arrow">↓</span>
+        </button>
+
+        <div class="modal-persona-stage" id="modalPersonaSection">
+          <h3 class="modal-persona-heading">PERSONA</h3>
+          <article class="persona-card" style="--gem-color: ${persona.colorHex};">
+            <div class="persona-card-head">
+              <div class="persona-name-group">
+                <span class="gem-dot" style="background:${persona.colorHex}; box-shadow: 0 0 8px ${persona.colorHex};"></span>
+                <span class="persona-member-name">${persona.stageName}</span>
+              </div>
+              <button type="button" class="persona-from-btn" id="personaFromJump">
+                FROM : ${persona.fromGroup}
+              </button>
+            </div>
+            <div class="persona-stats">
+              <div class="persona-stat-item">
+                <span class="persona-stat-label">ABILITY</span>
+                <span class="persona-stat-val">${persona.ability}</span>
+              </div>
+              <div class="persona-stat-item">
+                <span class="persona-stat-label">WEAPON</span>
+                <span class="persona-stat-val">${persona.weapon}</span>
+              </div>
+            </div>
+            <p class="persona-flavor">${persona.flavor}</p>
+          </article>
+        </div>
+      `
+      : "";
+
+    modalBox.classList.toggle("has-persona", Boolean(persona));
+
     modalContent.innerHTML = `
       ${buildMemberDetailHTML(group, m)}
+      ${personaBlockHTML}
       <div class="modal-nav-row">
         <button type="button" class="modal-nav-btn" id="modalPrevMember">&lt; ${prevMember.stageName}</button>
         <button type="button" class="modal-nav-btn" id="modalNextMember">${nextMember.stageName} &gt;</button>
       </div>
     `;
+
+    // スクロール位置を毎回先頭へリセット
+    modalBox.scrollTop = 0;
+
+    if (persona) {
+      document.getElementById("scrollToPersona").addEventListener("click", () => {
+        document.getElementById("modalPersonaSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      document.getElementById("personaFromJump").addEventListener("click", () => {
+        closeModal();
+        navigateTo("artist", { group: persona.fromGroupId });
+      });
+    }
 
     document.getElementById("modalPrevMember").addEventListener("click", () => {
       openMemberModal(groupId, prevMember.id);
@@ -478,6 +495,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const item = SITE_DATA.news.find((n) => n.id === newsId);
     if (!item) return;
 
+    modalBox.classList.remove("has-persona");
     modalContent.innerHTML = `
       <div class="modal-article-meta">
         <span class="news-date">${item.date}</span>
@@ -486,6 +504,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <h2 class="modal-article-title">${item.title}</h2>
       <div class="modal-article-body">${item.body}</div>
     `;
+    modalBox.scrollTop = 0;
     showModal();
   }
 
