@@ -1,5 +1,5 @@
 /* =========================================================
-   EST SQUARE - Fira Sans Condensed Edition
+   EST SQUARE - Fira Sans Condensed & Unified Artist Profile
    ========================================================= */
 
 :root {
@@ -12,7 +12,6 @@
   --text-zinc-400: #a0a0a0;
   --border-subtle: rgba(255, 255, 255, 0.16);
   --border-mid: rgba(255, 255, 255, 0.4);
-  /* Fira Sans Condensed（細長＋特殊文字Ƨ対応）＋ 日本語Noto Sans JP */
   --font-main: "Fira Sans Condensed", "Noto Sans JP", sans-serif;
   --font-eng: "Fira Sans Condensed", "Noto Sans JP", sans-serif;
   --header-h: 74px;
@@ -579,7 +578,7 @@ img {
   }
 }
 
-/* ================= COMPANY PAGE ================= */
+/* ================= COMPANY & ARTIST SHARED SECTION STYLES ================= */
 .company-wrap {
   max-width: 650px;
   text-align: center;
@@ -607,6 +606,7 @@ img {
   font-size: 20px;
   font-weight: 700;
   letter-spacing: 0.14em;
+  text-align: center;
 }
 
 .company-section-title::after {
@@ -652,15 +652,16 @@ img {
 
 .company-facility-card h3 {
   font-family: var(--font-eng);
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.08em;
+  color: var(--text-zinc-400);
   margin-bottom: 6px;
 }
 
 .company-facility-card p {
-  font-size: 13px;
-  color: var(--text-zinc-400);
+  font-size: 13.5px;
+  color: var(--text-zinc-100);
   line-height: 1.7;
 }
 
@@ -668,6 +669,7 @@ img {
 .history-list {
   margin-top: 28px;
   margin-bottom: 32px;
+  text-align: center;
 }
 
 .history-item {
@@ -735,7 +737,7 @@ img {
   white-space: pre-line;
 }
 
-/* ================= ARTIST GROUP PAGE ================= */
+/* ================= ARTIST GROUP & SOLO PAGE ================= */
 .group-switcher {
   display: flex;
   justify-content: center;
@@ -815,7 +817,7 @@ img {
   width: 100%;
 }
 
-/* MEMBER CARDS GRID */
+/* MEMBER CARDS GRID (グループ用：活動名 + 生年月日) */
 .members-grid {
   display: flex;
   flex-wrap: wrap;
@@ -877,7 +879,7 @@ img {
 }
 
 .member-info {
-  padding: 12px 10px 14px;
+  padding: 12px 12px 14px;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -892,11 +894,143 @@ img {
   line-height: 1.2;
 }
 
-.member-real-name {
-  font-size: 11px;
+.member-birth {
+  font-family: var(--font-eng);
+  font-size: 13px;
   font-weight: 400;
+  letter-spacing: 0.06em;
   color: var(--text-zinc-400);
-  line-height: 1.4;
+  line-height: 1.3;
+}
+
+/* ================= SOLO ARTIST DIRECT PROFILE (NARI用) ================= */
+.solo-profile-box {
+  max-width: 860px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 20px;
+  padding: 36px;
+}
+
+/* ================= SHARED SPEC GRID (モーダル ＆ ソロ直接表示共通) ================= */
+.profile-detail-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.profile-photo-frame {
+  --gem-color: #ffffff;
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: #141414;
+  border: 1px solid color-mix(in srgb, var(--gem-color) 65%, rgba(255, 255, 255, 0.2));
+  border-radius: 14px;
+  box-shadow: 0 0 36px -10px var(--gem-color);
+  overflow: hidden;
+}
+
+.profile-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.profile-sub-group {
+  font-family: var(--font-eng);
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  color: var(--text-zinc-400);
+}
+
+.profile-main-name {
+  font-family: var(--font-eng);
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.08;
+  margin-top: 2px;
+}
+
+.profile-kana {
+  font-size: 13px;
+  color: var(--text-zinc-400);
+  margin-bottom: 18px;
+}
+
+.profile-position-bar {
+  background: rgba(26, 26, 26, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+}
+
+.profile-position-bar strong,
+.profile-spec-cell strong {
+  display: block;
+  font-family: var(--font-eng);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--text-zinc-400);
+  margin-bottom: 2px;
+}
+
+.profile-position-bar span {
+  font-family: var(--font-eng);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+}
+
+.profile-specs-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.profile-spec-cell {
+  background: rgba(26, 26, 26, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.profile-spec-cell span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  color: #ffffff;
+}
+
+.gem-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.profile-bio {
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: #e9e6e2;
+}
+
+/* ================= ARTIST EXTRA INFO (COMPANY風：INFORMATION & HISTORY) ================= */
+.artist-extra-wrap {
+  max-width: 650px;
+  margin: 72px auto 0;
+  text-align: center;
 }
 
 /* ================= NEWSROOM PAGE ================= */
@@ -996,13 +1130,13 @@ img {
 
 .modal-box {
   position: relative;
-  width: min(840px, 100%);
+  width: min(880px, 100%);
   max-height: 90dvh;
   overflow-y: auto;
   background: #1E1E1E;
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 20px;
-  padding: 32px;
+  padding: 34px;
   z-index: 1;
 }
 
@@ -1018,92 +1152,6 @@ img {
 
 .modal-close:hover {
   color: #ffffff;
-}
-
-.modal-member {
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 28px;
-  align-items: start;
-}
-
-.modal-member-img {
-  --gem-color: #ffffff;
-  position: relative;
-  aspect-ratio: 1 / 1;
-  background: #141414;
-  border: 1px solid color-mix(in srgb, var(--gem-color) 65%, rgba(255, 255, 255, 0.2));
-  border-radius: 12px;
-  box-shadow: 0 0 36px -10px var(--gem-color);
-  overflow: hidden;
-}
-
-.modal-member-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-}
-
-.modal-member-group {
-  font-family: var(--font-eng);
-  font-size: 15px;
-  letter-spacing: 0.14em;
-  color: var(--text-zinc-400);
-}
-
-.modal-member-name {
-  font-family: var(--font-eng);
-  font-size: 36px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  margin: 4px 0 14px;
-}
-
-.modal-spec-list {
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-}
-
-.modal-spec-row {
-  display: grid;
-  grid-template-columns: 110px 1fr;
-  align-items: start;
-  padding: 10px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  font-size: 14px;
-}
-
-.modal-spec-label {
-  font-family: var(--font-eng);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--text-zinc-400);
-  padding-top: 1px;
-}
-
-.modal-spec-val {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #ffffff;
-}
-
-.gem-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  display: inline-block;
-  flex-shrink: 0;
-}
-
-.modal-member-bio {
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 13.5px;
-  line-height: 1.8;
-  color: #e9e6e2;
 }
 
 .modal-nav-row {
@@ -1300,6 +1348,21 @@ img {
     font-size: 17px;
   }
 
+  .solo-profile-box {
+    padding: 24px 18px;
+  }
+
+  .profile-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .profile-photo-frame {
+    max-width: 240px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
   .company-facility-cards {
     grid-template-columns: 1fr;
   }
@@ -1318,17 +1381,7 @@ img {
   }
 
   .modal-box {
-    padding: 22px 18px;
-  }
-
-  .modal-member {
-    grid-template-columns: 1fr;
-  }
-
-  .modal-member-img {
-    max-width: 240px;
-    width: 100%;
-    margin: 0 auto;
+    padding: 24px 18px;
   }
 
   .footer-inner {

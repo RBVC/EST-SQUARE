@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EST SQUARE - Interactive Application Logic (Centered Hero Slider)
+   EST SQUARE - Interactive Application Logic
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -39,7 +39,52 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileMenuClose = document.getElementById("mobileMenuClose");
   const mobileDrawerBackdrop = document.getElementById("mobileDrawerBackdrop");
 
-  // ================= 1. HOME スライダー描画（アイコン背景＋黒モヤ＋中央ロゴ） =================
+  // 共通ヘルパー：メンバー詳細（ソロ直接表示＆グループモーダル共通レイアウト）
+  function buildMemberDetailHTML(group, m) {
+    return `
+      <div class="profile-detail-grid">
+        <div class="profile-photo-frame" style="--gem-color: ${m.colorHex};">
+          <img src="${m.image}" alt="${m.stageName}" onerror="this.style.display='none'" />
+        </div>
+        <div class="profile-detail-body">
+          <div class="profile-sub-group">${group.isSolo ? `SOLO ARTIST &middot; ${group.period}` : group.name}</div>
+          <h2 class="profile-main-name">${m.stageName}</h2>
+          <p class="profile-kana">${m.kana}</p>
+
+          <div class="profile-position-bar">
+            <strong>POSITION</strong>
+            <span>${m.position}</span>
+          </div>
+
+          <div class="profile-specs-2x2">
+            <div class="profile-spec-cell">
+              <strong>BIRTHDAY</strong>
+              <span>${m.birth}</span>
+            </div>
+            <div class="profile-spec-cell">
+              <strong>ORIGIN</strong>
+              <span>${m.origin}</span>
+            </div>
+            <div class="profile-spec-cell">
+              <strong>HEIGHT</strong>
+              <span>${m.height}</span>
+            </div>
+            <div class="profile-spec-cell">
+              <strong>COLOR</strong>
+              <span>
+                <i class="gem-dot" style="background:${m.colorHex}; box-shadow: 0 0 8px ${m.colorHex};"></i>
+                ${m.colorName}
+              </span>
+            </div>
+          </div>
+
+          <p class="profile-bio">${m.bio}</p>
+        </div>
+      </div>
+    `;
+  }
+
+  // ================= 1. HOME スライダー描画 =================
   function initSlider() {
     heroSlidesEl.innerHTML = groupsList
       .map((group) => {
@@ -190,9 +235,77 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
   }
 
-  // ================= 3. ARTIST GROUP 描画 =================
+  // ================= 3. ARTIST GROUP & SOLO 描画 =================
   function renderArtist(groupId) {
     const group = SITE_DATA.groups[groupId] || SITE_DATA.groups.assemble;
+
+    // メインエリア：ソロ（NARI）なら直接プロフィール展開、グループならカード一覧
+    const mainProfileSection = group.isSolo
+      ? `<div class="solo-profile-box">${buildMemberDetailHTML(group, group.members[0])}</div>`
+      : `
+        <div class="members-grid">
+          ${group.members
+            .map((m) => `
+              <button type="button" class="member-card" style="--gem-color: ${m.colorHex}" data-member-id="${m.id}">
+                <div class="member-photo-box">
+                  <img src="${m.image}" alt="${m.stageName}" loading="lazy" onerror="this.style.display='none'" />
+                </div>
+                <div class="member-gem-bar"></div>
+                <div class="member-info">
+                  <div class="member-stage-name">${m.stageName}</div>
+                  <div class="member-birth">${m.birth}</div>
+                </div>
+              </button>
+            `)
+            .join("")}
+        </div>
+      `;
+
+    // メンバー欄の下に追加情報（COMPANY風デザイン：INFORMATION & HISTORY）
+    const extraInfoSection = `
+      <div class="artist-extra-wrap">
+        <div>
+          <h2 class="company-section-title">INFORMATION</h2>
+          <div class="company-facility-cards">
+            <div class="company-facility-card">
+              <h3>GREETING</h3>
+              <p>“${group.greeting}”</p>
+            </div>
+            <div class="company-facility-card">
+              <h3>OFFICIAL COLOR</h3>
+              <p style="display:flex; align-items:center; gap:8px;">
+                <span class="gem-dot" style="background:${group.colorHex}; box-shadow: 0 0 8px ${group.colorHex};"></span>
+                <span>${group.colorName}（${group.colorHex}）</span>
+              </p>
+            </div>
+            <div class="company-facility-card">
+              <h3>NAME ORIGIN</h3>
+              <p>${group.origin}</p>
+            </div>
+            <div class="company-facility-card">
+              <h3>FANDOM</h3>
+              <p>${group.fandom}<br /><span style="font-size:12px; color:#a0a0a0;">${group.fandomOrigin}</span></p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 68px;">
+          <h2 class="company-section-title">HISTORY</h2>
+          <div class="history-list">
+            ${group.history
+              .map(
+                (item) => `
+              <div class="history-item">
+                <div class="history-year">${item.year}</div>
+                <p class="history-desc">${item.text}</p>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        </div>
+      </div>
+    `;
 
     artistContainer.innerHTML = `
       <div class="fade-up">
@@ -217,22 +330,8 @@ document.addEventListener("DOMContentLoaded", () => {
           <p class="group-concept">${group.concept}</p>
         </div>
 
-        <div class="members-grid">
-          ${group.members
-            .map((m) => `
-              <button type="button" class="member-card" style="--gem-color: ${m.colorHex}" data-member-id="${m.id}">
-                <div class="member-photo-box">
-                  <img src="${m.image}" alt="${m.stageName}" loading="lazy" onerror="this.style.display='none'" />
-                </div>
-                <div class="member-gem-bar"></div>
-                <div class="member-info">
-                  <div class="member-stage-name">${m.stageName}</div>
-                  <div class="member-real-name">${m.name}</div>
-                </div>
-              </button>
-            `)
-            .join("")}
-        </div>
+        ${mainProfileSection}
+        ${extraInfoSection}
       </div>
     `;
 
@@ -242,11 +341,13 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
-    artistContainer.querySelectorAll(".member-card").forEach((card) => {
-      card.addEventListener("click", () => {
-        openMemberModal(group.id, card.dataset.memberId);
+    if (!group.isSolo) {
+      artistContainer.querySelectorAll(".member-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          openMemberModal(group.id, card.dataset.memberId);
+        });
       });
-    });
+    }
   }
 
   // ================= 4. NEWSROOM 描画 =================
@@ -281,7 +382,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // ================= 5. モーダル =================
   function openMemberModal(groupId, memberId) {
     const group = SITE_DATA.groups[groupId];
-    if (!group) return;
+    if (!group || group.isSolo) return;
+
     const idx = group.members.findIndex((m) => m.id === memberId);
     if (idx === -1) return;
     const m = group.members[idx];
@@ -289,37 +391,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const nextMember = group.members[(idx + 1) % group.members.length];
 
     modalContent.innerHTML = `
-      <div class="modal-member">
-        <div class="modal-member-img" style="--gem-color: ${m.colorHex};">
-          <img src="${m.image}" alt="${m.stageName}" />
-        </div>
-        <div class="modal-member-body">
-          <div class="modal-member-group">${group.name}</div>
-          <h2 class="modal-member-name">${m.stageName}</h2>
-          <div class="modal-spec-list">
-            <div class="modal-spec-row">
-              <span class="modal-spec-label">NAME</span>
-              <span class="modal-spec-val">${m.name}</span>
-            </div>
-            <div class="modal-spec-row">
-              <span class="modal-spec-label">POSITION</span>
-              <span class="modal-spec-val">${m.position}</span>
-            </div>
-            <div class="modal-spec-row">
-              <span class="modal-spec-label">HEIGHT</span>
-              <span class="modal-spec-val">${m.height}</span>
-            </div>
-            <div class="modal-spec-row">
-              <span class="modal-spec-label">COLOR</span>
-              <span class="modal-spec-val">
-                <span class="gem-dot" style="background:${m.colorHex}; box-shadow: 0 0 10px ${m.colorHex};"></span>
-                <span>${m.colorName}</span>
-              </span>
-            </div>
-          </div>
-          <p class="modal-member-bio">${m.bio}</p>
-        </div>
-      </div>
+      ${buildMemberDetailHTML(group, m)}
       <div class="modal-nav-row">
         <button type="button" class="modal-nav-btn" id="modalPrevMember">&lt; ${prevMember.stageName}</button>
         <button type="button" class="modal-nav-btn" id="modalNextMember">${nextMember.stageName} &gt;</button>
