@@ -1,391 +1,541 @@
 /* ==========================================================================
-   EST SQUARE - Official Database (Artists, History, News)
+   EST SQUARE - Official Database (MUJIGAE Architecture Port)
    ========================================================================== */
 
-const HISTORY_DATA = [
-  {
-    year: "2012",
-    events: [
-      "俳優・モデルマネジメントを基盤に、アーティスト（音楽）部門を新設",
-      "創設期メンバーとしてJIHO、DOHYUN、NARIがスカウトにより入所"
-    ]
+const SITE_DATA = {
+  company: {
+    introLead: "Artistic Platform & Lifestyle ── 俳優、モデル、アイドルが交差する芸術の広場。",
+    introParagraphs: [
+      "EST SQUARE（エスト・スクエア）は、もともとは俳優・モデルのマネジメント事務所として設立され、2012年のスカウトをきっかけにアーティスト（音楽）部門を新設しました。",
+      "韓国・ソウル特別市漢南洞のモダンな自社ビルを拠点に、表現者の自主性を何より尊重。俳優・モデル部門との深いコネクションを活かした衣装スタイリングやMVのビジュアルクオリティにおいて、常に業界最高水準の完成度を追求し続けています。"
+    ],
+    facilities: [
+      {
+        name: "CAFEST (1F)",
+        desc: "一般利用可能な1階併設カフェ。練習生や所属アーティストが稀に「1日バリスタ」を務める特別な空間。店員はSP経験者で高いセキュリティを誇ります。"
+      },
+      {
+        name: "THE BASEMENT (B1)",
+        desc: "地下に構える最新鋭レコーディングスタジオ。所属アーティストが24時間利用可能で、Z-RHIZのリーダーでありプロデューサーでもあるDOHYUNの制作拠点。"
+      }
+    ],
+    history: [
+      { year: "2012", text: "アーティスト（音楽）部門を新設。\n創設期メンバーとしてJIHO、DOHYUN、NARIが入所。" },
+      { year: "2013", text: "スカウトによりIANが入所。俳優部門よりTAEHEEが合流。" },
+      { year: "2014", text: "オーディションによりSOHUI、カナダ出身のZAKが入所。" },
+      { year: "2015", text: "JIHOとDOHYUNのユニット「Deep Jam」始動。\nGARAM、HEEJINが入所し、モデル部門よりSUIが合流。" },
+      { year: "2016", text: "CYRA（オーストラリア）、RURI（日本）が入所。\n5人組ボーイズグループ「Z-RHIZ」が正式デビュー。" },
+      { year: "2017", text: "スカウトによりUNA、SAEが入所。\nサバイバル番組『DAY-FLY GIRLS』を経てNARIが「Ephemera」でデビュー。" },
+      { year: "2018", text: "モデル部門よりELIO、LIZZIEが合流。WOOJIN、JIWOOが入所。\n7人組ガールズグループ「BiBBiDi」が正式デビュー。" },
+      { year: "2019", text: "オーディションによりCHENG（台湾）、KIRA（日本）が入所。" },
+      { year: "2020", text: "合同オーディションプロジェクト『FRUIT BASKET』より「MeltyFizz」がデビュー。\n「Ephemera」が活動を終了。" },
+      { year: "2021", text: "CHAERYN、IHYUNが入所。NARIがソロアーティストとして再始動。" },
+      { year: "2022", text: "4人組ボーイズグループ「KNOCKTURN」が正式デビュー。" },
+      { year: "2024", text: "5人組ガールズグループ「GROVVL」が正式デビュー。" },
+      { year: "2025", text: "所属アーティストから選抜された7名によるスペシャルユニット「ASƧEMBLE」が始動。" }
+    ],
+    notice: "所在地：大韓民国 ソウル特別市 漢南洞（ハンナムドン）\nArtistic Platform & Lifestyle ── EST SQUARE ENTERTAINMENT"
   },
-  {
-    year: "2013",
-    events: [
-      "外部スカウトによりIANが入所",
-      "俳優部門よりTAEHEEが合流"
-    ]
-  },
-  {
-    year: "2014",
-    events: [
-      "グローバルオーディションを通じてSOHUI、およびカナダ出身のZAKが入所"
-    ]
-  },
-  {
-    year: "2015",
-    events: [
-      "JIHOとDOHYUNによるユニット「Deep Jam」が活動を開始",
-      "オーディションによりGARAM、HEEJINが入所",
-      "モデル部門よりSUIが合流"
-    ]
-  },
-  {
-    year: "2016",
-    events: [
-      "グローバルオーディションによりCYRA（オーストラリア）、RURI（日本）が入所",
-      "5人組ボーイズグループ「Z-RHIZ」が正式デビュー"
-    ]
-  },
-  {
-    year: "2017",
-    events: [
-      "スカウトによりUNA、SAEが入所",
-      "サバイバル番組『DAY-FLY GIRLS』を経てNARIがプロジェクトグループ「Ephemera」でデビュー",
-      "次期ガールズグループ編成に伴い、UNAが合流"
-    ]
-  },
-  {
-    year: "2018",
-    events: [
-      "モデル部門よりELIO、LIZZIEが合流",
-      "オーディションによりWOOJIN、JIWOOが入所",
-      "7人組ガールズグループ「BiBBiDi」が正式デビュー"
-    ]
-  },
-  {
-    year: "2019",
-    events: [
-      "グローバルオーディションによりCHENG（台湾）、KIRA（日本）が入所"
-    ]
-  },
-  {
-    year: "2020",
-    events: [
-      "日本レーベルとの合同プロジェクト『FRUIT BASKET』を開催",
-      "同プロジェクトより6人組ガールズグループ「MeltyFizz」がデビュー",
-      "プロジェクトグループ「Ephemera」が活動期間を終了"
-    ]
-  },
-  {
-    year: "2021",
-    events: [
-      "オーディションによりCHAERYN、IHYUNが入所",
-      "NARIがソロアーティストとして再始動"
-    ]
-  },
-  {
-    year: "2022",
-    events: [
-      "4人組ボーイズグループ「KNOCKTURN」が正式デビュー"
-    ]
-  },
-  {
-    year: "2024",
-    events: [
-      "長期のトレーニングを経た5人組ガールズグループ「GROVVL」が正式デビュー"
-    ]
-  },
-  {
-    year: "2025",
-    events: [
-      "所属アーティストから選抜された7名によるスペシャルユニット「ASƧEMBLE」が始動"
-    ]
-  }
-];
 
-// 個人固有ポテンシャルコメント（ポジション・序列・グループ依存表現なし）
-const MEMBER_BIOS = {
-  NARI: "繊細なブレスから圧倒的なロングトーンまで自在に操る稀有なボーカリスト。情感豊かな表現力と揺るぎないカリスマ性により、楽曲の世界観に深い余韻と説得力を刻み込む。",
-  MIYU: "透明感のある澄んだ歌声と、視線を奪う洗練されたビジュアルを併せ持つ表現者。多彩な経験に裏打ちされた表現力により、楽曲の繊細なニュアンスに鮮やかな彩りを添える。",
-  SOHUI: "多言語を操る高い発信力と、澄み渡る端正なボーカルワークが持ち味のアーティスト。落ち着いた佇まいと豊かな包容力により、聴き手の心に寄り添う安定した表現を届ける。",
-  UNA: "氷の刃のように研ぎ澄まされた超高速かつ精密なダンススキルを誇るパフォーマー。近未来的なクールさと一糸乱れぬムーブにより、ステージの緊張感と視覚的インパクトを極限まで高める。",
-  SENA: "バイリンガルとしての豊かな言語適性と、知性あふれるラップフロウが光る表現者。柔らかな歌声と冷静なリズム感を自在に操り、楽曲のサウンドに独自の奥行きをもたらす。",
-  SAE: "ストリートで培った圧倒的な身体能力と、重厚かつ攻撃的なラップデリバリーを持つアーティスト。鋭利なリズム感と力強いエネルギーにより、楽曲に強烈な推進力を生み出す。",
-  CHAERYN: "ボーカル、ダンス、ラップのすべてを高次元で体現するオールラウンダー。精密な表現管理と爆発的なエネルギーを兼ね備え、あらゆるコンセプトを自らの色に染め上げる。",
-  JIWOO: "正統派R&Bに根ざしたソウルフルな歌声と豊かな声量を持つボーカリスト。品格ある佇まいと芯の通ったハイトーンにより、重厚なサウンドの中で揺るぎない存在感を放つ。",
-  LIZZIE: "洗練されたプロポーションと華やかな歌声が際立つマルチな表現者。フランスと韓国のルーツが生む優雅な存在感により、ステージ全体に気品ある空気感をまとう。",
-  IHYUN: "トレンディでクールなラップフロウと、端正でエッジの効いたビジュアルを併せ持つアーティスト。シックかつ都会的な佇まいが、楽曲のスタイリッシュな魅力を鋭く際立たせる。",
-  WOOJIN: "澄み渡るハイトーンボイスと圧倒的な歌唱力で楽曲を牽引するボーカリスト。深い音楽的理解に裏打ちされた豊かな表現力により、叙情的なメロディラインを力強く描き出す。",
-  CHENG: "伝統舞踊をベースにしたしなやかで流麗なダンスが持ち味のパフォーマー。指先まで神経の行き届いた妖艶な表現力により、ステージ上に唯一無二の美的空間を創り出す。",
-  ELIO: "3カ国語を操る知性と、彫刻のように端正なビジュアルを備えた表現者。モデル経験で培われた豊かな表現力を活かし、気品あふれる佇まいと柔らかな歌声で魅了する。",
-  KIRA: "深みのある低音ラップと、シャープでキレのあるダンスを武器とするパフォーマー。ダークで洗練された音色と圧倒的な身体表現により、楽曲の世界観に鋭い輪郭を与える。",
-  YUA: "愛らしく可憐な佇まいと、甘く透明感のある歌声が魅力のボーカリスト。軽やかでみずみずしいパフォーマンスにより、聴く者の心を明るく照らすポジティブな空気感を生み出す。",
-  MAHIRO: "深みのある低音ラップと、切れ味鋭いダンスで魅せる実力派パフォーマー。緻密なリズムアプローチによってサウンドにシャープなエッジを加え、表現の幅を大きく広げている。",
-  KANON: "卓越した声量とダイナミックな歌唱表現を誇るパワフルなボーカリスト。伸びやかで芯のある歌声がサビに圧倒的な説得力を与え、楽曲のクライマックスを力強く支える。",
-  MEI: "躍動感あふれるダイナミックなダンスで視線を惹きつけるパフォーマー。小柄な体躯を感じさせないエネルギッシュな表現力により、ステージに弾けるような活力を生み出す。",
-  SUI: "気品あるドールのような佇まいと圧倒的な透明感を放つ表現者。優雅で端正なボーカルワークにより、幻想的な楽曲の世界観に純粋で凛とした美しさを添える。",
-  GARAM: "重みと凄みを感じさせるディープな低音ラップを操るラッパー。クールで揺るぎない存在感と重心の低いフロウにより、重厚なトラックをさらに深く印象づける。",
-  HEEJIN: "ソウルフルで深みのある音色と豊かな表現力を持つボーカリスト。繊細な感情の機微を捉えた歌唱により、ドラマチックなメロディラインに圧倒的な奥行きを与える。",
-  RURI: "緻密な表情演技と緩急あるパフォーマンスに定評があるオールラウンダー。無垢な愛らしさから冷徹な眼差しまで自在に操り、ステージに鮮烈なコントラストを描く。",
-  CYRA: "屈指の広い音域と圧倒的な声量を誇るダイナミックなボーカリスト。楽曲のクライマックスを貫く力強いハイトーンシャウトにより、圧倒的な音楽的スケールを体現する。",
-  JIHO: "圧倒的な声量と誠実で包容力のある歌声を持つボーカリスト。長年の研鑽によって培われた揺るぎない実力により、どのような楽曲にも絶対的な安定感をもたらす。",
-  DOHYUN: "メロウなボーカルから鋭いラップまで自在に操り、楽曲制作も手掛けるマルチアーティスト。地下スタジオを拠点に音作りを追求するクリエイティブな感性で、独自の音楽性を切り拓く。",
-  IAN: "強靭な体幹から繰り出されるしなやかかつ力強いダンスを武器とするパフォーマー。ステージに立った瞬間に空気を一変させる憑依的な表現力で、観る者を圧倒する。",
-  ZAK: "超高速のトラップラップと重低音フロウを操る実力派ラッパー。独自のグルーヴ感と緻密なライミングにより、ハイセンスなトラックへ鋭利なアクセントを刻み込む。",
-  TAEHEE: "俳優経験ならではの豊かな表情演技と、気品ある低音ラップが光る表現者。高身長を活かしたダイナミックなダンスにより、ステージの視覚的完成度を一段と高める。"
+  groups: {
+    assemble: {
+      id: "assemble",
+      name: "ASƧEMBLE",
+      kana: "アッセンブル / 어셈블",
+      logo: "./image/logo/assemble_font_transparent.png",
+      concept: "サイバーパンクとダーク・ヒロイズムを掲げるスペシャルユニット。異なるルーツを持つ7名の表現者が年に一度集結し、既存の枠組みを更新する先鋭的なステージを提示する。",
+      members: [
+        {
+          id: "assemble-nari",
+          stageName: "NARI",
+          name: "ペク・ナリ（白 奈里）",
+          height: "168cm",
+          position: "MAIN VOCAL",
+          colorName: "シルクアイボリー",
+          colorHex: "#F5EFE6",
+          image: "./image/profile/nari.png",
+          bio: "繊細なブレスから圧倒的なロングトーンまで自在に操る稀有なボーカリスト。情感豊かな表現力と揺るぎないカリスマ性により、楽曲の世界観に深い余韻と説得力を刻み込む。"
+        },
+        {
+          id: "assemble-miyu",
+          stageName: "MIYU",
+          name: "藤本 美優",
+          height: "163cm",
+          position: "LEAD VOCAL",
+          colorName: "ストロベリーレッド",
+          colorHex: "#E11D48",
+          image: "./image/profile/miyu.png",
+          bio: "透明感のある澄んだ歌声と、視線を奪う洗練されたビジュアルを併せ持つ表現者。多彩な経験に裏打ちされた表現力により、楽曲の繊細なニュアンスに鮮やかな彩りを添える。"
+        },
+        {
+          id: "assemble-sohui",
+          stageName: "SOHUI",
+          name: "ハン・ソヒ（韓 素希）",
+          height: "161cm",
+          position: "LEAD VOCAL",
+          colorName: "ダスティローズ",
+          colorHex: "#F472B6",
+          image: "./image/profile/sohui.png",
+          bio: "多言語を操る高い発信力と、澄み渡る端正なボーカルワークが持ち味のアーティスト。落ち着いた佇まいと豊かな包容力により、聴き手の心に寄り添う安定した表現を届ける。"
+        },
+        {
+          id: "assemble-una",
+          stageName: "UNA",
+          name: "ミン・ウナ（閔 優奈）",
+          height: "168cm",
+          position: "MAIN DANCER",
+          colorName: "アイスブルー",
+          colorHex: "#BAE6FD",
+          image: "./image/profile/una.png",
+          bio: "氷の刃のように研ぎ澄まされた超高速かつ精密なダンススキルを誇るパフォーマー。近未来的なクールさと一糸乱れぬムーブにより、ステージの緊張感と視覚的インパクトを極限まで高める。"
+        },
+        {
+          id: "assemble-sena",
+          stageName: "SENA",
+          name: "浅田 世奈 / 尹 世奈",
+          height: "166cm",
+          position: "LEAD RAPPER / SUB VOCAL",
+          colorName: "グレープパープル",
+          colorHex: "#9333EA",
+          image: "./image/profile/sena.png",
+          bio: "バイリンガルとしての豊かな言語適性と、知性あふれるラップフロウが光る表現者。柔らかな歌声と冷静なリズム感を自在に操り、楽曲のサウンドに独自の奥行きをもたらす。"
+        },
+        {
+          id: "assemble-sae",
+          stageName: "SAE",
+          name: "蓮見 冴",
+          height: "167cm",
+          position: "MAIN RAPPER",
+          colorName: "エスプレッソブラウン",
+          colorHex: "#78350F",
+          image: "./image/profile/sae.png",
+          bio: "ストリートで培った圧倒的な身体能力と、重厚かつ攻撃的なラップデリバリーを持つアーティスト。鋭利なリズム感と力強いエネルギーにより、楽曲に強烈な推進力を生み出す。"
+        },
+        {
+          id: "assemble-chaeryn",
+          stageName: "CHAERYN",
+          name: "キム・チェリン（金 彩琳）",
+          height: "161cm",
+          position: "MAIN DANCER",
+          colorName: "アシッドライム",
+          colorHex: "#A3E635",
+          image: "./image/profile/chaeryn.png",
+          bio: "ボーカル、ダンス、ラップのすべてを高次元で体現するオールラウンダー。精密な表現管理と爆発的なエネルギーを兼ね備え、あらゆるコンセプトを自らの色に染め上げる。"
+        }
+      ]
+    },
+
+    grovvl: {
+      id: "grovvl",
+      name: "GROVVL",
+      kana: "グラウル / 그라울",
+      logo: "./image/logo/grovvl_font_transparent.png",
+      concept: "本格派ヒップホップとハイレベルなパフォーマンスに特化した5人組ガールズグループ。野心と情熱を剥き出しにしたアグレッシブかつ洗練された音楽性を追求する。",
+      members: [
+        {
+          id: "grovvl-sae",
+          stageName: "SAE",
+          name: "蓮見 冴",
+          height: "167cm",
+          position: "MAIN RAPPER",
+          colorName: "エスプレッソブラウン",
+          colorHex: "#78350F",
+          image: "./image/profile/sae.png",
+          bio: "ストリートで培った圧倒的な身体能力と、重厚かつ攻撃的なラップデリバリーを持つアーティスト。鋭利なリズム感と力強いエネルギーにより、楽曲に強烈な推進力を生み出す。"
+        },
+        {
+          id: "grovvl-jiwoo",
+          stageName: "JIWOO",
+          name: "チェ・ジウ（崔 智友）",
+          height: "154cm",
+          position: "MAIN VOCAL",
+          colorName: "アイリスバイオレット",
+          colorHex: "#818CF8",
+          image: "./image/profile/jiwoo.png",
+          bio: "正統派R&Bに根ざしたソウルフルな歌声と豊かな声量を持つボーカリスト。品格ある佇まいと芯の通ったハイトーンにより、重厚なサウンドの中で揺るぎない存在感を放つ。"
+        },
+        {
+          id: "grovvl-lizzie",
+          stageName: "LIZZIE",
+          name: "エリザベス・ローレンス / 沈 愛悧",
+          height: "158cm",
+          position: "LEAD VOCAL / SUB RAPPER",
+          colorName: "エレクトリックマゼンタ",
+          colorHex: "#D946EF",
+          image: "./image/profile/lizzie.png",
+          bio: "洗練されたプロポーションと華やかな歌声が際立つマルチな表現者。フランスと韓国のルーツが生む優雅な存在感により、ステージ全体に気品ある空気感をまとう。"
+        },
+        {
+          id: "grovvl-chaeryn",
+          stageName: "CHAERYN",
+          name: "キム・チェリン（金 彩琳）",
+          height: "161cm",
+          position: "MAIN DANCER",
+          colorName: "アシッドライム",
+          colorHex: "#A3E635",
+          image: "./image/profile/chaeryn.png",
+          bio: "ボーカル、ダンス、ラップのすべてを高次元で体現するオールラウンダー。精密な表現管理と爆発的なエネルギーを兼ね備え、あらゆるコンセプトを自らの色に染め上げる。"
+        },
+        {
+          id: "grovvl-ihyun",
+          stageName: "IHYUN",
+          name: "イ・ヒョンジュ（李 賢珠）",
+          height: "172cm",
+          position: "MAIN RAPPER",
+          colorName: "フォレストグリーン",
+          colorHex: "#14532D",
+          image: "./image/profile/ihyun.png",
+          bio: "トレンディでクールなラップフロウと、端正でエッジの効いたビジュアルを併せ持つアーティスト。シックかつ都会的な佇まいが、楽曲のスタイリッシュな魅力を鋭く際立たせる。"
+        }
+      ]
+    },
+
+    knockturn: {
+      id: "knockturn",
+      name: "KNOCKTURN",
+      kana: "ノクターン / 녹턴",
+      logo: "./image/logo/knockturn_font_transparent.png",
+      concept: "オリエンタルな美学と夜想曲のような神秘性を融合させた4人組ボーイズグループ。流艶で洗練されたビジュアルと叙情的なサウンドを届ける。",
+      members: [
+        {
+          id: "knockturn-woojin",
+          stageName: "WOOJIN",
+          name: "ペク・ウジン（白 宇鎭）",
+          height: "178cm",
+          position: "MAIN VOCAL",
+          colorName: "アクアターコイズ",
+          colorHex: "#2DD4BF",
+          image: "./image/profile/woojin.png",
+          bio: "澄み渡るハイトーンボイスと圧倒的な歌唱力で楽曲を牽引するボーカリスト。深い音楽的理解に裏打ちされた豊かな表現力により、叙情的なメロディラインを力強く描き出す。"
+        },
+        {
+          id: "knockturn-cheng",
+          stageName: "CHENG",
+          name: "ファン・チェンユー（黃 橙宇）",
+          height: "174cm",
+          position: "MAIN DANCER / SUB VOCAL",
+          colorName: "テラコッタ",
+          colorHex: "#D95D39",
+          image: "./image/profile/cheng.png",
+          bio: "伝統舞踊をベースにしたしなやかで流麗なダンスが持ち味のパフォーマー。指先まで神経の行き届いた妖艶な表現力により、ステージ上に唯一無二の美的空間を創り出す。"
+        },
+        {
+          id: "knockturn-elio",
+          stageName: "ELIO",
+          name: "エリオット・ローレンス / 沈 悧旿",
+          height: "183cm",
+          position: "LEAD VOCAL",
+          colorName: "シャンパンゴールド",
+          colorHex: "#EAB308",
+          image: "./image/profile/elio.png",
+          bio: "3カ国語を操る知性と、彫刻のように端正なビジュアルを備えた表現者。モデル経験で培われた豊かな表現力を活かし、気品あふれる佇まいと柔らかな歌声で魅了する。"
+        },
+        {
+          id: "knockturn-kira",
+          stageName: "KIRA",
+          name: "真神 晶",
+          height: "183cm",
+          position: "MAIN RAPPER / LEAD DANCER",
+          colorName: "ディープバイオレット",
+          colorHex: "#4C1D95",
+          image: "./image/profile/kira.png",
+          bio: "深みのある低音ラップと、シャープでキレのあるダンスを武器とするパフォーマー。ダークで洗練された音色と圧倒的な身体表現により、楽曲の世界観に鋭い輪郭を与える。"
+        }
+      ]
+    },
+
+    meltyfizz: {
+      id: "meltyfizz",
+      name: "MeltyFizz",
+      kana: "メルティフィズ / 멜티피즈",
+      logo: "./image/logo/meltyfizz_font_transparent.png",
+      concept: "「Y2K」と「ティーンフレッシュ」をテーマに掲げる6人組ガールズグループ。とろけるような甘さと弾ける爽快感が同居する、ポップで躍動的なステージを展開する。",
+      members: [
+        {
+          id: "meltyfizz-miyu",
+          stageName: "MIYU",
+          name: "藤本 美優",
+          height: "163cm",
+          position: "LEAD VOCAL",
+          colorName: "ストロベリーレッド",
+          colorHex: "#E11D48",
+          image: "./image/profile/miyu.png",
+          bio: "透明感のある澄んだ歌声と、視線を奪う洗練されたビジュアルを併せ持つ表現者。多彩な経験に裏打ちされた表現力により、楽曲の繊細なニュアンスに鮮やかな彩りを添える。"
+        },
+        {
+          id: "meltyfizz-sena",
+          stageName: "SENA",
+          name: "浅田 世奈 / 尹 世奈",
+          height: "166cm",
+          position: "LEAD RAPPER / SUB VOCAL",
+          colorName: "グレープパープル",
+          colorHex: "#9333EA",
+          image: "./image/profile/sena.png",
+          bio: "バイリンガルとしての豊かな言語適性と、知性あふれるラップフロウが光る表現者。柔らかな歌声と冷静なリズム感を自在に操り、楽曲のサウンドに独自の奥行きをもたらす。"
+        },
+        {
+          id: "meltyfizz-yua",
+          stageName: "YUA",
+          name: "葉月 結愛",
+          height: "158cm",
+          position: "SUB VOCAL",
+          colorName: "ピーチブロッサム",
+          colorHex: "#FDA4AF",
+          image: "./image/profile/yua.png",
+          bio: "愛らしく可憐な佇まいと、甘く透明感のある歌声が魅力のボーカリスト。軽やかでみずみずしいパフォーマンスにより、聴く者の心を明るく照らすポジティブな空気感を生み出す。"
+        },
+        {
+          id: "meltyfizz-mahiro",
+          stageName: "MAHIRO",
+          name: "高橋 真尋",
+          height: "165cm",
+          position: "MAIN RAPPER / LEAD DANCER",
+          colorName: "メロンミント",
+          colorHex: "#4ADE80",
+          image: "./image/profile/mahiro.png",
+          bio: "深みのある低音ラップと、切れ味鋭いダンスで魅せる実力派パフォーマー。緻密なリズムアプローチによってサウンドにシャープなエッジを加え、表現の幅を大きく広げている。"
+        },
+        {
+          id: "meltyfizz-kanon",
+          stageName: "KANON",
+          name: "橘 奏音",
+          height: "157cm",
+          position: "MAIN VOCAL",
+          colorName: "マンダリンオレンジ",
+          colorHex: "#FB923C",
+          image: "./image/profile/kanon.png",
+          bio: "卓越した声量とダイナミックな歌唱表現を誇るパワフルなボーカリスト。伸びやかで芯のある歌声がサビに圧倒的な説得力を与え、楽曲のクライマックスを力強く支える。"
+        },
+        {
+          id: "meltyfizz-mei",
+          stageName: "MEI",
+          name: "早坂 芽依",
+          height: "155cm",
+          position: "MAIN DANCER / SUB VOCAL",
+          colorName: "レモンイエロー",
+          colorHex: "#FDE047",
+          image: "./image/profile/mei.png",
+          bio: "躍動感あふれるダイナミックなダンスで視線を惹きつけるパフォーマー。小柄な体躯を感じさせないエネルギッシュな表現力により、ステージに弾けるような活力を生み出す。"
+        }
+      ]
+    },
+
+    bibbidi: {
+      id: "bibbidi",
+      name: "BiBBiDi",
+      kana: "ビビディ / 비비디",
+      logo: "./image/logo/bibbidi_font_transparent.png",
+      concept: "ゴシック・ロックとダークファンタジーを基盤とする7人組ガールズグループ。童話の残酷さや変身をテーマに、ドラマチックで重厚な物語を紡ぎ出す。",
+      members: [
+        {
+          id: "bibbidi-sohui",
+          stageName: "SOHUI",
+          name: "ハン・ソヒ（韓 素希）",
+          height: "161cm",
+          position: "LEAD VOCAL",
+          colorName: "ダスティローズ",
+          colorHex: "#F472B6",
+          image: "./image/profile/sohui.png",
+          bio: "多言語を操る高い発信力と、澄み渡る端正なボーカルワークが持ち味のアーティスト。落ち着いた佇まいと豊かな包容力により、聴き手の心に寄り添う安定した表現を届ける。"
+        },
+        {
+          id: "bibbidi-una",
+          stageName: "UNA",
+          name: "ミン・ウナ（閔 優奈）",
+          height: "168cm",
+          position: "MAIN DANCER",
+          colorName: "アイスブルー",
+          colorHex: "#BAE6FD",
+          image: "./image/profile/una.png",
+          bio: "氷の刃のように研ぎ澄まされた超高速かつ精密なダンススキルを誇るパフォーマー。近未来的なクールさと一糸乱れぬムーブにより、ステージの緊張感と視覚的インパクトを極限まで高める。"
+        },
+        {
+          id: "bibbidi-sui",
+          stageName: "SUI",
+          name: "ワン・スイラン（王 翠蘭）",
+          height: "163cm",
+          position: "LEAD VOCAL",
+          colorName: "エメラルド",
+          colorHex: "#10B981",
+          image: "./image/profile/sui.png",
+          bio: "気品あるドールのような佇まいと圧倒的な透明感を放つ表現者。優雅で端正なボーカルワークにより、幻想的な楽曲の世界観に純粋で凛とした美しさを添える。"
+        },
+        {
+          id: "bibbidi-garam",
+          stageName: "GARAM",
+          name: "クォン・ガラム（権 佳藍）",
+          height: "164cm",
+          position: "MAIN RAPPER",
+          colorName: "スモーキーチャコール",
+          colorHex: "#52525B",
+          image: "./image/profile/garam.png",
+          bio: "重みと凄みを感じさせるディープな低音ラップを操るラッパー。クールで揺るぎない存在感と重心の低いフロウにより、重厚なトラックをさらに深く印象づける。"
+        },
+        {
+          id: "bibbidi-heejin",
+          stageName: "HEEJIN",
+          name: "チェ・ヒジン（崔 熙珍）",
+          height: "172cm",
+          position: "SUB VOCAL",
+          colorName: "アンバーゴールド",
+          colorHex: "#D97706",
+          image: "./image/profile/heejin.png",
+          bio: "ソウルフルで深みのある音色と豊かな表現力を持つボーカリスト。繊細な感情の機微を捉えた歌唱により、ドラマチックなメロディラインに圧倒的な奥行きを与える。"
+        },
+        {
+          id: "bibbidi-ruri",
+          stageName: "RURI",
+          name: "汐月 瑠璃",
+          height: "165cm",
+          position: "SUB VOCAL / SUB RAPPER",
+          colorName: "ミッドナイトブルー",
+          colorHex: "#1E3A8A",
+          image: "./image/profile/ruri.png",
+          bio: "緻密な表情演技と緩急あるパフォーマンスに定評があるオールラウンダー。無垢な愛らしさから冷徹な眼差しまで自在に操り、ステージに鮮烈なコントラストを描く。"
+        },
+        {
+          id: "bibbidi-cyra",
+          stageName: "CYRA",
+          name: "サイラ・ヴァンス / 姜 多仁",
+          height: "165cm",
+          position: "MAIN VOCAL",
+          colorName: "バーミリオン",
+          colorHex: "#EA580C",
+          image: "./image/profile/cyra.png",
+          bio: "屈指の広い音域と圧倒的な声量を誇るダイナミックなボーカリスト。楽曲のクライマックスを貫く力強いハイトーンシャウトにより、圧倒的な音楽的スケールを体現する。"
+        }
+      ]
+    },
+
+    "z-rhiz": {
+      id: "z-rhiz",
+      name: "Z-RHIZ",
+      kana: "ズィーライズ / 지라이즈",
+      logo: "./image/logo/z_rhiz_font_transparent.png",
+      concept: "「Neo-Chic & Edge」を掲げる5人組ボーイズグループ。ハイファッションの洗練された美学と、妥協なき攻撃的パフォーマンスの融合によりEST SQUAREの音楽的基盤を築いた。",
+      members: [
+        {
+          id: "zrhiz-jiho",
+          stageName: "JIHO",
+          name: "カン・ジホ（姜 志昊）",
+          height: "175cm",
+          position: "MAIN VOCAL",
+          colorName: "ロイヤルブルー",
+          colorHex: "#2563EB",
+          image: "./image/profile/jiho.png",
+          bio: "圧倒的な声量と誠実で包容力のある歌声を持つボーカリスト。長年の研鑽によって培われた揺るぎない実力により、どのような楽曲にも絶対的な安定感をもたらす。"
+        },
+        {
+          id: "zrhiz-dohyun",
+          stageName: "DOHYUN",
+          name: "イ・ドヒョン（李 道賢）",
+          height: "179cm",
+          position: "LEAD VOCAL / LEAD RAPPER",
+          colorName: "プラチナシルバー",
+          colorHex: "#D1D5DB",
+          image: "./image/profile/dohyun.png",
+          bio: "メロウなボーカルから鋭いラップまで自在に操り、楽曲制作も手掛けるマルチアーティスト。地下スタジオを拠点に音作りを追求するクリエイティブな感性で、独自の音楽性を切り拓く。"
+        },
+        {
+          id: "zrhiz-ian",
+          stageName: "IAN",
+          name: "チョ・イアン（趙 以安）",
+          height: "175cm",
+          position: "MAIN DANCER / LEAD VOCAL",
+          colorName: "ディープインディゴ",
+          colorHex: "#6D28D9",
+          image: "./image/profile/ian.png",
+          bio: "強靭な体幹から繰り出されるしなやかかつ力強いダンスを武器とするパフォーマー。ステージに立った瞬間に空気を一変させる憑依的な表現力で、観る者を圧倒する。"
+        },
+        {
+          id: "zrhiz-zak",
+          stageName: "ZAK",
+          name: "ザカリー・エバンス / 韓 敏碩",
+          height: "171cm",
+          position: "MAIN RAPPER / SUB VOCAL",
+          colorName: "ネオンコーラル",
+          colorHex: "#F43F5E",
+          image: "./image/profile/zak.png",
+          bio: "超高速のトラップラップと重低音フロウを操る実力派ラッパー。独自のグルーヴ感と緻密なライミングにより、ハイセンスなトラックへ鋭利なアクセントを刻み込む。"
+        },
+        {
+          id: "zrhiz-taehee",
+          stageName: "TAEHEE",
+          name: "イム・テヒ（林 泰希）",
+          height: "177cm",
+          position: "MAIN DANCER / SUB RAPPER",
+          colorName: "クリアスカイ",
+          colorHex: "#38BDF8",
+          image: "./image/profile/taehee.png",
+          bio: "俳優経験ならではの豊かな表情演技と、気品ある低音ラップが光る表現者。高身長を活かしたダイナミックなダンスにより、ステージの視覚的完成度を一段と高める。"
+        }
+      ]
+    },
+
+    nari: {
+      id: "nari",
+      name: "NARI",
+      kana: "ナリ / 백나리",
+      logo: "",
+      concept: "繊細な叙情性と孤高のカリスマを併せ持つソロアーティスト。圧倒的な歌唱表現により、EST SQUAREの音楽的象徴として独自の領域を築いている。",
+      members: [
+        {
+          id: "nari-solo",
+          stageName: "NARI",
+          name: "ペク・ナリ（白 奈里）",
+          height: "168cm",
+          position: "SOLO ARTIST / MAIN VOCAL",
+          colorName: "シルクアイボリー",
+          colorHex: "#F5EFE6",
+          image: "./image/profile/nari.png",
+          bio: "繊細なブレスから圧倒的なロングトーンまで自在に操るEST SQUAREの代表ボーカリスト。創設期からのキャリアとグループ活動を経てソロとして覚醒し、韓国音楽シーンに確かな足跡を刻み続けている。"
+        }
+      ]
+    }
+  },
+
+  news: [
+    {
+      id: "news-01",
+      date: "2026.11.20",
+      category: "ASƧEMBLE",
+      title: "ASƧEMBLE、2026年スペシャルプロジェクト・ステージ開催決定のご案内",
+      body: "平素よりEST SQUARE所属アーティストへ温かいご声援を賜り、誠にありがとうございます。\n\nこの度、スペシャルユニット「ASƧEMBLE」（NARI、MIYU、SOHUI、UNA、SENA、SAE、CHAERYN）による2026年特別ステージの開催が決定いたしました。\n\nそれぞれ異なるキャリアと個性を持つ7名の表現者が再び集結し、サイバーパンク＆ダーク・ヒロイズムの世界観をさらに深化させたパフォーマンスをお届けいたします。公開スケジュール等の詳細は、後日公式チャンネルにてご案内いたします。"
+    },
+    {
+      id: "news-02",
+      date: "2026.10.15",
+      category: "Z-RHIZ",
+      title: "Z-RHIZ、デビュー10周年記念アニバーサリー・プロジェクト始動",
+      body: "2016年のデビュー以来、EST SQUAREの音楽的アイデンティティを牽引してきたZ-RHIZ（JIHO、DOHYUN、IAN、ZAK、TAEHEE）が、本年をもちましてデビュー10周年を迎えました。\n\nリーダー兼プロデューサーのDOHYUNが地下スタジオ「THE BASEMENT」にて手掛けた新曲を中心に、「Neo-Chic & Edge」の集大成となる記念プロジェクトを展開予定です。長年にわたり支えてくださったEN-COREの皆様へ、心より御礼申し上げます。"
+    },
+    {
+      id: "news-03",
+      date: "2026.09.04",
+      category: "GROVVL",
+      title: "GROVVL、New Single配信リリースおよびパフォーマンスビデオ公開のお知らせ",
+      body: "5人組ガールズグループGROVVL（SAE、JIWOO、LIZZIE、CHAERYN、IHYUN）の最新シングルが、本日より主要音楽配信プラットフォームにてリリースされました。\n\n重厚なトラックと精緻なコレオグラフィが融合した本楽曲のパフォーマンスビデオも、EST SQUARE公式YouTubeチャンネルにて同時公開されております。ぜひご覧ください。"
+    },
+    {
+      id: "news-04",
+      date: "2026.08.12",
+      category: "NOTICE",
+      title: "漢南洞本社1F「CAFEST」季節限定メニューおよびご利用案内",
+      body: "ソウル特別市漢南洞のEST SQUARE本社1階に併設された「CAFEST」におきまして、季節限定メニューの販売を開始いたしました。\n\n一般のお客様にも広くご利用いただける空間となっております。なお、すべてのお客様に安全かつ快適にお過ごしいただくため、ご来店の際は常駐セキュリティスタッフの案内にご協力くださいますようお願い申し上げます。"
+    },
+    {
+      id: "news-05",
+      date: "2026.06.28",
+      category: "KNOCKTURN",
+      title: "KNOCKTURN、アジア・欧州ショーケースツアー完走のご報告",
+      body: "4人組ボーイズグループKNOCKTURN（WOOJIN、CHENG、ELIO、KIRA）が、アジアおよびヨーロッパ主要都市にて開催いたしましたショーケースツアーの全日程を無事終了いたしました。\n\n各都市にて多くのKNOCKISの皆様とお会いできたことに深く感謝申し上げるとともに、今後のさらなるグローバル展開にご期待ください。"
+    },
+    {
+      id: "news-06",
+      date: "2026.05.10",
+      category: "RELEASE",
+      title: "NARI・BiBBiDi・MeltyFizz、大型音楽フェスティバル出演および特別ステージ披露",
+      body: "先週末開催された大型音楽フェスティバルにおきまして、ソロアーティストNARI、ならびにBiBBiDi、MeltyFizzが出演いたしました。\n\n各組の代表曲に加え、レーベルメイトならではの特別コラボステージも披露され、会場の観客から大きな反響をいただきました。引き続き変わらぬご声援を賜りますようお願い申し上げます。"
+    }
+  ]
 };
-
-const ARTISTS_DATA = [
-  {
-    id: "assemble",
-    type: "PROJECT",
-    name: "ASƧEMBLE",
-    reading: "アッセンブル",
-    hangul: "어셈블",
-    period: "2025 - PRESENT",
-    colorName: "ロイヤルバーガンディ",
-    accentHex: "#800020",
-    icon: "./image/logo/assemble_icon.png",
-    logo: "./image/logo/assemble_font_transparent.png",
-    origin: "「集結（Assemble）」を語源とし、それぞれの活動領域を越えて一つに交わる特別プロジェクトを象徴する。",
-    concept: "サイバーパンクとダーク・ヒロイズムを掲げるスペシャルユニット。異なるルーツを持つ7名の表現者が年に一度集結し、既存の枠組みを更新する先鋭的なステージを提示する。",
-    greeting: "All ready! こんにちは、ASƧEMBLEです。",
-    fandom: "ALLY（アライ）",
-    fandomOrigin: "グループと歩みを共にし、新たな時代を切り拓く「同盟者（Ally）」を意味する。",
-    members: [
-      { name: "NARI（ナリ）", birth: "1997.02.11", origin: "韓国", height: "168cm", colorName: "シルクアイボリー", colorHex: "#F5EFE6", position: "MAIN VOCAL", bio: MEMBER_BIOS.NARI },
-      { name: "MIYU（ミユ）", birth: "1998.03.19", origin: "日本", height: "163cm", colorName: "ストロベリーレッド", colorHex: "#E11D48", position: "LEAD VOCAL", bio: MEMBER_BIOS.MIYU },
-      { name: "SOHUI（ソヒ）", birth: "2000.01.06", origin: "韓国", height: "161cm", colorName: "ダスティローズ", colorHex: "#F472B6", position: "LEADER / LEAD VOCAL", bio: MEMBER_BIOS.SOHUI },
-      { name: "UNA（ウナ）", birth: "2000.04.11", origin: "韓国", height: "168cm", colorName: "アイスブルー", colorHex: "#BAE6FD", position: "MAIN DANCER", bio: MEMBER_BIOS.UNA },
-      { name: "SENA（セナ）", birth: "2000.10.30", origin: "日本・韓国", height: "166cm", colorName: "グレープパープル", colorHex: "#9333EA", position: "LEAD RAPPER / SUB VOCAL", bio: MEMBER_BIOS.SENA },
-      { name: "SAE（サエ）", birth: "2002.08.10", origin: "日本", height: "167cm", colorName: "エスプレッソブラウン", colorHex: "#78350F", position: "MAIN RAPPER", bio: MEMBER_BIOS.SAE },
-      { name: "CHAERYN（チェリン）", birth: "2007.04.11", origin: "韓国", height: "161cm", colorName: "アシッドライム", colorHex: "#A3E635", position: "MAIN DANCER", bio: MEMBER_BIOS.CHAERYN }
-    ],
-    history: [
-      { year: "2017", text: "サバイバル番組『DAY-FLY GIRLS』放送（NARIが合格しデビュー）。同年、UNAおよびSAEがスカウトにより入所" },
-      { year: "2020", text: "合同オーディションプロジェクト『FRUIT BASKET』開催（MIYU、SENAが選抜されMeltyFizzとしてデビュー）" },
-      { year: "2025", text: "ソロおよび各グループから選抜された7名によるスペシャルユニット「ASƧEMBLE」が始動し、1stシングルを発表" }
-    ]
-  },
-  {
-    id: "grovvl",
-    type: "GROUP",
-    name: "GROVVL",
-    reading: "グラウル",
-    hangul: "그라울",
-    period: "2024 - PRESENT",
-    colorName: "アーバンスレート",
-    accentHex: "#64748B",
-    icon: "./image/logo/grovvl_icon.png",
-    logo: "./image/logo/grovvl_font_transparent.png",
-    origin: "情熱的な咆哮を意味する「Growl」と、グループを象徴する記号「VV」を掛け合わせた造語。",
-    concept: "本格派ヒップホップとハイレベルなパフォーマンスに特化した5人組ガールズグループ。野心と情熱を剥き出しにしたアグレッシブかつ洗練された音楽性を追求する。",
-    greeting: "Grrr! こんにちは、GROVVLです。",
-    fandom: "PROVVL（プラウル）",
-    fandomOrigin: "獲物を狙い歩み進む「Prowl」とグループ名を掛け合わせ、音楽と共に世界へ踏み出す仲間を意味する。",
-    members: [
-      { name: "SAE（サエ）", birth: "2002.08.10", origin: "日本", height: "167cm", colorName: "エスプレッソブラウン", colorHex: "#78350F", position: "LEADER / MAIN RAPPER", bio: MEMBER_BIOS.SAE },
-      { name: "JIWOO（ジウ）", birth: "2004.03.20", origin: "韓国", height: "154cm", colorName: "アイリスバイオレット", colorHex: "#818CF8", position: "MAIN VOCAL", bio: MEMBER_BIOS.JIWOO },
-      { name: "LIZZIE（リジー）", birth: "2004.07.27", origin: "フランス", height: "158cm", colorName: "エレクトリックマゼンタ", colorHex: "#D946EF", position: "LEAD VOCAL / SUB RAPPER", bio: MEMBER_BIOS.LIZZIE },
-      { name: "CHAERYN（チェリン）", birth: "2007.04.11", origin: "韓国", height: "161cm", colorName: "アシッドライム", colorHex: "#A3E635", position: "MAIN DANCER", bio: MEMBER_BIOS.CHAERYN },
-      { name: "IHYUN（イヒョン）", birth: "2007.08.15", origin: "韓国", height: "172cm", colorName: "フォレストグリーン", colorHex: "#14532D", position: "MAIN RAPPER", bio: MEMBER_BIOS.IHYUN }
-    ],
-    history: [
-      { year: "2017", text: "スカウトにより日本からSAEが入所" },
-      { year: "2018", text: "モデル部門よりLIZZIEが合流し、オーディションによりJIWOOが入所" },
-      { year: "2021", text: "オーディションによりCHAERYN、IHYUNが入所" },
-      { year: "2024", text: "長期のトレーニングを経た5名により「GROVVL」として正式デビュー" }
-    ]
-  },
-  {
-    id: "knockturn",
-    type: "GROUP",
-    name: "KNOCKTURN",
-    reading: "ノクターン",
-    hangul: "녹턴",
-    period: "2022 - PRESENT",
-    colorName: "ノクターンジェイド",
-    accentHex: "#0F766E",
-    icon: "./image/logo/knockturn_icon.png",
-    logo: "./image/logo/knockturn_font_transparent.png",
-    origin: "心を揺さぶる「Knock」、時代を転換する「Turn」、夜想曲を意味する「Nocturne」を掛け合わせた造語。",
-    concept: "オリエンタルな美学と夜想曲のような神秘性を融合させた4人組ボーイズグループ。流艶で洗練されたビジュアルと叙情的なサウンドを届ける。",
-    greeting: "Knock, Knock! こんにちは、KNOCKTURNです。",
-    fandom: "KNOCKIS（ノキス）",
-    fandomOrigin: "心の扉を開く「Knock」と愛を贈る「Kiss」を合わせ、グループと深く共鳴する存在を意味する。",
-    members: [
-      { name: "WOOJIN（ウジン）", birth: "2000.06.06", origin: "韓国", height: "178cm", colorName: "アクアターコイズ", colorHex: "#2DD4BF", position: "MAIN VOCAL", bio: MEMBER_BIOS.WOOJIN },
-      { name: "CHENG（チェン）", birth: "2000.12.28", origin: "台湾", height: "174cm", colorName: "テラコッタ", colorHex: "#D95D39", position: "MAIN DANCER / SUB VOCAL", bio: MEMBER_BIOS.CHENG },
-      { name: "ELIO（エリオ）", birth: "2002.08.14", origin: "フランス", height: "183cm", colorName: "シャンパンゴールド", colorHex: "#EAB308", position: "LEAD VOCAL", bio: MEMBER_BIOS.ELIO },
-      { name: "KIRA（キラ）", birth: "2005.12.09", origin: "日本", height: "183cm", colorName: "ディープバイオレット", colorHex: "#4C1D95", position: "MAIN RAPPER / LEAD DANCER", bio: MEMBER_BIOS.KIRA }
-    ],
-    history: [
-      { year: "2018", text: "オーディションによりWOOJINが入所し、モデル部門よりELIOが合流" },
-      { year: "2019", text: "グローバルオーディションにより台湾からCHENG、日本からKIRAが入所" },
-      { year: "2022", text: "4名によるボーイズグループ「KNOCKTURN」として正式デビュー" }
-    ]
-  },
-  {
-    id: "meltyfizz",
-    type: "GROUP",
-    name: "MeltyFizz",
-    reading: "メルティフィズ",
-    hangul: "멜티피즈",
-    period: "2020 - PRESENT",
-    colorName: "フィズアクア",
-    accentHex: "#00E5FF",
-    icon: "./image/logo/meltyfizz_icon.png",
-    logo: "./image/logo/meltyfizz_font_transparent.png",
-    origin: "甘美さを意味する「Melty」と、弾ける炭酸を表す「Fizz」を掛け合わせた造語。",
-    concept: "「Y2K」と「ティーンフレッシュ」をテーマに掲げる6人組ガールズグループ。とろけるような甘さと弾ける爽快感が同居する、ポップで躍動的なステージを展開する。",
-    greeting: "Get it poppin'! こんにちは、MeltyFizzです。",
-    fandom: "Yumms（ヤムズ）",
-    fandomOrigin: "グループが届ける音楽の幸福感を「Yummy」になぞらえ、共に楽しむファンを意味する。",
-    members: [
-      { name: "MIYU（ミユ）", birth: "1998.03.19", origin: "日本", height: "163cm", colorName: "ストロベリーレッド", colorHex: "#E11D48", position: "LEAD VOCAL", bio: MEMBER_BIOS.MIYU },
-      { name: "SENA（セナ）", birth: "2000.10.30", origin: "日本・韓国", height: "166cm", colorName: "グレープパープル", colorHex: "#9333EA", position: "LEADER / LEAD RAPPER / SUB VOCAL", bio: MEMBER_BIOS.SENA },
-      { name: "YUA（ユア）", birth: "2001.10.01", origin: "日本", height: "158cm", colorName: "ピーチブロッサム", colorHex: "#FDA4AF", position: "SUB VOCAL", bio: MEMBER_BIOS.YUA },
-      { name: "MAHIRO（マヒロ）", birth: "2002.01.26", origin: "日本", height: "165cm", colorName: "メロンミント", colorHex: "#4ADE80", position: "MAIN RAPPER / LEAD DANCER", bio: MEMBER_BIOS.MAHIRO },
-      { name: "KANON（カノン）", birth: "2002.10.08", origin: "日本", height: "157cm", colorName: "マンダリンオレンジ", colorHex: "#FB923C", position: "MAIN VOCAL", bio: MEMBER_BIOS.KANON },
-      { name: "MEI（メイ）", birth: "2004.03.12", origin: "日本", height: "155cm", colorName: "レモンイエロー", colorHex: "#FDE047", position: "MAIN DANCER / SUB VOCAL", bio: MEMBER_BIOS.MEI }
-    ],
-    history: [
-      { year: "2018", text: "MIYUがサバイバル番組『DAY-FLY GIRLS』に出演し、注目を集める" },
-      { year: "2020", text: "EST SQUARE × 日本レーベル合同プロジェクト『FRUIT BASKET』より6名が選抜され「MeltyFizz」結成。プレデビュー曲『MEOW』およびデビュー曲『POPPY』でデビュー" }
-    ]
-  },
-  {
-    id: "bibbidi",
-    type: "GROUP",
-    name: "BiBBiDi",
-    reading: "ビビディ",
-    hangul: "비비디",
-    period: "2018 - PRESENT",
-    colorName: "ミスティックパープル",
-    accentHex: "#7B2CBF",
-    icon: "./image/logo/bibbidi_icon.png",
-    logo: "./image/logo/bibbidi_font_transparent.png",
-    origin: "魔法の呪文「ビビディ・バビディ・ブー」の冒頭に由来し、7名が放つ幻想的な魅力を象徴する。",
-    concept: "ゴシック・ロックとダークファンタジーを基盤とする7人組ガールズグループ。童話の残酷さや変身をテーマに、ドラマチックで重厚な物語を紡ぎ出す。",
-    greeting: "Bibbidi-Bobbidi-Boo! こんにちは、BiBBiDiです。",
-    fandom: "Boo（ブー）",
-    fandomOrigin: "呪文の結びの言葉であり、英語で「愛しい存在」を意味する語から名付けられた。",
-    members: [
-      { name: "SOHUI（ソヒ）", birth: "2000.01.06", origin: "韓国", height: "161cm", colorName: "ダスティローズ", colorHex: "#F472B6", position: "LEADER / LEAD VOCAL", bio: MEMBER_BIOS.SOHUI },
-      { name: "UNA（ウナ）", birth: "2000.04.11", origin: "韓国", height: "168cm", colorName: "アイスブルー", colorHex: "#BAE6FD", position: "MAIN DANCER", bio: MEMBER_BIOS.UNA },
-      { name: "SUI（スイ）", birth: "2000.12.29", origin: "中国", height: "163cm", colorName: "エメラルド", colorHex: "#10B981", position: "LEAD VOCAL", bio: MEMBER_BIOS.SUI },
-      { name: "GARAM（ガラム）", birth: "2001.04.17", origin: "韓国", height: "164cm", colorName: "スモーキーチャコール", colorHex: "#52525B", position: "MAIN RAPPER", bio: MEMBER_BIOS.GARAM },
-      { name: "HEEJIN（ヒジン）", birth: "2001.10.08", origin: "韓国", height: "172cm", colorName: "アンバーゴールド", colorHex: "#D97706", position: "SUB VOCAL", bio: MEMBER_BIOS.HEEJIN },
-      { name: "RURI（ルリ）", birth: "2002.09.21", origin: "日本", height: "165cm", colorName: "ミッドナイトブルー", colorHex: "#1E3A8A", position: "SUB VOCAL / SUB RAPPER", bio: MEMBER_BIOS.RURI },
-      { name: "CYRA（サイラ）", birth: "2002.10.17", origin: "オーストラリア", height: "165cm", colorName: "バーミリオン", colorHex: "#EA580C", position: "MAIN VOCAL", bio: MEMBER_BIOS.CYRA }
-    ],
-    history: [
-      { year: "2014", text: "オーディションによりSOHUIが入所" },
-      { year: "2015", text: "オーディションによりGARAM、HEEJINが入所し、モデル部門よりSUIが合流" },
-      { year: "2016", text: "グローバルオーディションによりオーストラリアからCYRA、日本からRURIが入所" },
-      { year: "2017", text: "スカウトによりUNAが入所" },
-      { year: "2018", text: "サバイバル番組の放送を経て7名のラインナップが確定し、「BiBBiDi」として正式デビュー" }
-    ]
-  },
-  {
-    id: "z-rhiz",
-    type: "GROUP",
-    name: "Z-RHIZ",
-    reading: "ズィーライズ",
-    hangul: "지라이즈",
-    period: "2016 - PRESENT",
-    colorName: "ブレイズオレンジ",
-    accentHex: "#FF5E1A",
-    icon: "./image/logo/z_rhiz_icon.png",
-    logo: "./image/logo/z_rhiz_font_transparent.png",
-    origin: "情熱を意味する「ZEST」と根源を意味する「RHIZ」を組み合わせた、「すべての情熱の始まり」を意味する造語。",
-    concept: "「Neo-Chic & Edge」を掲げる5人組ボーイズグループ。ハイファッションの洗練された美学と、妥協なき攻撃的パフォーマンスの融合によりEST SQUAREの音楽的基盤を築いた。",
-    greeting: "ZEST & RHIZ! こんにちは、Z-RHIZです。",
-    fandom: "EN-CORE（アンコール）",
-    fandomOrigin: "「情熱の核（CORE）の中に（EN）存在する」という意味と、鳴り止まぬ「アンコール」の二重の意味を持つ。",
-    members: [
-      { name: "JIHO（ジホ）", birth: "1997.09.01", origin: "韓国", height: "175cm", colorName: "ロイヤルブルー", colorHex: "#2563EB", position: "MAIN VOCAL", bio: MEMBER_BIOS.JIHO },
-      { name: "DOHYUN（ドヒョン）", birth: "1997.10.03", origin: "韓国", height: "179cm", colorName: "プラチナシルバー", colorHex: "#D1D5DB", position: "LEADER / LEAD VOCAL / LEAD RAPPER", bio: MEMBER_BIOS.DOHYUN },
-      { name: "IAN（イアン）", birth: "1999.07.10", origin: "韓国", height: "175cm", colorName: "ディープインディゴ", colorHex: "#6D28D9", position: "MAIN DANCER / LEAD VOCAL", bio: MEMBER_BIOS.IAN },
-      { name: "ZAK（ザック）", birth: "1999.08.02", origin: "カナダ", height: "171cm", colorName: "ネオンコーラル", colorHex: "#F43F5E", position: "MAIN RAPPER / SUB VOCAL", bio: MEMBER_BIOS.ZAK },
-      { name: "TAEHEE（テヒ）", birth: "2000.01.17", origin: "韓国", height: "177cm", colorName: "クリアスカイ", colorHex: "#38BDF8", position: "MAIN DANCER / SUB RAPPER", bio: MEMBER_BIOS.TAEHEE }
-    ],
-    history: [
-      { year: "2012", text: "音楽部門の設立とともに、創設期メンバーとしてJIHO、DOHYUNが入所" },
-      { year: "2013", text: "外部スカウトによりIANが入所し、俳優部門よりTAEHEEが合流" },
-      { year: "2014", text: "グローバルオーディションによりカナダからZAKが入所" },
-      { year: "2015", text: "JIHOとDOHYUNによるデュオ「Deep Jam」が始動し、グループの音楽的基盤を形成" },
-      { year: "2016", text: "5名によるボーイズグループ「Z-RHIZ」として正式デビュー" }
-    ]
-  },
-  {
-    id: "nari",
-    type: "SOLO",
-    name: "NARI",
-    reading: "ナリ",
-    hangul: "백나리",
-    period: "2021 - PRESENT",
-    colorName: "シルクアイボリー",
-    accentHex: "#F5EFE6",
-    icon: "./image/profile/nari.png",
-    logo: "",
-    origin: "2012年入所の創設期メンバー。グループ活動を経て2021年にソロアーティストとして新たなキャリアをスタートさせた。",
-    concept: "繊細な叙情性と孤高のカリスマを併せ持つソロアーティスト。圧倒的な歌唱表現により、EST SQUAREの音楽的象徴として独自の領域を築いている。",
-    greeting: "こんにちは、NARIです。",
-    fandom: "—",
-    fandomOrigin: "ソロアーティストとして確固たる地位を築き、現在はスペシャルユニット「ASƧEMBLE」でも中核を担う。",
-    members: [
-      { name: "NARI（ナリ）", birth: "1997.02.11", origin: "韓国", height: "168cm", colorName: "シルクアイボリー", colorHex: "#F5EFE6", position: "SOLO ARTIST / MAIN VOCAL", bio: MEMBER_BIOS.NARI }
-    ],
-    history: [
-      { year: "2012", text: "スカウトによりEST SQUARE音楽部門の創設期メンバーとして入所" },
-      { year: "2017", text: "サバイバル番組『DAY-FLY GIRLS』に合格し、プロジェクトグループ「Ephemera」でデビュー" },
-      { year: "2020", text: "「Ephemera」活動期間終了" },
-      { year: "2021", text: "ソロアーティスト「NARI」として再デビュー" },
-      { year: "2025", text: "スペシャルユニット「ASƧEMBLE」にメインボーカルとして参加" }
-    ]
-  }
-];
-
-const NEWS_DATA = [
-  {
-    id: 1,
-    category: "PROJECT",
-    date: "2026.11.20",
-    title: "ASƧEMBLE、2026年スペシャルプロジェクト・ステージ開催決定のご案内",
-    excerpt: "所属アーティストから選抜された7名によるスペシャルユニット「ASƧEMBLE」が、年末に向けた特別パフォーマンスを公開いたします。",
-    body: "平素よりEST SQUARE所属アーティストへ温かいご声援を賜り、誠にありがとうございます。\n\nこの度、スペシャルユニット「ASƧEMBLE」（NARI、MIYU、SOHUI、UNA、SENA、SAE、CHAERYN）による2026年特別ステージの開催が決定いたしました。\n\nそれぞれ異なるキャリアと個性を持つ7名の表現者が再び集結し、サイバーパンク＆ダーク・ヒロイズムの世界観をさらに深化させたパフォーマンスをお届けいたします。公開スケジュール等の詳細は、後日公式チャンネルにてご案内いたします。"
-  },
-  {
-    id: 2,
-    category: "RELEASE",
-    date: "2026.10.15",
-    title: "Z-RHIZ、デビュー10周年記念アニバーサリー・プロジェクト始動",
-    excerpt: "2016年のデビューから10周年を迎えたZ-RHIZが、これまでの軌跡を総括する記念作品の制作を発表いたしました。",
-    body: "2016年のデビュー以来、EST SQUAREの音楽的アイデンティティを牽引してきたZ-RHIZ（JIHO、DOHYUN、IAN、ZAK、TAEHEE）が、本年をもちましてデビュー10周年を迎えました。\n\nリーダー兼プロデューサーのDOHYUNが地下スタジオ「THE BASEMENT」にて手掛けた新曲を中心に、「Neo-Chic & Edge」の集大成となる記念プロジェクトを展開予定です。長年にわたり支えてくださったEN-COREの皆様へ、心より御礼申し上げます。"
-  },
-  {
-    id: 3,
-    category: "RELEASE",
-    date: "2026.09.04",
-    title: "GROVVL、New Single配信リリースおよびパフォーマンスビデオ公開のお知らせ",
-    excerpt: "本格派ヒップホップと高いパフォーマンス力で注目を集めるGROVVLの最新シングルが、各種音楽配信サービスにて公開されました。",
-    body: "5人組ガールズグループGROVVL（SAE、JIWOO、LIZZIE、CHAERYN、IHYUN）の最新シングルが、本日より主要音楽配信プラットフォームにてリリースされました。\n\n重厚なトラックと精緻なコレオグラフィが融合した本楽曲のパフォーマンスビデオも、EST SQUARE公式YouTubeチャンネルにて同時公開されております。ぜひご覧ください。"
-  },
-  {
-    id: 4,
-    category: "NOTICE",
-    date: "2026.08.12",
-    title: "漢南洞本社1F「CAFEST」季節限定メニューおよびご利用案内",
-    excerpt: "EST SQUARE自社ビル1階併設のカフェ「CAFEST」にて、期間限定シーズナルメニューの提供を開始いたします。",
-    body: "ソウル特別市漢南洞のEST SQUARE本社1階に併設された「CAFEST」におきまして、季節限定メニューの販売を開始いたしました。\n\n一般のお客様にも広くご利用いただける空間となっております。なお、すべてのお客様に安全かつ快適にお過ごしいただくため、ご来店の際は常駐セキュリティスタッフの案内にご協力くださいますようお願い申し上げます。"
-  },
-  {
-    id: 5,
-    category: "RELEASE",
-    date: "2026.06.28",
-    title: "KNOCKTURN、アジア・欧州ショーケースツアー完走のご報告",
-    excerpt: "神秘的かつオリエンタルな美学で支持を集めるKNOCKTURNの海外ショーケースツアーが、全公演盛況のうちに終了いたしました。",
-    body: "4人組ボーイズグループKNOCKTURN（WOOJIN、CHENG、ELIO、KIRA）が、アジアおよびヨーロッパ主要都市にて開催いたしましたショーケースツアーの全日程を無事終了いたしました。\n\n各都市にて多くのKNOCKISの皆様とお会いできたことに深く感謝申し上げるとともに、今後のさらなるグローバル展開にご期待ください。"
-  },
-  {
-    id: 6,
-    category: "RELEASE",
-    date: "2026.05.10",
-    title: "NARI・BiBBiDi・MeltyFizz、大型音楽フェスティバル出演および特別ステージ披露",
-    excerpt: "EST SQUAREを代表する女性アーティスト3組が大型音楽フェスティバルに出演し、合同スペシャルステージを披露いたしました。",
-    body: "先週末開催された大型音楽フェスティバルにおきまして、ソロアーティストNARI、ならびにBiBBiDi、MeltyFizzが出演いたしました。\n\n各組の代表曲に加え、レーベルメイトならではの特別コラボステージも披露され、会場の観客から大きな反響をいただきました。引き続き変わらぬご声援を賜りますようお願い申し上げます。"
-  }
-];

@@ -1,642 +1,478 @@
 /* ==========================================================================
-   EST SQUARE - Interactive Application Logic
+   EST SQUARE - Interactive Application Logic (MUJIGAE Architecture Port)
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
-  const pageViews = document.querySelectorAll(".page-view");
-  const mobileMenuBtn = document.getElementById("mobile-menu-btn");
-  const mobileMenu = document.getElementById("mobile-menu");
+  const state = {
+    currentView: "home",
+    currentGroup: "assemble",
+    slideIndex: 0,
+    slideTimer: null
+  };
 
-  const desktopDropdown = document.getElementById("desktop-artist-dropdown");
-  const desktopTrigger = document.getElementById("desktop-artist-trigger");
-  const desktopArtistMenu = document.getElementById("desktop-artist-menu");
+  // 全28名のフラットリスト（トップの1/28スライダー用）
+  const allArtists = Object.values(SITE_DATA.groups).flatMap((group) =>
+    group.members.map((member) => ({
+      ...member,
+      groupId: group.id,
+      groupName: group.name
+    }))
+  );
 
-  const mobileAccordion = document.querySelector(".mobile-accordion");
-  const mobileArtistTrigger = document.getElementById("mobile-artist-trigger");
-  const mobileArtistMenu = document.getElementById("mobile-artist-menu");
+  const views = {
+    home: document.getElementById("view-home"),
+    company: document.getElementById("view-company"),
+    artist: document.getElementById("view-artist"),
+    news: document.getElementById("view-news")
+  };
 
-  const modal = document.getElementById("detail-modal");
-  const modalDialog = modal.querySelector(".modal-dialog");
-  const modalBody = document.getElementById("modal-body");
-  const modalCloseBtn = document.getElementById("modal-close");
+  const heroSlidesEl = document.getElementById("heroSlides");
+  const sliderDotsEl = document.getElementById("sliderDots");
+  const sliderCounterEl = document.getElementById("sliderCounter");
+  const sliderPrevBtn = document.getElementById("sliderPrev");
+  const sliderNextBtn = document.getElementById("sliderNext");
 
-  // ------------------------------------------------------------------------
-  // ヘルパー：名前分割、画像パス生成、「。」ごとの改行整形
-  // ------------------------------------------------------------------------
-  function parseMemberName(fullName) {
-    const match = fullName.match(/^([^（]+)（([^）]+)）$/);
-    if (match) {
-      return { eng: match[1].trim(), kana: match[2].trim() };
-    }
-    return { eng: fullName, kana: "" };
-  }
+  const companyContainer = document.getElementById("companyContainer");
+  const artistContainer = document.getElementById("artistContainer");
+  const newsContainer = document.getElementById("newsContainer");
 
-  function getMemberImage(memberName) {
-    const { eng } = parseMemberName(memberName);
-    return `./image/profile/${eng.toLowerCase()}.png`;
-  }
+  const modal = document.getElementById("detailModal");
+  const modalContent = document.getElementById("modalContent");
+  const modalClose = document.getElementById("modalClose");
+  const modalBackdrop = document.getElementById("modalBackdrop");
 
-  function formatConcept(text) {
-    return text.replace(/。(?!$)/g, "。<br />");
-  }
+  const mobileDrawer = document.getElementById("mobileDrawer");
+  const mobileMenuOpen = document.getElementById("mobileMenuOpen");
+  const mobileMenuClose = document.getElementById("mobileMenuClose");
+  const mobileDrawerBackdrop = document.getElementById("mobileDrawerBackdrop");
 
-  // ------------------------------------------------------------------------
-  // 1. ヘッダー（PCドロップダウン & スマホアコーディオン）の生成と制御
-  // ------------------------------------------------------------------------
-  function renderArtistMenus() {
-    desktopArtistMenu.innerHTML = `
-      <button class="dropdown-item" data-page="artists">ALL ARTISTS</button>
-      <div class="dropdown-divider"></div>
-      ${ARTISTS_DATA.map(
-        (a) => `<button class="dropdown-item" data-artist-id="${a.id}">${a.name}</button>`
-      ).join("")}
-    `;
-
-    mobileArtistMenu.innerHTML = `
-      <button class="mobile-sub-btn" data-page="artists">ALL ARTISTS</button>
-      ${ARTISTS_DATA.map(
-        (a) => `<button class="mobile-sub-btn" data-artist-id="${a.id}">${a.name}</button>`
-      ).join("")}
-    `;
-
-    desktopArtistMenu.querySelectorAll("[data-page]").forEach((btn) => {
-      btn.addEventListener("click", () => switchPage(btn.dataset.page));
-    });
-
-    desktopArtistMenu.querySelectorAll("[data-artist-id]").forEach((btn) => {
-      btn.addEventListener("click", () => openArtistPage(btn.dataset.artistId));
-    });
-
-    mobileArtistMenu.querySelectorAll("[data-page]").forEach((btn) => {
-      btn.addEventListener("click", () => switchPage(btn.dataset.page));
-    });
-
-    mobileArtistMenu.querySelectorAll("[data-artist-id]").forEach((btn) => {
-      btn.addEventListener("click", () => openArtistPage(btn.dataset.artistId));
-    });
-  }
-
-  function closeDesktopDropdown() {
-    desktopDropdown.classList.remove("open");
-    desktopTrigger.setAttribute("aria-expanded", "false");
-  }
-
-  desktopDropdown.addEventListener("mouseenter", () => {
-    desktopDropdown.classList.add("open");
-    desktopTrigger.setAttribute("aria-expanded", "true");
-  });
-
-  desktopDropdown.addEventListener("mouseleave", closeDesktopDropdown);
-
-  desktopTrigger.addEventListener("click", (e) => {
-    e.stopPropagation();
-    const isOpen = desktopDropdown.classList.toggle("open");
-    desktopTrigger.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  document.addEventListener("click", (e) => {
-    if (!desktopDropdown.contains(e.target)) {
-      closeDesktopDropdown();
-    }
-  });
-
-  mobileArtistTrigger.addEventListener("click", () => {
-    const isOpen = mobileAccordion.classList.toggle("open");
-    mobileArtistTrigger.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  // ------------------------------------------------------------------------
-  // 2. ページ切り替え & ハッシュルーティング
-  // ------------------------------------------------------------------------
-  function updateActiveNav(pageName, artistId = null) {
-    const isArtistSection = pageName === "artists" || pageName === "artist-detail";
-
-    document.querySelectorAll(".nav-btn[data-page], .mobile-nav-btn[data-page]").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.page === pageName);
-    });
-
-    desktopTrigger.classList.toggle("active", isArtistSection);
-    mobileArtistTrigger.classList.toggle("active", isArtistSection);
-
-    document.querySelectorAll(".dropdown-item, .mobile-sub-btn").forEach((btn) => {
-      if (btn.dataset.page === "artists") {
-        btn.classList.toggle("active", pageName === "artists");
-      } else if (btn.dataset.artistId) {
-        btn.classList.toggle("active", pageName === "artist-detail" && btn.dataset.artistId === artistId);
-      }
-    });
-  }
-
-  function switchPage(pageName, updateHash = true) {
-    const targetEl = document.getElementById(`page-${pageName}`);
-    if (!targetEl) return;
-
-    closeModal();
-    pageViews.forEach((view) => view.classList.remove("active"));
-    targetEl.classList.add("active");
-
-    updateActiveNav(pageName);
-
-    if (updateHash) {
-      history.pushState(null, "", `#${pageName}`);
-    }
-
-    closeDesktopDropdown();
-    closeMobileMenu();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  document.querySelectorAll("[data-page]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      switchPage(btn.dataset.page);
-    });
-  });
-
-  function handleHashRoute(updateHistory = false) {
-    const hash = window.location.hash.replace("#", "");
-    if (hash.startsWith("artist/")) {
-      const id = hash.replace("artist/", "");
-      if (ARTISTS_DATA.some((a) => a.id === id)) {
-        openArtistPage(id, updateHistory);
-        return;
-      }
-    }
-    if (["home", "company", "artists", "news"].includes(hash)) {
-      switchPage(hash, updateHistory);
-    } else {
-      switchPage("home", updateHistory);
-    }
-  }
-
-  window.addEventListener("hashchange", () => handleHashRoute(false));
-
-  // ------------------------------------------------------------------------
-  // 3. スマホ用ハンバーガーメニュー
-  // ------------------------------------------------------------------------
-  function closeMobileMenu() {
-    mobileMenuBtn.classList.remove("open");
-    mobileMenu.classList.remove("open");
-    mobileMenuBtn.setAttribute("aria-expanded", "false");
-    mobileMenu.setAttribute("aria-hidden", "true");
-  }
-
-  mobileMenuBtn.addEventListener("click", () => {
-    const isOpen = mobileMenu.classList.toggle("open");
-    mobileMenuBtn.classList.toggle("open", isOpen);
-    mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
-    mobileMenu.setAttribute("aria-hidden", String(!isOpen));
-  });
-
-  // ------------------------------------------------------------------------
-  // 4. モーダル共通制御（メンバー詳細 & ニュース詳細）
-  // ------------------------------------------------------------------------
-  function openModal(html, accentHex = "#ffffff", isMember = false) {
-    modalDialog.classList.toggle("is-member-modal", isMember);
-    modalDialog.style.setProperty("--modal-accent", accentHex);
-    modalBody.innerHTML = html;
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    modalDialog.scrollTop = 0;
-  }
-
-  function closeModal() {
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-  }
-
-  modalCloseBtn.addEventListener("click", closeModal);
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) closeModal();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
-  });
-
-  function openMemberModal(artistId, memberIndex) {
-    const artist = ARTISTS_DATA.find((a) => a.id === artistId);
-    if (!artist || !artist.members[memberIndex]) return;
-
-    const m = artist.members[memberIndex];
-    const { eng, kana } = parseMemberName(m.name);
-    const imgSrc = getMemberImage(m.name);
-    const total = artist.members.length;
-    const prevIdx = (memberIndex - 1 + total) % total;
-    const nextIdx = (memberIndex + 1) % total;
-    const prevEng = parseMemberName(artist.members[prevIdx].name).eng;
-    const nextEng = parseMemberName(artist.members[nextIdx].name).eng;
-
-    const navHTML = total > 1 ? `
-      <div class="member-modal-nav">
-        <button class="member-modal-nav-btn" data-jump-member="${prevIdx}">&larr; ${prevEng}</button>
-        <span style="font-family:var(--font-eng); font-size:11px; color:#888; letter-spacing:0.14em;">${memberIndex + 1} / ${total}</span>
-        <button class="member-modal-nav-btn" data-jump-member="${nextIdx}">${nextEng} &rarr;</button>
-      </div>
-    ` : "";
-
-    openModal(`
-      <div class="member-modal-layout">
-        <div class="member-modal-photo">
-          <img src="${imgSrc}" alt="${m.name}" onerror="this.style.display='none'" />
-        </div>
-        <div class="member-modal-info">
-          <span class="member-modal-group">${artist.name}</span>
-          <h2 class="member-modal-name">${eng}</h2>
-          ${kana ? `<p class="member-modal-kana">${kana}</p>` : ""}
-
-          <div class="member-modal-specs">
-            <div class="member-spec-box">
-              <strong>BIRTHDAY</strong>
-              <span>${m.birth}</span>
-            </div>
-            <div class="member-spec-box">
-              <strong>ORIGIN / HEIGHT</strong>
-              <span>${m.origin} &middot; ${m.height}</span>
-            </div>
-            <div class="member-spec-box">
-              <strong>POSITION</strong>
-              <span>${m.position}</span>
-            </div>
-            <div class="member-spec-box">
-              <strong>MEMBER COLOR</strong>
-              <span style="display:inline-flex; align-items:center; gap:6px;">
-                <i style="width:10px;height:10px;border-radius:50%;background:${m.colorHex};border:1px solid rgba(255,255,255,0.6);display:inline-block;"></i>
-                ${m.colorName}
-              </span>
+  // ================= 1. HOME スライダー描画 (全28名) =================
+  function initSlider() {
+    heroSlidesEl.innerHTML = allArtists
+      .map((artist) => {
+        return `
+          <div class="hero-slide" style="--gem-color: ${artist.colorHex}" data-group="${artist.groupId}" data-member="${artist.id}">
+            <div class="slide-bg-blur" style="background-image: url('${artist.image}')"></div>
+            <div class="slide-bg-tint"></div>
+            <div class="slide-square-frame">
+              <img class="slide-visual-img" src="${artist.image}" alt="${artist.stageName}" />
+              <div class="slide-frame-overlay"></div>
+              <div class="slide-caption-inside">
+                <div class="slide-group-tag">${artist.groupName}</div>
+                <h1 class="slide-name">${artist.stageName}</h1>
+              </div>
             </div>
           </div>
+        `;
+      })
+      .join("");
 
-          <p class="member-modal-bio">${m.bio}</p>
-        </div>
-      </div>
-      ${navHTML}
-    `, m.colorHex, true);
+    sliderDotsEl.innerHTML = allArtists
+      .map(
+        (_, idx) =>
+          `<button type="button" class="slider-dot ${idx === 0 ? "is-active" : ""}" data-slide="${idx}" aria-label="${idx + 1}番目のスライドへ"></button>`
+      )
+      .join("");
 
-    modalBody.querySelectorAll("[data-jump-member]").forEach((btn) => {
-      btn.addEventListener("click", () => openMemberModal(artistId, Number(btn.dataset.jumpMember)));
-    });
-  }
-
-  // ------------------------------------------------------------------------
-  // 5. アーティスト個別ページ
-  // ------------------------------------------------------------------------
-  const artistDetailRoot = document.getElementById("artist-detail-root");
-
-  function openArtistPage(artistId, updateHash = true) {
-    const index = ARTISTS_DATA.findIndex((a) => a.id === artistId);
-    if (index === -1) return;
-
-    const artist = ARTISTS_DATA[index];
-    const prevArtist = ARTISTS_DATA[(index - 1 + ARTISTS_DATA.length) % ARTISTS_DATA.length];
-    const nextArtist = ARTISTS_DATA[(index + 1) % ARTISTS_DATA.length];
-    const isSolo = artist.members.length === 1;
-
-    let stripHTML = "";
-    if (artist.id === "nari") {
-      const nariFallback = "if(!this.dataset.step){this.dataset.step='1';this.src='./image/nari_header.jpg';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='./nari_header.jpg';}else if(this.dataset.step==='2'){this.dataset.step='3';this.src='./image/profile/nari.png';}else{this.style.display='none';}";
-      stripHTML = `
-        <div class="detail-strip-solo-bg">
-          <img src="./image/profile/nari_header.jpg" alt="" aria-hidden="true" onerror="${nariFallback}" />
-        </div>
-        <div class="detail-strip-item detail-strip-solo-fg">
-          <img src="./image/profile/nari_header.jpg" alt="${artist.name}" onerror="${nariFallback}" />
-        </div>
-      `;
-    } else {
-      stripHTML = artist.members.map((m) => `
-        <div class="detail-strip-item">
-          <img src="${getMemberImage(m.name)}" alt="${m.name}" onerror="this.style.display='none'" />
-        </div>
-      `).join("");
-    }
-
-    const membersHTML = artist.members.map((m, idx) => {
-      const { eng, kana } = parseMemberName(m.name);
-      const imgSrc = getMemberImage(m.name);
-      return `
-        <button class="member-tile" data-member-index="${idx}" type="button">
-          <div class="member-tile-photo">
-            <img src="${imgSrc}" alt="${m.name}" loading="lazy" onerror="this.style.display='none'" />
-          </div>
-          <span class="member-tile-name">${eng}</span>
-          ${kana ? `<span class="member-tile-kana">${kana}</span>` : ""}
-        </button>
-      `;
-    }).join("");
-
-    const historyHTML = artist.history.map((h) => `
-      <div class="detail-history-entry">
-        <h4>${h.year}</h4>
-        <p>${h.text}</p>
-      </div>
-    `).join("");
-
-    artistDetailRoot.innerHTML = `
-      <div class="artist-detail-banner" style="--detail-accent: ${artist.accentHex};">
-        <div class="detail-member-strip ${isSolo ? "is-solo" : ""}" style="${isSolo ? "" : `grid-template-columns: repeat(${artist.members.length}, 1fr);`}">
-          ${stripHTML}
-        </div>
-      </div>
-
-      <div class="artist-detail-body">
-        <div class="detail-top-nav">
-          <button class="artist-back-btn" id="detail-back-list">&larr; ALL ARTISTS</button>
-          <span class="detail-category-pill">${artist.type} &middot; ${artist.period}</span>
-        </div>
-
-        <div class="detail-brand-header">
-          <div class="detail-visual-box ${isSolo ? "is-solo" : ""}">
-            <img src="${artist.icon}" alt="${artist.name}" />
-          </div>
-          <div class="detail-brand-titles">
-            ${artist.logo
-              ? `<div class="detail-logo-wrap"><img src="${artist.logo}" alt="${artist.name}" class="detail-logo-img" /></div>`
-              : `<h1 class="detail-text-title">${artist.name}</h1>`
-            }
-            <p class="detail-sub-reading">${artist.hangul} &middot; ${artist.reading}</p>
-          </div>
-        </div>
-
-        <div class="detail-intro-block">
-          <p class="detail-greeting">“${artist.greeting}”</p>
-          <p class="detail-concept-lead">${formatConcept(artist.concept)}</p>
-          <p class="detail-origin-sub">${artist.origin}</p>
-
-          <div class="detail-meta-strip">
-            <div class="detail-meta-item">
-              <strong>CATEGORY</strong>
-              <span>${artist.type}</span>
-              <small>${artist.period}</small>
-            </div>
-            <div class="detail-meta-item">
-              <strong>FANDOM</strong>
-              <span>${artist.fandom}</span>
-              <small>${artist.fandomOrigin}</small>
-            </div>
-            <div class="detail-meta-item">
-              <strong>OFFICIAL COLOR</strong>
-              <span style="display:inline-flex; align-items:center; gap:8px;">
-                <i style="width:12px;height:12px;border-radius:50%;background:${artist.accentHex};border:1px solid rgba(255,255,255,0.65);display:inline-block;"></i>
-                ${artist.colorName}
-              </span>
-              <small style="font-family:var(--font-eng);">${artist.accentHex}</small>
-            </div>
-          </div>
-        </div>
-
-        <div class="detail-section">
-          <h2 class="detail-section-heading">MEMBERS (${artist.members.length})</h2>
-          <div class="members-minimal-grid">
-            ${membersHTML}
-          </div>
-        </div>
-
-        <div class="detail-section">
-          <h2 class="detail-section-heading">HISTORY</h2>
-          <div class="detail-history-list">${historyHTML}</div>
-        </div>
-
-        <div class="detail-pager">
-          <button class="detail-pager-btn" data-jump-artist="${prevArtist.id}">&larr; ${prevArtist.name}</button>
-          <button class="detail-pager-btn" id="detail-pager-all">ALL ARTISTS</button>
-          <button class="detail-pager-btn" data-jump-artist="${nextArtist.id}">${nextArtist.name} &rarr;</button>
-        </div>
-      </div>
-    `;
-
-    artistDetailRoot.querySelectorAll(".member-tile").forEach((tile) => {
-      tile.addEventListener("click", () => openMemberModal(artistId, Number(tile.dataset.memberIndex)));
-    });
-
-    document.getElementById("detail-back-list").addEventListener("click", () => switchPage("artists"));
-    document.getElementById("detail-pager-all").addEventListener("click", () => switchPage("artists"));
-    artistDetailRoot.querySelectorAll("[data-jump-artist]").forEach((btn) => {
-      btn.addEventListener("click", () => openArtistPage(btn.dataset.jumpArtist));
-    });
-
-    closeModal();
-    pageViews.forEach((view) => view.classList.remove("active"));
-    document.getElementById("page-artist-detail").classList.add("active");
-    updateActiveNav("artist-detail", artistId);
-
-    if (updateHash) {
-      history.pushState(null, "", `#artist/${artistId}`);
-    }
-
-    closeDesktopDropdown();
-    closeMobileMenu();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  // ------------------------------------------------------------------------
-  // 6. HOME ヒーロースライダー
-  // ------------------------------------------------------------------------
-  const heroSlider = document.getElementById("hero-slider");
-  const heroDots = document.getElementById("hero-dots");
-  let currentSlide = 0;
-  let slideInterval = null;
-
-  function renderHeroSlider() {
-    heroSlider.innerHTML = ARTISTS_DATA.map((artist, idx) => {
-      const isSolo = artist.type === "SOLO";
-      return `
-        <div class="hero-slide ${idx === 0 ? "active" : ""}" style="--slide-accent: ${artist.accentHex};">
-          <div class="hero-slide-bg"></div>
-          <div class="hero-slide-content">
-            <span class="hero-tag">${artist.type} / ${artist.period}</span>
-            <div class="hero-icon-badge ${isSolo ? "is-solo" : ""}">
-              <img src="${artist.icon}" alt="${artist.name}" onerror="this.style.display='none'" />
-            </div>
-            ${artist.logo
-              ? `<div class="hero-logo-wrap"><img src="${artist.logo}" alt="${artist.name}" class="hero-logo-img" /></div>`
-              : `<h1 class="hero-title">${artist.name}</h1>`
-            }
-            <p class="hero-hangul">${artist.hangul} &middot; ${artist.reading}</p>
-            <p class="hero-desc">${formatConcept(artist.concept)}</p>
-            <button class="tbl-pill-btn hero-detail-trigger" data-artist-id="${artist.id}">
-              <span>DISCOVER</span>
-            </button>
-          </div>
-        </div>
-      `;
-    }).join("");
-
-    heroDots.innerHTML = ARTISTS_DATA.map((_, idx) => `
-      <button class="hero-dot ${idx === 0 ? "active" : ""}" data-slide="${idx}" aria-label="Slide ${idx + 1}"></button>
-    `).join("");
-
-    heroSlider.querySelectorAll(".hero-detail-trigger").forEach((btn) => {
-      btn.addEventListener("click", () => openArtistPage(btn.dataset.artistId));
-    });
-
-    heroDots.querySelectorAll(".hero-dot").forEach((dot) => {
-      dot.addEventListener("click", () => {
-        goToSlide(Number(dot.dataset.slide));
-        resetSlideTimer();
+    heroSlidesEl.querySelectorAll(".hero-slide").forEach((slide) => {
+      slide.addEventListener("click", () => {
+        const groupId = slide.dataset.group;
+        const memberId = slide.dataset.member;
+        navigateTo("artist", { group: groupId });
+        openMemberModal(groupId, memberId);
       });
     });
 
-    startSlideTimer();
+    sliderDotsEl.querySelectorAll(".slider-dot").forEach((dot) => {
+      dot.addEventListener("click", (e) => {
+        e.stopPropagation();
+        goToSlide(Number(dot.dataset.slide));
+      });
+    });
+
+    updateSliderUI();
+    startAutoSlide();
   }
 
   function goToSlide(index) {
-    const slides = heroSlider.querySelectorAll(".hero-slide");
-    const dots = heroDots.querySelectorAll(".hero-dot");
-    slides.forEach((s, i) => s.classList.toggle("active", i === index));
-    dots.forEach((d, i) => d.classList.toggle("active", i === index));
-    currentSlide = index;
+    const total = allArtists.length;
+    state.slideIndex = (index + total) % total;
+    updateSliderUI();
+    restartAutoSlide();
   }
 
-  function startSlideTimer() {
-    slideInterval = setInterval(() => {
-      goToSlide((currentSlide + 1) % ARTISTS_DATA.length);
+  function updateSliderUI() {
+    heroSlidesEl.style.transform = `translateX(-${state.slideIndex * 100}%)`;
+    sliderCounterEl.textContent = `${state.slideIndex + 1} / ${allArtists.length}`;
+    sliderDotsEl.querySelectorAll(".slider-dot").forEach((dot, idx) => {
+      dot.classList.toggle("is-active", idx === state.slideIndex);
+    });
+  }
+
+  function startAutoSlide() {
+    stopAutoSlide();
+    state.slideTimer = setInterval(() => {
+      if (state.currentView === "home" && !modal.classList.contains("is-open")) {
+        goToSlide(state.slideIndex + 1);
+      }
     }, 5500);
   }
 
-  function resetSlideTimer() {
-    clearInterval(slideInterval);
-    startSlideTimer();
+  function stopAutoSlide() {
+    if (state.slideTimer) clearInterval(state.slideTimer);
   }
 
-  // ------------------------------------------------------------------------
-  // 7. COMPANY 沿革タイムライン描画
-  // ------------------------------------------------------------------------
-  function renderHistory() {
-    const container = document.getElementById("company-history-list");
-    container.innerHTML = HISTORY_DATA.map((item) => `
-      <div class="history-item">
-        <div class="history-year">${item.year}</div>
-        <ul class="history-events">
-          ${item.events.map((ev) => `<li>・${ev}</li>`).join("")}
-        </ul>
-      </div>
-    `).join("");
+  function restartAutoSlide() {
+    startAutoSlide();
   }
 
-  // ------------------------------------------------------------------------
-  // 8. ARTISTS 一覧ページ描画
-  // ------------------------------------------------------------------------
-  const artistsGrid = document.getElementById("artists-grid");
-  const artistFilters = document.getElementById("artist-filters");
+  sliderPrevBtn.addEventListener("click", () => goToSlide(state.slideIndex - 1));
+  sliderNextBtn.addEventListener("click", () => goToSlide(state.slideIndex + 1));
 
-  function renderArtists(filter = "ALL") {
-    const list = filter === "ALL"
-      ? ARTISTS_DATA
-      : ARTISTS_DATA.filter((a) => a.type === filter);
+  let touchStartX = 0;
+  heroSlidesEl.addEventListener("touchstart", (e) => {
+    touchStartX = e.touches[0].clientX;
+  }, { passive: true });
 
-    artistsGrid.innerHTML = list.map((artist) => {
-      const isSolo = artist.type === "SOLO";
-      return `
-        <article class="artist-card" data-artist-id="${artist.id}">
-          <div class="artist-visual">
-            <span class="artist-type-pill">${artist.type}</span>
-            <img
-              src="${artist.icon}"
-              alt="${artist.name}"
-              class="${isSolo ? "artist-solo-photo" : "artist-icon-img"}"
-              loading="lazy"
-            />
-          </div>
-          <div class="artist-card-body">
-            <div class="artist-card-brand">
-              ${artist.logo
-                ? `<img src="${artist.logo}" alt="${artist.name}" class="artist-card-logo" />`
-                : `<div class="artist-card-textlogo">${artist.name}</div>`
-              }
-            </div>
-            <div class="artist-card-meta">
-              <span>${artist.period}</span>
-              <span>${artist.members.length} MEMBER${artist.members.length > 1 ? "S" : ""}</span>
-            </div>
-            <p class="artist-card-concept">${formatConcept(artist.concept)}</p>
-            <span class="artist-card-link">VIEW PROFILE &rarr;</span>
-          </div>
-        </article>
-      `;
-    }).join("");
-
-    artistsGrid.querySelectorAll(".artist-card").forEach((card) => {
-      card.addEventListener("click", () => openArtistPage(card.dataset.artistId));
-    });
-  }
-
-  artistFilters.querySelectorAll(".filter-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      artistFilters.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderArtists(btn.dataset.filter);
-    });
+  heroSlidesEl.addEventListener("touchend", (e) => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 45) {
+      goToSlide(diff > 0 ? state.slideIndex + 1 : state.slideIndex - 1);
+    }
   });
 
-  // ------------------------------------------------------------------------
-  // 9. NEWS 一覧 & 詳細モーダル
-  // ------------------------------------------------------------------------
-  const homeNewsPreview = document.getElementById("home-news-preview");
-  const newsList = document.getElementById("news-list");
-  const newsFilters = document.getElementById("news-filters");
-
-  function createNewsCardHTML(item) {
-    return `
-      <article class="news-card" data-news-id="${item.id}">
-        <div class="news-meta">
-          <span class="news-cat">${item.category}</span>
-          <span class="news-date">${item.date}</span>
+  // ================= 2. COMPANY 描画 =================
+  function renderCompany() {
+    const { introLead, introParagraphs, facilities, history, notice } = SITE_DATA.company;
+    companyContainer.innerHTML = `
+      <div class="fade-up">
+        <div class="company-logo-hero">
+          <img src="./image/logo/est_square_icon.png" alt="EST SQUARE" class="company-logo-img" />
         </div>
-        <h4 class="news-title">${item.title}</h4>
-        <p class="news-excerpt">${item.excerpt}</p>
-      </article>
+
+        <div>
+          <h2 class="company-section-title">INTRODUCTION</h2>
+          <p class="company-lead">${introLead}</p>
+          ${introParagraphs.map((p) => `<p class="company-text">${p}</p>`).join("")}
+        </div>
+
+        <div style="margin-top: 56px;">
+          <h2 class="company-section-title">FACILITIES</h2>
+          <div class="company-facility-cards">
+            ${facilities
+              .map(
+                (f) => `
+              <div class="company-facility-card">
+                <h3>${f.name}</h3>
+                <p>${f.desc}</p>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <div style="margin-top: 68px;">
+          <h2 class="company-section-title">HISTORY</h2>
+          <div class="history-list">
+            ${history
+              .map(
+                (item) => `
+              <div class="history-item">
+                <div class="history-year">${item.year}</div>
+                <p class="history-desc">${item.text}</p>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <div style="margin-top: 68px;">
+          <h2 class="company-section-title">ABOUT EST</h2>
+          <div class="company-notice-box">${notice}</div>
+        </div>
+      </div>
     `;
   }
 
-  function renderHomeNews() {
-    homeNewsPreview.innerHTML = NEWS_DATA.slice(0, 3).map(createNewsCardHTML).join("");
-    homeNewsPreview.querySelectorAll(".news-card").forEach((card) => {
-      card.addEventListener("click", () => openNewsModal(Number(card.dataset.newsId)));
+  // ================= 3. ARTIST GROUP 描画 =================
+  function renderArtist(groupId) {
+    const group = SITE_DATA.groups[groupId] || SITE_DATA.groups.assemble;
+    const groupsArr = Object.values(SITE_DATA.groups);
+
+    artistContainer.innerHTML = `
+      <div class="fade-up">
+        <div class="group-switcher">
+          ${groupsArr
+            .map(
+              (g) => `
+            <button type="button" class="group-tab ${g.id === group.id ? "is-active" : ""}" data-switch-group="${g.id}">
+              ${g.name}
+            </button>
+          `
+            )
+            .join("")}
+        </div>
+
+        <div class="group-hero">
+          ${group.logo
+            ? `<img src="${group.logo}" alt="${group.name}" class="group-logo-img" />`
+            : `<h1 class="group-title">${group.name}</h1>`
+          }
+          <div class="group-kana">${group.kana}</div>
+          <p class="group-concept">${group.concept}</p>
+        </div>
+
+        <div class="members-grid">
+          ${group.members
+            .map((m) => `
+              <button type="button" class="member-card" style="--gem-color: ${m.colorHex}" data-member-id="${m.id}">
+                <div class="member-photo-box">
+                  <img src="${m.image}" alt="${m.stageName}" loading="lazy" onerror="this.style.display='none'" />
+                </div>
+                <div class="member-gem-bar"></div>
+                <div class="member-info">
+                  <div class="member-stage-name">${m.stageName}</div>
+                  <div class="member-real-name">${m.name}</div>
+                </div>
+              </button>
+            `)
+            .join("")}
+        </div>
+      </div>
+    `;
+
+    artistContainer.querySelectorAll("[data-switch-group]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        navigateTo("artist", { group: btn.dataset.switchGroup });
+      });
+    });
+
+    artistContainer.querySelectorAll(".member-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        openMemberModal(group.id, card.dataset.memberId);
+      });
     });
   }
 
-  function renderNewsList(filter = "ALL") {
-    const list = filter === "ALL"
-      ? NEWS_DATA
-      : NEWS_DATA.filter((n) => n.category === filter);
+  // ================= 4. NEWSROOM 描画 =================
+  function renderNews() {
+    newsContainer.innerHTML = `
+      <div class="fade-up">
+        <h1 class="page-head-title">NEWSROOM</h1>
+        <div class="news-list">
+          ${SITE_DATA.news
+            .map(
+              (n) => `
+            <button type="button" class="news-item" data-news-id="${n.id}">
+              <span class="news-date">${n.date}</span>
+              <span class="news-cat">${n.category}</span>
+              <span class="news-title">${n.title}</span>
+              <span class="news-arrow">VIEW &gt;</span>
+            </button>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+    `;
 
-    newsList.innerHTML = list.map(createNewsCardHTML).join("");
-    newsList.querySelectorAll(".news-card").forEach((card) => {
-      card.addEventListener("click", () => openNewsModal(Number(card.dataset.newsId)));
+    newsContainer.querySelectorAll(".news-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openNewsModal(btn.dataset.newsId);
+      });
     });
   }
 
-  newsFilters.querySelectorAll(".filter-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      newsFilters.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderNewsList(btn.dataset.filter);
+  // ================= 5. モーダル =================
+  function openMemberModal(groupId, memberId) {
+    const group = SITE_DATA.groups[groupId];
+    if (!group) return;
+    const idx = group.members.findIndex((m) => m.id === memberId);
+    if (idx === -1) return;
+    const m = group.members[idx];
+    const prevMember = group.members[(idx - 1 + group.members.length) % group.members.length];
+    const nextMember = group.members[(idx + 1) % group.members.length];
+
+    modalContent.innerHTML = `
+      <div class="modal-member">
+        <div class="modal-member-img" style="--gem-color: ${m.colorHex};">
+          <img src="${m.image}" alt="${m.stageName}" />
+        </div>
+        <div class="modal-member-body">
+          <div class="modal-member-group">${group.name}</div>
+          <h2 class="modal-member-name">${m.stageName}</h2>
+          <div class="modal-spec-list">
+            <div class="modal-spec-row">
+              <span class="modal-spec-label">NAME</span>
+              <span class="modal-spec-val">${m.name}</span>
+            </div>
+            <div class="modal-spec-row">
+              <span class="modal-spec-label">POSITION</span>
+              <span class="modal-spec-val">${m.position}</span>
+            </div>
+            <div class="modal-spec-row">
+              <span class="modal-spec-label">HEIGHT</span>
+              <span class="modal-spec-val">${m.height}</span>
+            </div>
+            <div class="modal-spec-row">
+              <span class="modal-spec-label">COLOR</span>
+              <span class="modal-spec-val">
+                <span class="gem-dot" style="background:${m.colorHex}; box-shadow: 0 0 10px ${m.colorHex};"></span>
+                <span>${m.colorName}</span>
+              </span>
+            </div>
+          </div>
+          <p class="modal-member-bio">${m.bio}</p>
+        </div>
+      </div>
+      <div class="modal-nav-row">
+        <button type="button" class="modal-nav-btn" id="modalPrevMember">&lt; ${prevMember.stageName}</button>
+        <button type="button" class="modal-nav-btn" id="modalNextMember">${nextMember.stageName} &gt;</button>
+      </div>
+    `;
+
+    document.getElementById("modalPrevMember").addEventListener("click", () => {
+      openMemberModal(groupId, prevMember.id);
+    });
+    document.getElementById("modalNextMember").addEventListener("click", () => {
+      openMemberModal(groupId, nextMember.id);
+    });
+
+    showModal();
+  }
+
+  function openNewsModal(newsId) {
+    const item = SITE_DATA.news.find((n) => n.id === newsId);
+    if (!item) return;
+
+    modalContent.innerHTML = `
+      <div class="modal-article-meta">
+        <span class="news-date">${item.date}</span>
+        <span class="news-cat">${item.category}</span>
+      </div>
+      <h2 class="modal-article-title">${item.title}</h2>
+      <div class="modal-article-body">${item.body}</div>
+    `;
+    showModal();
+  }
+
+  function showModal() {
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeModal() {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+  }
+
+  modalClose.addEventListener("click", closeModal);
+  modalBackdrop.addEventListener("click", closeModal);
+
+  // ================= 6. ナビゲーション制御 =================
+  function navigateTo(viewName, options = {}) {
+    state.currentView = viewName;
+
+    Object.entries(views).forEach(([key, el]) => {
+      const active = key === viewName;
+      el.hidden = !active;
+      el.classList.toggle("is-active", active);
+    });
+
+    if (viewName === "company") {
+      renderCompany();
+    } else if (viewName === "artist") {
+      state.currentGroup = options.group || state.currentGroup || "assemble";
+      renderArtist(state.currentGroup);
+    } else if (viewName === "news") {
+      renderNews();
+    }
+
+    updateActiveNavStates();
+    closeAllDropdowns();
+    closeMobileDrawer();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function updateActiveNavStates() {
+    document.querySelectorAll(".dropdown-link").forEach((link) => {
+      const isArtistMatch =
+        state.currentView === "artist" &&
+        link.dataset.nav === "artist" &&
+        link.dataset.group === state.currentGroup;
+      link.classList.toggle("is-active", isArtistMatch);
+    });
+
+    document.querySelectorAll(".nav-link[data-nav]").forEach((el) => {
+      el.classList.toggle("is-active", state.currentView === el.dataset.nav);
+    });
+
+    document.querySelectorAll(".has-dropdown .nav-trigger").forEach((el) => {
+      el.classList.toggle("is-active", state.currentView === "artist");
+    });
+  }
+
+  function closeAllDropdowns() {
+    document.querySelectorAll(".has-dropdown").forEach((item) => {
+      item.classList.remove("is-open");
+      item.querySelector(".nav-trigger")?.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  document.querySelectorAll(".has-dropdown .nav-trigger").forEach((trigger) => {
+    trigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const parent = trigger.closest(".has-dropdown");
+      const wasOpen = parent.classList.contains("is-open");
+      closeAllDropdowns();
+      if (!wasOpen) {
+        parent.classList.add("is-open");
+        trigger.setAttribute("aria-expanded", "true");
+      }
     });
   });
 
-  function openNewsModal(newsId) {
-    const item = NEWS_DATA.find((n) => n.id === newsId);
-    if (!item) return;
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".has-dropdown")) {
+      closeAllDropdowns();
+    }
+  });
 
-    openModal(`
-      <div style="padding-top: 8px;">
-        <div class="news-meta" style="margin-bottom: 14px;">
-          <span class="news-cat">${item.category}</span>
-          <span class="news-date">${item.date}</span>
-        </div>
-        <h2 style="font-size: 24px; font-weight: 700; line-height: 1.4; margin-bottom: 24px;">${item.title}</h2>
-        <div style="font-size: 14.5px; color: #e9e6e2; line-height: 1.9; white-space: pre-line;">${item.body}</div>
-      </div>
-    `, "#ffffff", false);
+  document.querySelectorAll("[data-nav]").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      navigateTo(el.dataset.nav, {
+        group: el.dataset.group
+      });
+    });
+  });
+
+  function openMobileDrawer() {
+    mobileDrawer.classList.add("is-open");
+    mobileDrawer.setAttribute("aria-hidden", "false");
   }
 
-  // 初期実行
-  renderArtistMenus();
-  renderHeroSlider();
-  renderHistory();
-  renderArtists("ALL");
-  renderHomeNews();
-  renderNewsList("ALL");
-  handleHashRoute(false);
+  function closeMobileDrawer() {
+    mobileDrawer.classList.remove("is-open");
+    mobileDrawer.setAttribute("aria-hidden", "true");
+  }
+
+  mobileMenuOpen.addEventListener("click", openMobileDrawer);
+  mobileMenuClose.addEventListener("click", closeMobileDrawer);
+  mobileDrawerBackdrop.addEventListener("click", closeMobileDrawer);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeModal();
+      closeMobileDrawer();
+      closeAllDropdowns();
+    } else if (state.currentView === "home" && !modal.classList.contains("is-open")) {
+      if (e.key === "ArrowLeft") goToSlide(state.slideIndex - 1);
+      if (e.key === "ArrowRight") goToSlide(state.slideIndex + 1);
+    }
+  });
+
+  initSlider();
 });

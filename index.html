@@ -6,247 +6,187 @@
   <title>EST SQUARE | Artistic Platform & Lifestyle</title>
   <meta name="description" content="EST SQUARE Official Website - Artistic Platform & Lifestyle" />
   <link rel="icon" type="image/png" href="./image/logo/est_square_icon.png" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Roboto+Condensed:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <nav class="nav-desktop" aria-label="Main Navigation">
-        <button class="nav-btn" data-page="company">COMPANY</button>
-
-        <!-- THEBLACKLABEL風 ドロップダウン付き ARTISTS メニュー -->
-        <div class="nav-dropdown" id="desktop-artist-dropdown">
-          <button class="nav-btn nav-dropdown-trigger" id="desktop-artist-trigger" aria-expanded="false">
-            ARTISTS <span class="nav-chevron">⌄</span>
-          </button>
-          <div class="nav-dropdown-panel" id="desktop-artist-menu" role="menu">
-            <!-- JSで自動生成 -->
-          </div>
-        </div>
-
-        <button class="nav-btn" data-page="news">NEWS</button>
-      </nav>
-
-      <button class="brand-logo" data-page="home" aria-label="EST SQUARE Home">
-        <img src="./image/logo/est_square_font_transparent.png" alt="EST SQUARE" class="header-logo-img" />
+  <div id="root">
+    <!-- ========== MOBILE HEADER ========== -->
+    <header class="header-mobile">
+      <button type="button" class="icon-btn" id="mobileMenuOpen" aria-label="メニューを開く">
+        <svg viewBox="0 0 15 15" fill="none" width="22" height="22">
+          <path d="M1.5 3.5H13.5M1.5 7.5H13.5M1.5 11.5H13.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
       </button>
 
-      <div class="header-right">
-        <div class="social-links desktop-only">
-          <a href="#instagram" class="social-link" aria-label="Instagram" onclick="return false;">IG</a>
-          <a href="#youtube" class="social-link" aria-label="YouTube" onclick="return false;">YT</a>
-          <a href="#x" class="social-link" aria-label="X" onclick="return false;">X</a>
+      <a href="#home" class="brand-logo brand-logo--mobile" data-nav="home">
+        <img src="./image/logo/est_square_font_transparent.png" alt="EST SQUARE" class="header-logo-img" />
+      </a>
+
+      <div class="header-mobile-spacer" aria-hidden="true"></div>
+    </header>
+
+    <!-- ========== MOBILE DRAWER ========== -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
+      <nav class="mobile-drawer-panel" aria-label="モバイルメニュー">
+        <div class="mobile-drawer-head">
+          <img src="./image/logo/est_square_font_transparent.png" alt="EST SQUARE" class="drawer-logo-img" />
+          <button type="button" class="icon-btn" id="mobileMenuClose" aria-label="メニューを閉じる">✕</button>
         </div>
-        <button id="mobile-menu-btn" class="hamburger-btn" aria-label="メニューを開く" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
+        <div class="mobile-nav-list">
+          <div class="mobile-nav-group">
+            <button type="button" class="mobile-nav-single" data-nav="company">COMPANY</button>
+          </div>
+          <div class="mobile-nav-group">
+            <div class="mobile-nav-title">ARTIST</div>
+            <button type="button" class="mobile-nav-link" data-nav="artist" data-group="assemble">ASƧEMBLE</button>
+            <button type="button" class="mobile-nav-link" data-nav="artist" data-group="grovvl">GROVVL</button>
+            <button type="button" class="mobile-nav-link" data-nav="artist" data-group="knockturn">KNOCKTURN</button>
+            <button type="button" class="mobile-nav-link" data-nav="artist" data-group="meltyfizz">MeltyFizz</button>
+            <button type="button" class="mobile-nav-link" data-nav="artist" data-group="bibbidi">BiBBiDi</button>
+            <button type="button" class="mobile-nav-link" data-nav="artist" data-group="z-rhiz">Z-RHIZ</button>
+            <button type="button" class="mobile-nav-link" data-nav="artist" data-group="nari">NARI</button>
+          </div>
+          <div class="mobile-nav-group">
+            <button type="button" class="mobile-nav-single" data-nav="news">NEWSROOM</button>
+          </div>
+        </div>
+      </nav>
     </div>
-  </header>
 
-  <!-- スマホ用ドロワー（アコーディオン対応） -->
-  <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
-    <nav class="mobile-nav">
-      <button class="mobile-nav-btn" data-page="home">HOME</button>
-      <button class="mobile-nav-btn" data-page="company">COMPANY</button>
+    <!-- ========== DESKTOP HEADER ========== -->
+    <header class="header-desktop">
+      <div class="header-inner">
+        <!-- LOGO (LEFT) -->
+        <a href="#home" class="brand-logo" data-nav="home" aria-label="EST SQUARE トップへ">
+          <img src="./image/logo/est_square_font_transparent.png" alt="EST SQUARE" class="header-logo-img" />
+        </a>
 
-      <div class="mobile-accordion">
-        <button class="mobile-nav-btn mobile-accordion-trigger" id="mobile-artist-trigger" aria-expanded="false">
-          ARTISTS <span class="mobile-chevron">⌄</span>
-        </button>
-        <div class="mobile-accordion-panel" id="mobile-artist-menu">
-          <!-- JSで自動生成 -->
+        <!-- NAV (RIGHT) -->
+        <nav class="nav-main" aria-label="メインメニュー">
+          <ul class="nav-list">
+            <li class="nav-item">
+              <button type="button" class="nav-link" data-nav="company">COMPANY</button>
+            </li>
+
+            <li class="nav-item has-dropdown" data-dropdown="artist">
+              <button type="button" class="nav-trigger" aria-expanded="false">
+                <span>ARTIST</span>
+                <svg class="chevron" viewBox="0 0 448 512" width="11" height="11" fill="currentColor">
+                  <path d="M201.4 374.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 306.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/>
+                </svg>
+              </button>
+              <div class="dropdown-menu">
+                <button type="button" class="dropdown-link" data-nav="artist" data-group="assemble">ASƧEMBLE</button>
+                <button type="button" class="dropdown-link" data-nav="artist" data-group="grovvl">GROVVL</button>
+                <button type="button" class="dropdown-link" data-nav="artist" data-group="knockturn">KNOCKTURN</button>
+                <button type="button" class="dropdown-link" data-nav="artist" data-group="meltyfizz">MeltyFizz</button>
+                <button type="button" class="dropdown-link" data-nav="artist" data-group="bibbidi">BiBBiDi</button>
+                <button type="button" class="dropdown-link" data-nav="artist" data-group="z-rhiz">Z-RHIZ</button>
+                <button type="button" class="dropdown-link" data-nav="artist" data-group="nari">NARI</button>
+              </div>
+            </li>
+
+            <li class="nav-item">
+              <button type="button" class="nav-link" data-nav="news">NEWSROOM</button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ========== MAIN CONTENT (SPA VIEWS) ========== -->
+    <main id="mainContent">
+      <!-- 1. HOME SLIDER VIEW (1 / 28) -->
+      <section id="view-home" class="view is-active">
+        <div class="hero-slider" id="heroSlider">
+          <div class="hero-slides" id="heroSlides"></div>
+
+          <button type="button" class="slider-arrow slider-prev" id="sliderPrev" aria-label="前のスライド">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
+              <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"/>
+            </svg>
+            <span>PREV</span>
+          </button>
+
+          <button type="button" class="slider-arrow slider-next" id="sliderNext" aria-label="次のスライド">
+            <span>NEXT</span>
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
+              <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/>
+            </svg>
+          </button>
+
+          <div class="slider-pagination">
+            <div class="slider-dots" id="sliderDots"></div>
+            <span class="slider-counter" id="sliderCounter">1 / 28</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. COMPANY VIEW -->
+      <section id="view-company" class="view" hidden>
+        <div class="page-container company-wrap" id="companyContainer"></div>
+      </section>
+
+      <!-- 3. ARTIST GROUP VIEW -->
+      <section id="view-artist" class="view" hidden>
+        <div class="page-container artist-wrap" id="artistContainer"></div>
+      </section>
+
+      <!-- 4. NEWSROOM VIEW -->
+      <section id="view-news" class="view" hidden>
+        <div class="page-container news-wrap" id="newsContainer"></div>
+      </section>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-spacer" aria-hidden="true"></div>
+
+        <div class="footer-copy">
+          <span>SEOUL, HANNAM-DONG</span>
+          <span>&copy; 2026 EST SQUARE. ALL RIGHTS RESERVED.</span>
+        </div>
+
+        <div class="footer-right">
+          <ul class="social-list" aria-label="SNSリンク">
+            <li>
+              <a href="#home" aria-label="YouTube" class="social-icon" onclick="return false;">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="#home" aria-label="Instagram" class="social-icon" onclick="return false;">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                  <path d="M7.03.084c-1.277.06-2.149.264-2.911.563-.789.308-1.458.72-2.123 1.388-.665.668-1.075 1.337-1.38 2.127-.295.764-.496 1.637-.552 2.914-.056 1.278-.069 1.688-.063 4.947.006 3.259.021 3.667.083 4.947.061 1.277.264 2.148.563 2.911.308.789.72 1.457 1.388 2.123.668.665 1.337 1.074 2.129 1.38.763.295 1.636.496 2.913.552 1.277.056 1.688.069 4.946.063 3.258-.006 3.668-.021 4.948-.081 1.28-.061 2.147-.265 2.91-.563.789-.309 1.458-.72 2.123-1.388.665-.668 1.075-1.338 1.38-2.128.296-.763.497-1.636.552-2.912.056-1.281.069-1.69.063-4.948-.006-3.203-.021-3.667-.082-4.947-.061-1.28-.264-2.149-.563-2.912-.308-.789-.72-1.457-1.388-2.123-.665-.665-1.335-1.074-2.125-1.378-.764-.296-1.636-.497-2.913-.552-1.277-.055-1.689-.07-4.948-.063-3.259.006-3.667.02-4.947.083zm.14 21.693c-1.17-.051-1.805-.245-2.229-.408-.561-.216-.96-.477-1.382-.895-.422-.418-.681-.819-.9-1.378-.164-.423-.362-1.058-.417-2.228-.06-1.265-.072-1.644-.079-4.848-.007-3.204.005-3.583.061-4.848.05-1.169.246-1.805.408-2.228.216-.561.476-.96.895-1.382.419-.422.818-.681 1.378-.9.423-.165 1.058-.361 2.227-.417 1.266-.06 1.645-.072 4.848-.079 3.203-.007 3.584.005 4.85.061 1.169.051 1.805.245 2.228.408.561.216.96.475 1.382.895.422.419.682.818.901 1.379.165.422.362 1.056.417 2.226.06 1.266.074 1.645.08 4.848.006 3.203-.006 3.583-.061 4.848-.051 1.17-.245 1.806-.408 2.229-.216.56-.476.96-.895 1.381-.419.422-.818.681-1.378.9-.422.165-1.058.362-2.226.417-1.266.06-1.645.072-4.849.079-3.205.007-3.583-.006-4.848-.061zm9.783-16.191a1.44 1.44 0 1 0 1.437-1.442 1.44 1.44 0 0 0-1.437 1.442zM5.839 12.012a6.161 6.161 0 1 0 6.161-6.173 6.16 6.16 0 0 0-6.161 6.173zM8 12.008a4 4 0 1 1 4.008 3.992A4 4 0 0 1 8 12.008z"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="#home" aria-label="X" class="social-icon" onclick="return false;">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                  <path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/>
+                </svg>
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
-
-      <button class="mobile-nav-btn" data-page="news">NEWS</button>
-    </nav>
-    <div class="mobile-menu-footer">
-      <p>ARTISTIC PLATFORM &amp; LIFESTYLE</p>
-      <p class="muted">SEOUL, HANNAM-DONG</p>
-    </div>
+    </footer>
   </div>
 
-  <main id="app-main">
-    <!-- ==================== HOME PAGE ==================== -->
-    <section id="page-home" class="page-view active">
-      <div class="hero-section">
-        <div id="hero-slider" class="hero-slider"></div>
-        <div class="hero-overlay-bottom">
-          <div id="hero-dots" class="hero-dots"></div>
-          <div class="scroll-hint">SCROLL DOWN ↓</div>
-        </div>
-      </div>
-
-      <div class="home-statement container">
-        <img src="./image/logo/est_square_font_transparent.png" alt="EST SQUARE" class="statement-logo-img" />
-        <div class="tbl-heading">
-          <h2>ARTISTIC PLATFORM &amp; LIFESTYLE</h2>
-        </div>
-        <p class="statement-text">
-          俳優、モデル、そしてアーティストが交差する芸術の広場。<br />
-          ソウル・漢南洞から、表現者の自主性と圧倒的なビジュアルクオリティで世界へ発信するクリエイティブ・エンターテインメント。
-        </p>
-        <div class="home-cta-group">
-          <button class="tbl-pill-btn" data-page="artists"><span>VIEW ARTISTS</span></button>
-          <button class="tbl-pill-btn outline" data-page="company"><span>ABOUT EST</span></button>
-        </div>
-      </div>
-
-      <div class="home-news container">
-        <div class="section-header-row">
-          <h3 class="eng-title">LATEST NEWS</h3>
-          <button class="text-link-btn" data-page="news">VIEW ALL &rarr;</button>
-        </div>
-        <div id="home-news-preview" class="news-grid"></div>
-      </div>
-    </section>
-
-    <!-- ==================== COMPANY PAGE ==================== -->
-    <section id="page-company" class="page-view">
-      <div class="container page-container">
-        <div class="company-intro">
-          <p class="eng-eyebrow">INTRODUCTION</p>
-          <img src="./image/logo/est_square_icon.png" alt="EST SQUARE" class="company-logo-img" />
-          <div class="tbl-heading">
-            <h2>ARTISTIC PLATFORM &amp; LIFESTYLE</h2>
-          </div>
-          <p class="intro-desc">
-            もともとは俳優・モデルのマネジメント事務所として設立。<br />
-            2012年のスカウトをきっかけにアーティスト（音楽）部門を新設し、<br class="desktop-br" />
-            表現者の自主性を重んじる社風と、俳優・モデル部門との深いコネクションを活かした<br class="desktop-br" />
-            圧倒的なビジュアル・音楽クオリティを追求し続けています。
-          </p>
-
-          <div class="company-info-card">
-            <div class="info-row">
-              <span class="info-label">COMPANY NAME</span>
-              <span class="info-value">EST SQUARE（略称：EST）</span>
-            </div>
-            <div class="info-row">
-              <span class="info-label">LOCATION</span>
-              <span class="info-value">韓国 ソウル特別市 漢南洞（ハンナムドン）<br /><small>大使館や高級住宅街、ギャラリーが並ぶ洗練されたエリアに位置するコンクリート打ちっぱなしのモダンな自社ビル</small></span>
-            </div>
-            <div class="info-row">
-              <span class="info-label">CONCEPT</span>
-              <span class="info-value">Artistic Platform &amp; Lifestyle（俳優、モデル、アイドルが交差する芸術の広場）</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="company-facilities">
-          <div class="tbl-heading">
-            <h2>FACILITIES &amp; CULTURE</h2>
-          </div>
-          <div class="facility-grid">
-            <article class="facility-card">
-              <div class="facility-badge">1F / PUBLIC CAFE</div>
-              <h3>CAFEST</h3>
-              <p>
-                自社ビル1階併設の一般利用可能カフェ。練習生や所属アーティストが稀に「1日バリスタ」を務める特別な空間。店員はSP経験者で構成され、高いセキュリティを誇ります。
-              </p>
-              <div class="facility-bar">1F HANNAM-DONG</div>
-            </article>
-
-            <article class="facility-card">
-              <div class="facility-badge">B1 / RECORDING STUDIO</div>
-              <h3>THE BASEMENT</h3>
-              <p>
-                地下に構える最新鋭レコーディングスタジオ。所属アーティストが24時間利用可能で、Z-RHIZのリーダーでありプロデューサーでもあるドヒョンの制作拠点。
-              </p>
-              <div class="facility-bar">24H CREATIVE LAB</div>
-            </article>
-
-            <article class="facility-card">
-              <div class="facility-badge">CULTURE &amp; VISION</div>
-              <h3>IDENTITY</h3>
-              <p>
-                表現者の自主性を何より尊重。俳優・モデル部門との深い連携により、衣装スタイリングやMVのビジュアルクオリティにおいて業界屈指の完成度を体現します。
-              </p>
-              <div class="facility-bar">EST CREATIVE</div>
-            </article>
-          </div>
-        </div>
-
-        <div class="company-history">
-          <div class="tbl-heading">
-            <h2>HISTORY</h2>
-          </div>
-          <p class="history-sub">アーティスト部門 沿革（2012 - 2025）</p>
-          <div id="company-history-list" class="history-timeline"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== ARTISTS LIST PAGE ==================== -->
-    <section id="page-artists" class="page-view">
-      <div class="container page-container">
-        <div class="page-top-header">
-          <p class="eng-eyebrow">ROSTER</p>
-          <h1 class="page-hero-title">ARTISTS</h1>
-          <div id="artist-filters" class="filter-bar">
-            <button class="filter-btn active" data-filter="ALL">ALL</button>
-            <button class="filter-btn" data-filter="SOLO">SOLO</button>
-            <button class="filter-btn" data-filter="GROUP">GROUP</button>
-            <button class="filter-btn" data-filter="PROJECT">PROJECT</button>
-          </div>
-        </div>
-
-        <div id="artists-grid" class="artists-grid"></div>
-      </div>
-    </section>
-
-    <!-- ==================== ARTIST DETAIL PAGE (個別ページ) ==================== -->
-    <section id="page-artist-detail" class="page-view">
-      <div id="artist-detail-root"></div>
-    </section>
-
-    <!-- ==================== NEWS PAGE ==================== -->
-    <section id="page-news" class="page-view">
-      <div class="container page-container">
-        <div class="page-top-header">
-          <p class="eng-eyebrow">PRESS &amp; UPDATES</p>
-          <h1 class="page-hero-title">NEWSROOM</h1>
-          <div id="news-filters" class="filter-bar">
-            <button class="filter-btn active" data-filter="ALL">ALL</button>
-            <button class="filter-btn" data-filter="RELEASE">RELEASE</button>
-            <button class="filter-btn" data-filter="PROJECT">PROJECT</button>
-            <button class="filter-btn" data-filter="NOTICE">NOTICE</button>
-          </div>
-        </div>
-
-        <div id="news-list" class="news-list-container"></div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="./image/logo/est_square_font_transparent.png" alt="EST SQUARE" class="footer-logo-img" />
-        <span class="footer-loc">HANNAM-DONG, YONGSAN-GU, SEOUL</span>
-      </div>
-      <div class="footer-links">
-        <button class="footer-link-btn" data-page="company">COMPANY</button>
-        <button class="footer-link-btn" data-page="artists">ARTISTS</button>
-        <button class="footer-link-btn" data-page="news">NEWS</button>
-      </div>
-      <p class="footer-copy">&copy; 2026 EST SQUARE. ALL RIGHTS RESERVED.</p>
-    </div>
-  </footer>
-
-  <!-- ニュース詳細モーダル -->
-  <div id="detail-modal" class="modal-backdrop" aria-hidden="true">
-    <div class="modal-dialog" role="dialog" aria-modal="true">
-      <button id="modal-close" class="modal-close-btn" aria-label="閉じる">&times;</button>
-      <div id="modal-body" class="modal-body"></div>
+  <!-- ========== MODAL (MEMBER DETAIL / NEWS DETAIL) ========== -->
+  <div class="modal" id="detailModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-box" id="modalBox">
+      <button type="button" class="modal-close" id="modalClose" aria-label="閉じる">✕</button>
+      <div class="modal-content" id="modalContent"></div>
     </div>
   </div>
 
