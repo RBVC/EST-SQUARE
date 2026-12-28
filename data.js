@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EST SQUARE - Official Database (MUJIGAE Architecture Port)
+   EST SQUARE - Official Database
    ========================================================================== */
 
 const SITE_DATA = {
@@ -34,7 +34,7 @@ const SITE_DATA = {
       { year: "2024", text: "5人組ガールズグループ「GROVVL」が正式デビュー。" },
       { year: "2025", text: "所属アーティストから選抜された7名によるスペシャルユニット「ASƧEMBLE」が始動。" }
     ],
-    notice: "所在地：大韓民国 ソウル特別市 漢南洞（ハンナムドン）\nArtistic Platform & Lifestyle ── EST SQUARE ENTERTAINMENT"
+    notice: "所在地：大韓民国 ソウル特別市 漢南洞（ハンナムドン）\nArtistic Platform & Lifestyle ── EST SQUARE"
   },
 
   groups: {
@@ -42,6 +42,8 @@ const SITE_DATA = {
       id: "assemble",
       name: "ASƧEMBLE",
       kana: "アッセンブル / 어셈블",
+      colorHex: "#800020",
+      icon: "./image/logo/assemble_icon.png",
       logo: "./image/logo/assemble_font_transparent.png",
       concept: "サイバーパンクとダーク・ヒロイズムを掲げるスペシャルユニット。異なるルーツを持つ7名の表現者が年に一度集結し、既存の枠組みを更新する先鋭的なステージを提示する。",
       members: [
@@ -129,6 +131,8 @@ const SITE_DATA = {
       id: "grovvl",
       name: "GROVVL",
       kana: "グラウル / 그라울",
+      colorHex: "#64748B",
+      icon: "./image/logo/grovvl_icon.png",
       logo: "./image/logo/grovvl_font_transparent.png",
       concept: "本格派ヒップホップとハイレベルなパフォーマンスに特化した5人組ガールズグループ。野心と情熱を剥き出しにしたアグレッシブかつ洗練された音楽性を追求する。",
       members: [
@@ -194,6 +198,8 @@ const SITE_DATA = {
       id: "knockturn",
       name: "KNOCKTURN",
       kana: "ノクターン / 녹턴",
+      colorHex: "#0F766E",
+      icon: "./image/logo/knockturn_icon.png",
       logo: "./image/logo/knockturn_font_transparent.png",
       concept: "オリエンタルな美学と夜想曲のような神秘性を融合させた4人組ボーイズグループ。流艶で洗練されたビジュアルと叙情的なサウンドを届ける。",
       members: [
@@ -248,6 +254,8 @@ const SITE_DATA = {
       id: "meltyfizz",
       name: "MeltyFizz",
       kana: "メルティフィズ / 멜티피즈",
+      colorHex: "#00E5FF",
+      icon: "./image/logo/meltyfizz_icon.png",
       logo: "./image/logo/meltyfizz_font_transparent.png",
       concept: "「Y2K」と「ティーンフレッシュ」をテーマに掲げる6人組ガールズグループ。とろけるような甘さと弾ける爽快感が同居する、ポップで躍動的なステージを展開する。",
       members: [
@@ -282,7 +290,7 @@ const SITE_DATA = {
           colorName: "ピーチブロッサム",
           colorHex: "#FDA4AF",
           image: "./image/profile/yua.png",
-          bio: "愛らしく可憐な佇まいと、甘く透明感のある歌声が魅力のボーカリスト。軽やかでみずみずしいパフォーマンスにより、聴く者の心を明るく照らすポジティブな空気感を生み出す。"
+          bio: "愛らしく可憐な佇まいと、甘く澄んだ歌声が魅力のボーカリスト。軽やかでみずみずしいパフォーマンスにより、聴く者の心を明るく照らすポジティブな空気感を生み出す。"
         },
         {
           id: "meltyfizz-mahiro",
@@ -324,6 +332,8 @@ const SITE_DATA = {
       id: "bibbidi",
       name: "BiBBiDi",
       kana: "ビビディ / 비비디",
+      colorHex: "#7B2CBF",
+      icon: "./image/logo/bibbidi_icon.png",
       logo: "./image/logo/bibbidi_font_transparent.png",
       concept: "ゴシック・ロックとダークファンタジーを基盤とする7人組ガールズグループ。童話の残酷さや変身をテーマに、ドラマチックで重厚な物語を紡ぎ出す。",
       members: [
@@ -411,6 +421,8 @@ const SITE_DATA = {
       id: "z-rhiz",
       name: "Z-RHIZ",
       kana: "ズィーライズ / 지라이즈",
+      colorHex: "#FF5E1A",
+      icon: "./image/logo/z_rhiz_icon.png",
       logo: "./image/logo/z_rhiz_font_transparent.png",
       concept: "「Neo-Chic & Edge」を掲げる5人組ボーイズグループ。ハイファッションの洗練された美学と、妥協なき攻撃的パフォーマンスの融合によりEST SQUAREの音楽的基盤を築いた。",
       members: [
@@ -476,6 +488,8 @@ const SITE_DATA = {
       id: "nari",
       name: "NARI",
       kana: "ナリ / 백나리",
+      colorHex: "#F5EFE6",
+      icon: "./image/profile/nari.png",
       logo: "",
       concept: "繊細な叙情性と孤高のカリスマを併せ持つソロアーティスト。圧倒的な歌唱表現により、EST SQUAREの音楽的象徴として独自の領域を築いている。",
       members: [

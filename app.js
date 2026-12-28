@@ -1,23 +1,16 @@
 /* ==========================================================================
-   EST SQUARE - Interactive Application Logic (MUJIGAE Architecture Port)
+   EST SQUARE - Interactive Application Logic (7-Group Slider Port)
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
+  const groupsList = Object.values(SITE_DATA.groups);
+
   const state = {
     currentView: "home",
     currentGroup: "assemble",
     slideIndex: 0,
     slideTimer: null
   };
-
-  // 全28名のフラットリスト（トップの1/28スライダー用）
-  const allArtists = Object.values(SITE_DATA.groups).flatMap((group) =>
-    group.members.map((member) => ({
-      ...member,
-      groupId: group.id,
-      groupName: group.name
-    }))
-  );
 
   const views = {
     home: document.getElementById("view-home"),
@@ -46,20 +39,24 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileMenuClose = document.getElementById("mobileMenuClose");
   const mobileDrawerBackdrop = document.getElementById("mobileDrawerBackdrop");
 
-  // ================= 1. HOME スライダー描画 (全28名) =================
+  // ================= 1. HOME スライダー描画 (全7組) =================
   function initSlider() {
-    heroSlidesEl.innerHTML = allArtists
-      .map((artist) => {
+    heroSlidesEl.innerHTML = groupsList
+      .map((group) => {
+        const brandVisual = group.logo
+          ? `<img src="${group.logo}" alt="${group.name}" class="slide-group-logo-img" />`
+          : `<h1 class="slide-name">${group.name}</h1>`;
+
         return `
-          <div class="hero-slide" style="--gem-color: ${artist.colorHex}" data-group="${artist.groupId}" data-member="${artist.id}">
-            <div class="slide-bg-blur" style="background-image: url('${artist.image}')"></div>
+          <div class="hero-slide" style="--gem-color: ${group.colorHex}" data-group="${group.id}">
+            <div class="slide-bg-blur" style="background-image: url('${group.icon}')"></div>
             <div class="slide-bg-tint"></div>
             <div class="slide-square-frame">
-              <img class="slide-visual-img" src="${artist.image}" alt="${artist.stageName}" />
+              <img class="slide-visual-img" src="${group.icon}" alt="${group.name}" />
               <div class="slide-frame-overlay"></div>
               <div class="slide-caption-inside">
-                <div class="slide-group-tag">${artist.groupName}</div>
-                <h1 class="slide-name">${artist.stageName}</h1>
+                ${brandVisual}
+                <div class="slide-group-tag">${group.kana}</div>
               </div>
             </div>
           </div>
@@ -67,19 +64,17 @@ document.addEventListener("DOMContentLoaded", () => {
       })
       .join("");
 
-    sliderDotsEl.innerHTML = allArtists
+    sliderDotsEl.innerHTML = groupsList
       .map(
         (_, idx) =>
-          `<button type="button" class="slider-dot ${idx === 0 ? "is-active" : ""}" data-slide="${idx}" aria-label="${idx + 1}番目のスライドへ"></button>`
+          `<button type="button" class="slider-dot ${idx === 0 ? "is-active" : ""}" data-slide="${idx}" aria-label="${idx + 1}番目のグループへ"></button>`
       )
       .join("");
 
+    // スライドクリックで該当グループページへ
     heroSlidesEl.querySelectorAll(".hero-slide").forEach((slide) => {
       slide.addEventListener("click", () => {
-        const groupId = slide.dataset.group;
-        const memberId = slide.dataset.member;
-        navigateTo("artist", { group: groupId });
-        openMemberModal(groupId, memberId);
+        navigateTo("artist", { group: slide.dataset.group });
       });
     });
 
@@ -95,7 +90,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function goToSlide(index) {
-    const total = allArtists.length;
+    const total = groupsList.length;
     state.slideIndex = (index + total) % total;
     updateSliderUI();
     restartAutoSlide();
@@ -103,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function updateSliderUI() {
     heroSlidesEl.style.transform = `translateX(-${state.slideIndex * 100}%)`;
-    sliderCounterEl.textContent = `${state.slideIndex + 1} / ${allArtists.length}`;
+    sliderCounterEl.textContent = `${state.slideIndex + 1} / ${groupsList.length}`;
     sliderDotsEl.querySelectorAll(".slider-dot").forEach((dot, idx) => {
       dot.classList.toggle("is-active", idx === state.slideIndex);
     });
@@ -199,12 +194,11 @@ document.addEventListener("DOMContentLoaded", () => {
   // ================= 3. ARTIST GROUP 描画 =================
   function renderArtist(groupId) {
     const group = SITE_DATA.groups[groupId] || SITE_DATA.groups.assemble;
-    const groupsArr = Object.values(SITE_DATA.groups);
 
     artistContainer.innerHTML = `
       <div class="fade-up">
         <div class="group-switcher">
-          ${groupsArr
+          ${groupsList
             .map(
               (g) => `
             <button type="button" class="group-tab ${g.id === group.id ? "is-active" : ""}" data-switch-group="${g.id}">
