@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EST SQUARE - Interactive Application Logic
+   EST SQUARE - Interactive Application Logic (ASSEMBLE Persona Edition)
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -43,7 +43,6 @@ document.addEventListener("DOMContentLoaded", () => {
   function buildMemberDetailHTML(group, m) {
     const roleBadge = m.role ? `<span class="member-role-pill">${m.role}</span>` : "";
 
-    // ソロ（NARI）のときは上の大タイトルと重複するため、名前行を出さずにCOLORを表の4行目に配置
     const headerBlockHTML = group.isSolo
       ? ""
       : `
@@ -283,6 +282,45 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
       `;
 
+    // ASƧEMBLE専用：PERSONA（能力・武器・元グループ・バトルフレーバー）セクション（案B）
+    const personaSection = group.personas
+      ? `
+        <div class="artist-persona-wrap">
+          <h2 class="company-section-title">PERSONA</h2>
+          <div class="persona-grid">
+            ${group.personas
+              .map(
+                (p) => `
+              <article class="persona-card" style="--gem-color: ${p.colorHex};">
+                <div class="persona-card-head">
+                  <div class="persona-name-group">
+                    <span class="gem-dot" style="background:${p.colorHex}; box-shadow: 0 0 8px ${p.colorHex};"></span>
+                    <span class="persona-member-name">${p.stageName}</span>
+                  </div>
+                  <button type="button" class="persona-from-btn" data-switch-group="${p.fromGroupId}">
+                    <span>FROM : ${p.fromGroup}</span>
+                  </button>
+                </div>
+                <div class="persona-stats">
+                  <div class="persona-stat-item">
+                    <span class="persona-stat-label">ABILITY</span>
+                    <span class="persona-stat-val">${p.ability}</span>
+                  </div>
+                  <div class="persona-stat-item">
+                    <span class="persona-stat-label">WEAPON</span>
+                    <span class="persona-stat-val">${p.weapon}</span>
+                  </div>
+                </div>
+                <p class="persona-flavor">${p.flavor}</p>
+              </article>
+            `
+              )
+              .join("")}
+          </div>
+        </div>
+      `
+      : "";
+
     const informationBlock = group.isSolo
       ? ""
       : `
@@ -358,6 +396,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
 
         ${mainProfileSection}
+        ${personaSection}
         ${extraInfoSection}
       </div>
     `;

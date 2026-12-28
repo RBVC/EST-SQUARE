@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EST SQUARE - Official Database (Final Refined Color Palette)
+   EST SQUARE - Official Database (Japanese Positions & ASSEMBLE Personas)
    ========================================================================== */
 
 const MEMBER_BIOS = {
@@ -84,19 +84,85 @@ const SITE_DATA = {
       greeting: "All ready! こんにちは、ASƧEMBLEです。",
       fandom: "ALLY（アライ）",
       fandomOrigin: "グループと歩みを共にし、新たな時代を切り拓く「同盟者（Ally）」を意味する。",
+      // ASƧEMBLE限定のコンセプト設定（能力・武器・元所属・バトルフレーバー）
+      personas: [
+        {
+          stageName: "NARI",
+          colorHex: "#E6D6BE",
+          fromGroup: "ソロ",
+          fromGroupId: "nari",
+          ability: "結晶",
+          weapon: "水晶",
+          flavor: "凍てつく静寂に輝く水晶を操り、揺るぎない結晶の壁で戦場を支配する。孤高の歌声のように研ぎ澄まされた力が、混沌の夜を切り拓く。"
+        },
+        {
+          stageName: "MIYU",
+          colorHex: "#E81C32",
+          fromGroup: "MeltyFizz",
+          fromGroupId: "meltyfizz",
+          ability: "炎",
+          weapon: "2丁拳銃",
+          flavor: "赤く燃え上がる炎を宿した二丁拳銃を手に、圧倒的な存在感で前線を駆け抜ける。鮮烈な閃光と火花が、闇に閉ざされた視界を塗り替える。"
+        },
+        {
+          stageName: "SOHUI",
+          colorHex: "#F472B6",
+          fromGroup: "BiBBiDi",
+          fromGroupId: "bibbidi",
+          ability: "治癒",
+          weapon: "杖",
+          flavor: "静謐な光を湛える杖を振るい、傷ついた仲間を癒やし再び立ち上がらせる。揺るぎない包容力と穏やかな光が、乱れた戦局に調和をもたらす。"
+        },
+        {
+          stageName: "UNA",
+          colorHex: "#BAE6FD",
+          fromGroup: "BiBBiDi",
+          fromGroupId: "bibbidi",
+          ability: "氷",
+          weapon: "槍",
+          flavor: "極限まで研ぎ澄まされた氷の槍を手に、目にも留まらぬ速度で敵陣を貫く。冷徹にして流麗な一撃が、一瞬にして戦場の時を凍りつかせる。"
+        },
+        {
+          stageName: "SENA",
+          colorHex: "#9333EA",
+          fromGroup: "MeltyFizz",
+          fromGroupId: "meltyfizz",
+          ability: "毒",
+          weapon: "弓",
+          flavor: "紫の毒を纏った矢を静かに引き絞り、後方から確かな知略で標的を射抜く。冷静な眼差しと精密な一射が、敵の陣形を音もなく崩していく。"
+        },
+        {
+          stageName: "SAE",
+          colorHex: "#78350F",
+          fromGroup: "GROVVL",
+          fromGroupId: "grovvl",
+          ability: "重力",
+          weapon: "大鎌",
+          flavor: "巨大な大鎌を操り、自在に重力を歪めて周囲に逃れられぬ圧力を放つ。容赦なく大地を引き寄せる豪快な一振りが、戦いの均衡を根底から覆す。"
+        },
+        {
+          stageName: "CHAERYN",
+          colorHex: "#FFD400",
+          fromGroup: "GROVVL",
+          fromGroupId: "grovvl",
+          ability: "雷",
+          weapon: "太刀",
+          flavor: "黄金の雷を纏った太刀を閃かせ、鋭く電撃的な連撃で前線を切り裂く。爆発的な加速力と迷いなき斬撃が、暗闇に一筋の稲妻を走らせる。"
+        }
+      ],
       history: [
         { year: "2017", text: "サバイバル番組『DAY-FLY GIRLS』放送（NARIが合格しデビュー）。\n同年、UNAおよびSAEがスカウトにより入所。" },
         { year: "2020", text: "合同オーディションプロジェクト『FRUIT BASKET』開催（MIYU、SENAが選抜されMeltyFizzとしてデビュー）。" },
         { year: "2025", text: "ソロおよび各グループから選抜された7名によるスペシャルユニット「ASƧEMBLE」が始動し、1stシングルを発表。" }
       ],
       members: [
-        { id: "assemble-nari", stageName: "NARI", kana: "ナリ", role: "", birth: "1997.02.11", origin: "韓国", height: "168cm", position: "MAIN VOCAL", colorName: "バニラベージュ", colorHex: "#E6D6BE", image: "./image/profile/nari.png", bio: MEMBER_BIOS.NARI },
-        { id: "assemble-miyu", stageName: "MIYU", kana: "ミユ", role: "", birth: "1998.03.19", origin: "日本", height: "163cm", position: "LEAD VOCAL", colorName: "ストロベリーレッド", colorHex: "#E81C32", image: "./image/profile/miyu.png", bio: MEMBER_BIOS.MIYU },
-        { id: "assemble-sohui", stageName: "SOHUI", kana: "ソヒ", role: "LEADER", birth: "2000.01.06", origin: "韓国", height: "161cm", position: "LEAD VOCAL", colorName: "ダスティローズ", colorHex: "#F472B6", image: "./image/profile/sohui.png", bio: MEMBER_BIOS.SOHUI },
-        { id: "assemble-una", stageName: "UNA", kana: "ウナ", role: "", birth: "2000.04.11", origin: "韓国", height: "168cm", position: "MAIN DANCER", colorName: "アイスブルー", colorHex: "#BAE6FD", image: "./image/profile/una.png", bio: MEMBER_BIOS.UNA },
-        { id: "assemble-sena", stageName: "SENA", kana: "セナ", role: "", birth: "2000.10.30", origin: "日本・韓国", height: "166cm", position: "LEAD RAPPER / SUB VOCAL", colorName: "グレープパープル", colorHex: "#9333EA", image: "./image/profile/sena.png", bio: MEMBER_BIOS.SENA },
-        { id: "assemble-sae", stageName: "SAE", kana: "サエ", role: "", birth: "2002.08.10", origin: "日本", height: "167cm", position: "MAIN RAPPER", colorName: "エスプレッソブラウン", colorHex: "#78350F", image: "./image/profile/sae.png", bio: MEMBER_BIOS.SAE },
-        { id: "assemble-chaeryn", stageName: "CHAERYN", kana: "チェリン", role: "", birth: "2007.04.11", origin: "韓国", height: "161cm", position: "MAIN DANCER", colorName: "サンダーイエロー", colorHex: "#FFD400", image: "./image/profile/chaeryn.png", bio: MEMBER_BIOS.CHAERYN }
+        { id: "assemble-nari", stageName: "NARI", kana: "ナリ", role: "", birth: "1997.02.11", origin: "韓国", height: "168cm", position: "メインボーカル", colorName: "バニラベージュ", colorHex: "#E6D6BE", image: "./image/profile/nari.png", bio: MEMBER_BIOS.NARI },
+        { id: "assemble-miyu", stageName: "MIYU", kana: "ミユ", role: "", birth: "1998.03.19", origin: "日本", height: "163cm", position: "リードボーカル", colorName: "ストロベリーレッド", colorHex: "#E81C32", image: "./image/profile/miyu.png", bio: MEMBER_BIOS.MIYU },
+        { id: "assemble-sohui", stageName: "SOHUI", kana: "ソヒ", role: "LEADER", birth: "2000.01.06", origin: "韓国", height: "161cm", position: "リードボーカル", colorName: "ダスティローズ", colorHex: "#F472B6", image: "./image/profile/sohui.png", bio: MEMBER_BIOS.SOHUI },
+        { id: "assemble-una", stageName: "UNA", kana: "ウナ", role: "", birth: "2000.04.11", origin: "韓国", height: "168cm", position: "メインダンサー", colorName: "アイスブルー", colorHex: "#BAE6FD", image: "./image/profile/una.png", bio: MEMBER_BIOS.UNA },
+        { id: "assemble-sena", stageName: "SENA", kana: "セナ", role: "", birth: "2000.10.30", origin: "日本・韓国", height: "166cm", position: "リードラッパー / サブボーカル", colorName: "グレープパープル", colorHex: "#9333EA", image: "./image/profile/sena.png", bio: MEMBER_BIOS.SENA },
+        { id: "assemble-sae", stageName: "SAE", kana: "サエ", role: "", birth: "2002.08.10", origin: "日本", height: "167cm", position: "メインラッパー", colorName: "エスプレッソブラウン", colorHex: "#78350F", image: "./image/profile/sae.png", bio: MEMBER_BIOS.SAE },
+        { id: "assemble-chaeryn", stageName: "CHAERYN", kana: "チェリン", role: "", birth: "2007.04.11", origin: "韓国", height: "161cm", position: "メインダンサー", colorName: "サンダーイエロー", colorHex: "#FFD400", image: "./image/profile/chaeryn.png", bio: MEMBER_BIOS.CHAERYN }
       ]
     },
 
@@ -122,11 +188,11 @@ const SITE_DATA = {
         { year: "2024", text: "長期のトレーニングを経た5名により「GROVVL」として正式デビュー。" }
       ],
       members: [
-        { id: "grovvl-sae", stageName: "SAE", kana: "サエ", role: "LEADER", birth: "2002.08.10", origin: "日本", height: "167cm", position: "MAIN RAPPER", colorName: "エスプレッソブラウン", colorHex: "#78350F", image: "./image/profile/sae.png", bio: MEMBER_BIOS.SAE },
-        { id: "grovvl-jiwoo", stageName: "JIWOO", kana: "ジウ", role: "", birth: "2004.03.20", origin: "韓国", height: "154cm", position: "MAIN VOCAL", colorName: "アイリスバイオレット", colorHex: "#818CF8", image: "./image/profile/jiwoo.png", bio: MEMBER_BIOS.JIWOO },
-        { id: "grovvl-lizzie", stageName: "LIZZIE", kana: "リジー", role: "", birth: "2004.07.27", origin: "フランス", height: "158cm", position: "LEAD VOCAL / SUB RAPPER", colorName: "エレクトリックマゼンタ", colorHex: "#D946EF", image: "./image/profile/lizzie.png", bio: MEMBER_BIOS.LIZZIE },
-        { id: "grovvl-chaeryn", stageName: "CHAERYN", kana: "チェリン", role: "", birth: "2007.04.11", origin: "韓国", height: "161cm", position: "MAIN DANCER", colorName: "サンダーイエロー", colorHex: "#FFD400", image: "./image/profile/chaeryn.png", bio: MEMBER_BIOS.CHAERYN },
-        { id: "grovvl-ihyun", stageName: "IHYUN", kana: "イヒョン", role: "", birth: "2007.08.15", origin: "韓国", height: "172cm", position: "MAIN RAPPER", colorName: "フォレストグリーン", colorHex: "#14532D", image: "./image/profile/ihyun.png", bio: MEMBER_BIOS.IHYUN }
+        { id: "grovvl-sae", stageName: "SAE", kana: "サエ", role: "LEADER", birth: "2002.08.10", origin: "日本", height: "167cm", position: "メインラッパー", colorName: "エスプレッソブラウン", colorHex: "#78350F", image: "./image/profile/sae.png", bio: MEMBER_BIOS.SAE },
+        { id: "grovvl-jiwoo", stageName: "JIWOO", kana: "ジウ", role: "", birth: "2004.03.20", origin: "韓国", height: "154cm", position: "メインボーカル", colorName: "アイリスバイオレット", colorHex: "#818CF8", image: "./image/profile/jiwoo.png", bio: MEMBER_BIOS.JIWOO },
+        { id: "grovvl-lizzie", stageName: "LIZZIE", kana: "リジー", role: "", birth: "2004.07.27", origin: "フランス", height: "158cm", position: "リードボーカル / サブラッパー", colorName: "エレクトリックマゼンタ", colorHex: "#D946EF", image: "./image/profile/lizzie.png", bio: MEMBER_BIOS.LIZZIE },
+        { id: "grovvl-chaeryn", stageName: "CHAERYN", kana: "チェリン", role: "", birth: "2007.04.11", origin: "韓国", height: "161cm", position: "メインダンサー", colorName: "サンダーイエロー", colorHex: "#FFD400", image: "./image/profile/chaeryn.png", bio: MEMBER_BIOS.CHAERYN },
+        { id: "grovvl-ihyun", stageName: "IHYUN", kana: "イヒョン", role: "", birth: "2007.08.15", origin: "韓国", height: "172cm", position: "メインラッパー", colorName: "フォレストグリーン", colorHex: "#14532D", image: "./image/profile/ihyun.png", bio: MEMBER_BIOS.IHYUN }
       ]
     },
 
@@ -151,10 +217,10 @@ const SITE_DATA = {
         { year: "2022", text: "4名によるボーイズグループ「KNOCKTURN」として正式デビュー。" }
       ],
       members: [
-        { id: "knockturn-woojin", stageName: "WOOJIN", kana: "ウジン", role: "", birth: "2000.06.06", origin: "韓国", height: "178cm", position: "MAIN VOCAL", colorName: "クリアスカイ", colorHex: "#38BDF8", image: "./image/profile/woojin.png", bio: MEMBER_BIOS.WOOJIN },
-        { id: "knockturn-cheng", stageName: "CHENG", kana: "チェン", role: "", birth: "2000.12.28", origin: "台湾", height: "174cm", position: "MAIN DANCER / SUB VOCAL", colorName: "テラコッタ", colorHex: "#D95D39", image: "./image/profile/cheng.png", bio: MEMBER_BIOS.CHENG },
-        { id: "knockturn-elio", stageName: "ELIO", kana: "エリオ", role: "", birth: "2002.08.14", origin: "フランス", height: "183cm", position: "LEAD VOCAL", colorName: "シャンパンゴールド", colorHex: "#D4A017", image: "./image/profile/elio.png", bio: MEMBER_BIOS.ELIO },
-        { id: "knockturn-kira", stageName: "KIRA", kana: "キラ", role: "", birth: "2005.12.09", origin: "日本", height: "183cm", position: "MAIN RAPPER / LEAD DANCER", colorName: "ディープバイオレット", colorHex: "#4C1D95", image: "./image/profile/kira.png", bio: MEMBER_BIOS.KIRA }
+        { id: "knockturn-woojin", stageName: "WOOJIN", kana: "ウジン", role: "", birth: "2000.06.06", origin: "韓国", height: "178cm", position: "メインボーカル", colorName: "クリアスカイ", colorHex: "#38BDF8", image: "./image/profile/woojin.png", bio: MEMBER_BIOS.WOOJIN },
+        { id: "knockturn-cheng", stageName: "CHENG", kana: "チェン", role: "", birth: "2000.12.28", origin: "台湾", height: "174cm", position: "メインダンサー / サブボーカル", colorName: "テラコッタ", colorHex: "#D95D39", image: "./image/profile/cheng.png", bio: MEMBER_BIOS.CHENG },
+        { id: "knockturn-elio", stageName: "ELIO", kana: "エリオ", role: "", birth: "2002.08.14", origin: "フランス", height: "183cm", position: "リードボーカル", colorName: "シャンパンゴールド", colorHex: "#D4A017", image: "./image/profile/elio.png", bio: MEMBER_BIOS.ELIO },
+        { id: "knockturn-kira", stageName: "KIRA", kana: "キラ", role: "", birth: "2005.12.09", origin: "日本", height: "183cm", position: "メインラッパー / リードダンサー", colorName: "ディープバイオレット", colorHex: "#4C1D95", image: "./image/profile/kira.png", bio: MEMBER_BIOS.KIRA }
       ]
     },
 
@@ -178,12 +244,12 @@ const SITE_DATA = {
         { year: "2020", text: "EST SQUARE × 日本レーベル合同プロジェクト『FRUIT BASKET』より6名が選抜され「MeltyFizz」結成。\nプレデビュー曲『MEOW』およびデビュー曲『POPPY』でデビュー。" }
       ],
       members: [
-        { id: "meltyfizz-miyu", stageName: "MIYU", kana: "ミユ", role: "", birth: "1998.03.19", origin: "日本", height: "163cm", position: "LEAD VOCAL", colorName: "ストロベリーレッド", colorHex: "#E81C32", image: "./image/profile/miyu.png", bio: MEMBER_BIOS.MIYU },
-        { id: "meltyfizz-sena", stageName: "SENA", kana: "セナ", role: "LEADER", birth: "2000.10.30", origin: "日本・韓国", height: "166cm", position: "LEAD RAPPER / SUB VOCAL", colorName: "グレープパープル", colorHex: "#9333EA", image: "./image/profile/sena.png", bio: MEMBER_BIOS.SENA },
-        { id: "meltyfizz-yua", stageName: "YUA", kana: "ユア", role: "", birth: "2001.10.01", origin: "日本", height: "158cm", position: "SUB VOCAL", colorName: "ピーチブロッサム", colorHex: "#FDA4AF", image: "./image/profile/yua.png", bio: MEMBER_BIOS.YUA },
-        { id: "meltyfizz-mahiro", stageName: "MAHIRO", kana: "マヒロ", role: "", birth: "2002.01.26", origin: "日本", height: "165cm", position: "MAIN RAPPER / LEAD DANCER", colorName: "メロンミント", colorHex: "#4ADE80", image: "./image/profile/mahiro.png", bio: MEMBER_BIOS.MAHIRO },
-        { id: "meltyfizz-kanon", stageName: "KANON", kana: "カノン", role: "", birth: "2002.10.08", origin: "日本", height: "157cm", position: "MAIN VOCAL", colorName: "マンダリンオレンジ", colorHex: "#FB923C", image: "./image/profile/kanon.png", bio: MEMBER_BIOS.KANON },
-        { id: "meltyfizz-mei", stageName: "MEI", kana: "メイ", role: "", birth: "2004.03.12", origin: "日本", height: "155cm", position: "MAIN DANCER / SUB VOCAL", colorName: "レモンイエロー", colorHex: "#FDE047", image: "./image/profile/mei.png", bio: MEMBER_BIOS.MEI }
+        { id: "meltyfizz-miyu", stageName: "MIYU", kana: "ミユ", role: "", birth: "1998.03.19", origin: "日本", height: "163cm", position: "リードボーカル", colorName: "ストロベリーレッド", colorHex: "#E81C32", image: "./image/profile/miyu.png", bio: MEMBER_BIOS.MIYU },
+        { id: "meltyfizz-sena", stageName: "SENA", kana: "セナ", role: "LEADER", birth: "2000.10.30", origin: "日本・韓国", height: "166cm", position: "リードラッパー / サブボーカル", colorName: "グレープパープル", colorHex: "#9333EA", image: "./image/profile/sena.png", bio: MEMBER_BIOS.SENA },
+        { id: "meltyfizz-yua", stageName: "YUA", kana: "ユア", role: "", birth: "2001.10.01", origin: "日本", height: "158cm", position: "サブボーカル", colorName: "ピーチブロッサム", colorHex: "#FDA4AF", image: "./image/profile/yua.png", bio: MEMBER_BIOS.YUA },
+        { id: "meltyfizz-mahiro", stageName: "MAHIRO", kana: "マヒロ", role: "", birth: "2002.01.26", origin: "日本", height: "165cm", position: "メインラッパー / リードダンサー", colorName: "メロンミント", colorHex: "#4ADE80", image: "./image/profile/mahiro.png", bio: MEMBER_BIOS.MAHIRO },
+        { id: "meltyfizz-kanon", stageName: "KANON", kana: "カノン", role: "", birth: "2002.10.08", origin: "日本", height: "157cm", position: "メインボーカル", colorName: "マンダリンオレンジ", colorHex: "#FB923C", image: "./image/profile/kanon.png", bio: MEMBER_BIOS.KANON },
+        { id: "meltyfizz-mei", stageName: "MEI", kana: "メイ", role: "", birth: "2004.03.12", origin: "日本", height: "155cm", position: "メインダンサー / サブボーカル", colorName: "レモンイエロー", colorHex: "#FDE047", image: "./image/profile/mei.png", bio: MEMBER_BIOS.MEI }
       ]
     },
 
@@ -210,13 +276,13 @@ const SITE_DATA = {
         { year: "2018", text: "サバイバル番組の放送を経て7名のラインナップが確定し、「BiBBiDi」として正式デビュー。" }
       ],
       members: [
-        { id: "bibbidi-sohui", stageName: "SOHUI", kana: "ソヒ", role: "LEADER", birth: "2000.01.06", origin: "韓国", height: "161cm", position: "LEAD VOCAL", colorName: "ダスティローズ", colorHex: "#F472B6", image: "./image/profile/sohui.png", bio: MEMBER_BIOS.SOHUI },
-        { id: "bibbidi-una", stageName: "UNA", kana: "ウナ", role: "", birth: "2000.04.11", origin: "韓国", height: "168cm", position: "MAIN DANCER", colorName: "アイスブルー", colorHex: "#BAE6FD", image: "./image/profile/una.png", bio: MEMBER_BIOS.UNA },
-        { id: "bibbidi-sui", stageName: "SUI", kana: "スイ", role: "", birth: "2000.12.29", origin: "中国", height: "163cm", position: "LEAD VOCAL", colorName: "エメラルド", colorHex: "#10B981", image: "./image/profile/sui.png", bio: MEMBER_BIOS.SUI },
-        { id: "bibbidi-garam", stageName: "GARAM", kana: "ガラム", role: "", birth: "2001.04.17", origin: "韓国", height: "164cm", position: "MAIN RAPPER", colorName: "スモーキーチャコール", colorHex: "#52525B", image: "./image/profile/garam.png", bio: MEMBER_BIOS.GARAM },
-        { id: "bibbidi-heejin", stageName: "HEEJIN", kana: "ヒジン", role: "", birth: "2001.10.08", origin: "韓国", height: "172cm", position: "SUB VOCAL", colorName: "ミモザイエロー", colorHex: "#F5C43D", image: "./image/profile/heejin.png", bio: MEMBER_BIOS.HEEJIN },
-        { id: "bibbidi-ruri", stageName: "RURI", kana: "ルリ", role: "", birth: "2002.09.21", origin: "日本", height: "165cm", position: "SUB VOCAL / SUB RAPPER", colorName: "ミッドナイトブルー", colorHex: "#1E3A8A", image: "./image/profile/ruri.png", bio: MEMBER_BIOS.RURI },
-        { id: "bibbidi-cyra", stageName: "CYRA", kana: "サイラ", role: "", birth: "2002.10.17", origin: "オーストラリア", height: "165cm", position: "MAIN VOCAL", colorName: "バーミリオン", colorHex: "#EA580C", image: "./image/profile/cyra.png", bio: MEMBER_BIOS.CYRA }
+        { id: "bibbidi-sohui", stageName: "SOHUI", kana: "ソヒ", role: "LEADER", birth: "2000.01.06", origin: "韓国", height: "161cm", position: "リードボーカル", colorName: "ダスティローズ", colorHex: "#F472B6", image: "./image/profile/sohui.png", bio: MEMBER_BIOS.SOHUI },
+        { id: "bibbidi-una", stageName: "UNA", kana: "ウナ", role: "", birth: "2000.04.11", origin: "韓国", height: "168cm", position: "メインダンサー", colorName: "アイスブルー", colorHex: "#BAE6FD", image: "./image/profile/una.png", bio: MEMBER_BIOS.UNA },
+        { id: "bibbidi-sui", stageName: "SUI", kana: "スイ", role: "", birth: "2000.12.29", origin: "中国", height: "163cm", position: "リードボーカル", colorName: "エメラルド", colorHex: "#10B981", image: "./image/profile/sui.png", bio: MEMBER_BIOS.SUI },
+        { id: "bibbidi-garam", stageName: "GARAM", kana: "ガラム", role: "", birth: "2001.04.17", origin: "韓国", height: "164cm", position: "メインラッパー", colorName: "スモーキーチャコール", colorHex: "#52525B", image: "./image/profile/garam.png", bio: MEMBER_BIOS.GARAM },
+        { id: "bibbidi-heejin", stageName: "HEEJIN", kana: "ヒジン", role: "", birth: "2001.10.08", origin: "韓国", height: "172cm", position: "サブボーカル", colorName: "ミモザイエロー", colorHex: "#F5C43D", image: "./image/profile/heejin.png", bio: MEMBER_BIOS.HEEJIN },
+        { id: "bibbidi-ruri", stageName: "RURI", kana: "ルリ", role: "", birth: "2002.09.21", origin: "日本", height: "165cm", position: "サブボーカル / サブラッパー", colorName: "ミッドナイトブルー", colorHex: "#1E3A8A", image: "./image/profile/ruri.png", bio: MEMBER_BIOS.RURI },
+        { id: "bibbidi-cyra", stageName: "CYRA", kana: "サイラ", role: "", birth: "2002.10.17", origin: "オーストラリア", height: "165cm", position: "メインボーカル", colorName: "バーミリオン", colorHex: "#EA580C", image: "./image/profile/cyra.png", bio: MEMBER_BIOS.CYRA }
       ]
     },
 
@@ -243,11 +309,11 @@ const SITE_DATA = {
         { year: "2016", text: "5名によるボーイズグループ「Z-RHIZ」として正式デビュー。" }
       ],
       members: [
-        { id: "zrhiz-jiho", stageName: "JIHO", kana: "ジホ", role: "", birth: "1997.09.01", origin: "韓国", height: "175cm", position: "MAIN VOCAL", colorName: "ロイヤルブルー", colorHex: "#2563EB", image: "./image/profile/jiho.png", bio: MEMBER_BIOS.JIHO },
-        { id: "zrhiz-dohyun", stageName: "DOHYUN", kana: "ドヒョン", role: "LEADER", birth: "1997.10.03", origin: "韓国", height: "179cm", position: "LEAD VOCAL / LEAD RAPPER", colorName: "プラチナシルバー", colorHex: "#D1D5DB", image: "./image/profile/dohyun.png", bio: MEMBER_BIOS.DOHYUN },
-        { id: "zrhiz-ian", stageName: "IAN", kana: "イアン", role: "", birth: "1999.07.10", origin: "韓国", height: "175cm", position: "MAIN DANCER / LEAD VOCAL", colorName: "ディープインディゴ", colorHex: "#6D28D9", image: "./image/profile/ian.png", bio: MEMBER_BIOS.IAN },
-        { id: "zrhiz-zak", stageName: "ZAK", kana: "ザック", role: "", birth: "1999.08.02", origin: "カナダ", height: "171cm", position: "MAIN RAPPER / SUB VOCAL", colorName: "ネオンコーラル", colorHex: "#F43F5E", image: "./image/profile/zak.png", bio: MEMBER_BIOS.ZAK },
-        { id: "zrhiz-taehee", stageName: "TAEHEE", kana: "テヒ", role: "", birth: "2000.01.17", origin: "韓国", height: "177cm", position: "MAIN DANCER / SUB RAPPER", colorName: "アクアターコイズ", colorHex: "#2DD4BF", image: "./image/profile/taehee.png", bio: MEMBER_BIOS.TAEHEE }
+        { id: "zrhiz-jiho", stageName: "JIHO", kana: "ジホ", role: "", birth: "1997.09.01", origin: "韓国", height: "175cm", position: "メインボーカル", colorName: "ロイヤルブルー", colorHex: "#2563EB", image: "./image/profile/jiho.png", bio: MEMBER_BIOS.JIHO },
+        { id: "zrhiz-dohyun", stageName: "DOHYUN", kana: "ドヒョン", role: "LEADER", birth: "1997.10.03", origin: "韓国", height: "179cm", position: "リードボーカル / リードラッパー", colorName: "プラチナシルバー", colorHex: "#D1D5DB", image: "./image/profile/dohyun.png", bio: MEMBER_BIOS.DOHYUN },
+        { id: "zrhiz-ian", stageName: "IAN", kana: "イアン", role: "", birth: "1999.07.10", origin: "韓国", height: "175cm", position: "メインダンサー / リードボーカル", colorName: "ディープインディゴ", colorHex: "#6D28D9", image: "./image/profile/ian.png", bio: MEMBER_BIOS.IAN },
+        { id: "zrhiz-zak", stageName: "ZAK", kana: "ザック", role: "", birth: "1999.08.02", origin: "カナダ", height: "171cm", position: "メインラッパー / サブボーカル", colorName: "ネオンコーラル", colorHex: "#F43F5E", image: "./image/profile/zak.png", bio: MEMBER_BIOS.ZAK },
+        { id: "zrhiz-taehee", stageName: "TAEHEE", kana: "テヒ", role: "", birth: "2000.01.17", origin: "韓国", height: "177cm", position: "メインダンサー / サブラッパー", colorName: "アクアターコイズ", colorHex: "#2DD4BF", image: "./image/profile/taehee.png", bio: MEMBER_BIOS.TAEHEE }
       ]
     },
 
@@ -274,7 +340,7 @@ const SITE_DATA = {
         { year: "2025", text: "スペシャルユニット「ASƧEMBLE」に参加。" }
       ],
       members: [
-        { id: "nari-solo", stageName: "NARI", kana: "ナリ", role: "", birth: "1997.02.11", origin: "韓国", height: "168cm", position: "MAIN VOCAL", colorName: "バニラベージュ", colorHex: "#E6D6BE", image: "./image/profile/nari.png", bio: MEMBER_BIOS.NARI }
+        { id: "nari-solo", stageName: "NARI", kana: "ナリ", role: "", birth: "1997.02.11", origin: "韓国", height: "168cm", position: "メインボーカル", colorName: "バニラベージュ", colorHex: "#E6D6BE", image: "./image/profile/nari.png", bio: MEMBER_BIOS.NARI }
       ]
     }
   },
