@@ -1,6 +1,8 @@
 /* =========================================================
-   EST SQUARE - DejaVu Sans & Seamless Centered Hero Slider
+   EST SQUARE - DejaVu Sans & Flush Square Hero Slider
    ========================================================= */
+@import url('https://fonts.cdnfonts.com/css/dejavu-sans');
+
 :root {
   --bg-base: #1A1A1A;
   --bg-card: #222222;
@@ -11,7 +13,7 @@
   --text-zinc-400: #a0a0a0;
   --border-subtle: rgba(255, 255, 255, 0.16);
   --border-mid: rgba(255, 255, 255, 0.4);
-  /* 特殊文字Ƨに完全対応した DejaVu Sans + 日本語Noto Sans JP */
+  /* DejaVu Sansを最優先適用（特殊文字Ƨに完全対応） */
   --font-main: "DejaVu Sans", "Noto Sans JP", sans-serif;
   --font-eng: "DejaVu Sans", "Noto Sans JP", sans-serif;
   --header-h: 74px;
@@ -351,12 +353,13 @@ img {
   display: none;
 }
 
-/* ================= HOME FULLSCREEN SLIDER (正方形ジャストフィット＆黒モヤ中央ロゴ) ================= */
+/* ================= HOME FULLSCREEN SLIDER (上の空白を完全解消＆黒モヤ中央ロゴ) ================= */
 .hero-slider {
   position: relative;
   width: 100%;
-  /* 上の無駄な空白を解消：画面高さに合わせて正方形が隙間なく主役になる高さに設定 */
-  height: clamp(520px, 80dvh, 720px);
+  /* 高さを正方形フレームに合わせて上下の無駄な隙間をゼロに */
+  height: min(640px, calc(100dvh - var(--header-h)));
+  min-height: 480px;
   overflow: hidden;
   background: var(--bg-base);
 }
@@ -376,8 +379,9 @@ img {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 0 20px 40px;
+  /* ヘッダー直下から正方形をピッタリ開始させて上の空白を解消 */
+  justify-content: flex-start;
+  padding: 0 20px 38px;
   overflow: hidden;
   cursor: pointer;
 }
@@ -406,17 +410,17 @@ img {
   pointer-events: none;
 }
 
-/* スライダーの縦幅に合わせて上の空白を完全に埋める正方形フレーム */
+/* スライダーの縦幅いっぱいに広がる正方形フレーム */
 .slide-square-frame {
   position: relative;
   z-index: 2;
-  height: calc(100% - 24px);
+  height: 100%;
   width: auto;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  /* 左右をフワッと透明にフェードアウトさせて#1A1A1Aに溶け込ませる */
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  /* 左右をフワッとフェードアウトさせて境界線を消す */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -424,24 +428,24 @@ img {
   transform: scale(1.02);
 }
 
-/* 背景としての正方形アイコン画像 */
+/* 背景としての正方形アイコン画像（文字が引き立つよう透明度0.5に） */
 .slide-visual-img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
-  opacity: 0.85;
+  opacity: 0.5;
 }
 
-/* 背景と中央文字の間に敷く「黒モヤ」オーバーレイ（重なりを防止して文字をクッキリ立たせる） */
+/* 背景と中央文字の間に敷く「黒モヤ」オーバーレイ */
 .slide-smoke-overlay {
   position: absolute;
   inset: 0;
   background: radial-gradient(
     circle at 50% 50%,
-    rgba(26, 26, 26, 0.78) 0%,
-    rgba(26, 26, 26, 0.65) 45%,
-    rgba(26, 26, 26, 0.88) 85%
+    rgba(26, 26, 26, 0.85) 0%,
+    rgba(26, 26, 26, 0.6) 45%,
+    rgba(26, 26, 26, 0.92) 85%
   );
   z-index: 2;
   pointer-events: none;
@@ -465,11 +469,11 @@ img {
 }
 
 .slide-group-logo-img {
-  height: clamp(48px, 8vw, 84px);
+  height: clamp(54px, 9vw, 92px);
   width: auto;
   max-width: 82%;
   object-fit: contain;
-  filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.95));
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.95));
 }
 
 .slide-name {
@@ -523,7 +527,7 @@ img {
 /* 下部ドット＆カウンター */
 .slider-pagination {
   position: absolute;
-  bottom: 18px;
+  bottom: 16px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 10;
@@ -1238,16 +1242,17 @@ img {
   }
 
   .hero-slider {
-    height: clamp(380px, 60dvh, 500px);
+    height: clamp(380px, 58dvh, 480px);
+    min-height: 380px;
   }
 
   .hero-slide {
-    padding: 10px 16px 44px;
+    padding: 0 16px 36px;
   }
 
   .slide-square-frame {
     width: min(86vw, 360px);
-    height: auto;
+    height: 100%;
     aspect-ratio: 1 / 1;
   }
 
@@ -1257,11 +1262,11 @@ img {
   }
 
   .slide-group-logo-img {
-    height: 42px;
+    height: 44px;
   }
 
   .slide-name {
-    font-size: 30px;
+    font-size: 32px;
   }
 
   .slider-prev {
