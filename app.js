@@ -39,9 +39,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileMenuClose = document.getElementById("mobileMenuClose");
   const mobileDrawerBackdrop = document.getElementById("mobileDrawerBackdrop");
 
-  // 共通ヘルパー：上段（写真＋スペック）＆ 下段（横幅いっぱいコメント）
+  // 共通ヘルパー：グループモーダル & NARIソロ直接表示
   function buildMemberDetailHTML(group, m) {
     const roleBadge = m.role ? `<span class="member-role-pill">${m.role}</span>` : "";
+
+    // ソロ（NARI）のときは「SOLO ARTIST · 2021 - PRESENT」と「POSITION」を省略
+    const subGroupHTML = group.isSolo
+      ? ""
+      : `<div class="profile-sub-group">${group.name}</div>`;
+
+    const positionRowHTML = group.isSolo
+      ? ""
+      : `
+        <div class="modal-spec-row">
+          <span class="modal-spec-label">POSITION</span>
+          <span class="modal-spec-val">${m.position}</span>
+        </div>
+      `;
 
     return `
       <div class="profile-detail-grid">
@@ -50,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
           ${roleBadge}
         </div>
         <div class="profile-detail-body">
-          <div class="profile-sub-group">${group.isSolo ? `SOLO ARTIST &middot; ${group.period}` : group.name}</div>
+          ${subGroupHTML}
           <div class="profile-name-row">
             <div class="profile-name-left">
               <h2 class="profile-main-name">${m.stageName}</h2>
@@ -75,10 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <span class="modal-spec-label">HEIGHT</span>
               <span class="modal-spec-val">${m.height}</span>
             </div>
-            <div class="modal-spec-row">
-              <span class="modal-spec-label">POSITION</span>
-              <span class="modal-spec-val">${m.position}</span>
-            </div>
+            ${positionRowHTML}
           </div>
         </div>
       </div>
@@ -238,10 +249,11 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
   }
 
-  // ================= 3. ARTIST GROUP & SOLO 描画 =================
+  // ================= 3. ARTIST PAGE（①グループ名 → ②メンバー一覧 → ③その他情報） =================
   function renderArtist(groupId) {
     const group = SITE_DATA.groups[groupId] || SITE_DATA.groups.assemble;
 
+    // 2. メンバー一覧（ソロは直接プロフィール展開、グループはカード一覧）
     const mainProfileSection = group.isSolo
       ? `<div class="solo-profile-box">${buildMemberDetailHTML(group, group.members[0])}</div>`
       : `
@@ -263,10 +275,13 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
       `;
 
-    const extraInfoSection = `
-      <div class="artist-extra-wrap">
+    // 3. その他情報（ソロNARIはINFORMATIONを非表示にし、HISTORYのみ表示）
+    const informationBlock = group.isSolo
+      ? ""
+      : `
         <div>
           <h2 class="company-section-title">INFORMATION</h2>
+          <p class="info-concept-text">${group.concept}</p>
           <div class="company-facility-cards">
             <div class="company-facility-card">
               <h3>GREETING</h3>
@@ -289,8 +304,13 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
           </div>
         </div>
+      `;
 
-        <div style="margin-top: 68px;">
+    const extraInfoSection = `
+      <div class="artist-extra-wrap">
+        ${informationBlock}
+
+        <div style="margin-top: ${group.isSolo ? "0" : "68px"};">
           <h2 class="company-section-title">HISTORY</h2>
           <div class="history-list">
             ${group.history
@@ -322,16 +342,19 @@ document.addEventListener("DOMContentLoaded", () => {
             .join("")}
         </div>
 
+        <!-- ① グループ名（ロゴ＆カナのみ） -->
         <div class="group-hero">
           ${group.logo
             ? `<img src="${group.logo}" alt="${group.name}" class="group-logo-img" />`
             : `<h1 class="group-title">${group.name}</h1>`
           }
           <div class="group-kana">${group.kana}</div>
-          <p class="group-concept">${group.concept}</p>
         </div>
 
+        <!-- ② メンバー一覧 -->
         ${mainProfileSection}
+
+        <!-- ③ その他情報 -->
         ${extraInfoSection}
       </div>
     `;

@@ -1,5 +1,5 @@
 /* =========================================================
-   EST SQUARE - Balanced 2-Tier Profile Layout Edition
+   EST SQUARE - Refined Hierarchy & Minimal Solo Profile
    ========================================================= */
 
 :root {
@@ -636,6 +636,13 @@ img {
   margin-bottom: 18px;
 }
 
+.info-concept-text {
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: #e9e6e2;
+  margin-bottom: 28px;
+}
+
 .company-facility-cards {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -775,10 +782,11 @@ img {
   background: #ffffff;
 }
 
+/* グループ名エリア（コンセプト文を下に移動したためスッキリコンパクトに） */
 .group-hero {
   text-align: center;
   max-width: 680px;
-  margin: 0 auto 54px;
+  margin: 0 auto 40px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -805,17 +813,6 @@ img {
   font-size: 13px;
   letter-spacing: 0.2em;
   color: rgba(255, 255, 255, 0.6);
-}
-
-.group-concept {
-  margin-top: 22px;
-  padding: 16px 0;
-  border-top: 1px solid var(--border-mid);
-  border-bottom: 1px solid var(--border-mid);
-  font-size: 14px;
-  line-height: 1.85;
-  color: #e9e6e2;
-  width: 100%;
 }
 
 /* MEMBER CARDS GRID */
@@ -914,7 +911,7 @@ img {
   padding: 36px;
 }
 
-/* ================= 2-TIER PROFILE LAYOUT (上段：写真＋4行表 / 下段：コメント全幅) ================= */
+/* ================= 2-TIER PROFILE LAYOUT ================= */
 .profile-detail-grid {
   display: grid;
   grid-template-columns: 250px 1fr;
@@ -969,7 +966,6 @@ img {
   color: var(--text-zinc-400);
 }
 
-/* 左：名前＋カタカナ / 右端：[● カラー] */
 .profile-name-row {
   display: flex;
   align-items: center;
@@ -1046,7 +1042,6 @@ img {
   letter-spacing: 0.04em;
 }
 
-/* 下段：画像とスペックの下に横幅いっぱいでゆったり配置 */
 .profile-bio {
   margin-top: 24px;
   padding-top: 20px;
@@ -1056,7 +1051,7 @@ img {
   color: #e9e6e2;
 }
 
-/* ================= ARTIST EXTRA INFO (COMPANY風：INFORMATION & HISTORY) ================= */
+/* ================= ARTIST EXTRA INFO (その他情報) ================= */
 .artist-extra-wrap {
   max-width: 650px;
   margin: 72px auto 0;
