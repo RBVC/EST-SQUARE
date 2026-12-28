@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileMenuClose = document.getElementById("mobileMenuClose");
   const mobileDrawerBackdrop = document.getElementById("mobileDrawerBackdrop");
 
-  // 共通ヘルパー：スッキリ細線スペック＋写真右上LEADERバッジ＋名前横カラー
+  // 共通ヘルパー：上段（写真＋スペック）＆ 下段（横幅いっぱいコメント）
   function buildMemberDetailHTML(group, m) {
     const roleBadge = m.role ? `<span class="member-role-pill">${m.role}</span>` : "";
 
@@ -52,8 +52,10 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="profile-detail-body">
           <div class="profile-sub-group">${group.isSolo ? `SOLO ARTIST &middot; ${group.period}` : group.name}</div>
           <div class="profile-name-row">
-            <h2 class="profile-main-name">${m.stageName}</h2>
-            <span class="profile-kana-inline">${m.kana}</span>
+            <div class="profile-name-left">
+              <h2 class="profile-main-name">${m.stageName}</h2>
+              <span class="profile-kana-inline">${m.kana}</span>
+            </div>
             <span class="profile-color-pill">
               <i class="gem-dot" style="background:${m.colorHex}; box-shadow: 0 0 8px ${m.colorHex};"></i>
               ${m.colorName}
@@ -78,10 +80,10 @@ document.addEventListener("DOMContentLoaded", () => {
               <span class="modal-spec-val">${m.position}</span>
             </div>
           </div>
-
-          <p class="profile-bio">${m.bio}</p>
         </div>
       </div>
+
+      <p class="profile-bio">${m.bio}</p>
     `;
   }
 

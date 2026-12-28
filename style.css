@@ -1,5 +1,5 @@
 /* =========================================================
-   EST SQUARE - Clean Line Spec & Flush Square Slider Edition
+   EST SQUARE - Balanced 2-Tier Profile Layout Edition
    ========================================================= */
 
 :root {
@@ -351,11 +351,10 @@ img {
   display: none;
 }
 
-/* ================= HOME FULLSCREEN SLIDER (上下隙間ゼロ・正方形完全一致) ================= */
+/* ================= HOME FULLSCREEN SLIDER ================= */
 .hero-slider {
   position: relative;
   width: 100%;
-  /* ヘッダー(74px)とフッター(84px)を除いた全高にピタッと合わせる */
   height: calc(100dvh - var(--header-h) - 84px);
   min-height: 460px;
   max-height: 760px;
@@ -915,10 +914,10 @@ img {
   padding: 36px;
 }
 
-/* ================= CLEAN LINE SPEC (箱撤廃・1px横線リスト + 写真右上LEADERバッジ + 名前横カラー) ================= */
+/* ================= 2-TIER PROFILE LAYOUT (上段：写真＋4行表 / 下段：コメント全幅) ================= */
 .profile-detail-grid {
   display: grid;
-  grid-template-columns: 270px 1fr;
+  grid-template-columns: 250px 1fr;
   gap: 32px;
   align-items: center;
 }
@@ -941,7 +940,6 @@ img {
   object-position: center 20%;
 }
 
-/* 写真右上の LEADER バッジ（テンプレ仕様） */
 .member-role-pill {
   position: absolute;
   top: 12px;
@@ -959,6 +957,11 @@ img {
   z-index: 2;
 }
 
+.profile-detail-body {
+  width: 100%;
+  min-width: 0;
+}
+
 .profile-sub-group {
   font-family: var(--font-eng);
   font-size: 14px;
@@ -966,13 +969,20 @@ img {
   color: var(--text-zinc-400);
 }
 
-/* 名前 ＋ カタカナ ＋ カラー（横並びで超スッキリ！） */
+/* 左：名前＋カタカナ / 右端：[● カラー] */
 .profile-name-row {
   display: flex;
-  align-items: baseline;
+  align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px 14px;
-  margin: 2px 0 18px;
+  gap: 8px 14px;
+  margin: 4px 0 18px;
+}
+
+.profile-name-left {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
 }
 
 .profile-main-name {
@@ -994,11 +1004,11 @@ img {
   gap: 6px;
   font-size: 12.5px;
   color: var(--text-zinc-200);
-  padding: 2px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 3px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.04);
-  transform: translateY(-2px);
+  white-space: nowrap;
 }
 
 .gem-dot {
@@ -1010,16 +1020,15 @@ img {
   border: 1px solid rgba(255, 255, 255, 0.45);
 }
 
-/* 細い1px横線だけの抜け感のあるスペックリスト */
 .modal-spec-list {
   border-top: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .modal-spec-row {
   display: grid;
-  grid-template-columns: 105px 1fr;
+  grid-template-columns: 100px 1fr;
   align-items: center;
-  padding: 10px 0;
+  padding: 9px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 14.5px;
 }
@@ -1037,9 +1046,12 @@ img {
   letter-spacing: 0.04em;
 }
 
+/* 下段：画像とスペックの下に横幅いっぱいでゆったり配置 */
 .profile-bio {
-  margin-top: 18px;
-  font-size: 13.5px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 14px;
   line-height: 1.85;
   color: #e9e6e2;
 }
@@ -1175,7 +1187,7 @@ img {
 .modal-nav-row {
   display: flex;
   justify-content: space-between;
-  margin-top: 26px;
+  margin-top: 24px;
   padding-top: 18px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   gap: 12px;
@@ -1296,7 +1308,6 @@ img {
     display: flex;
   }
 
-  /* スマホ：スライダーの高さと正方形をピタッと一致させる */
   .hero-slider {
     height: min(92vw, 390px);
     min-height: 300px;
