@@ -1,5 +1,5 @@
 /* =========================================================
-   EST SQUARE - San Francisco / Segoe UI Edition
+   EST SQUARE - Fira Sans Condensed Edition
    ========================================================= */
 
 :root {
@@ -12,9 +12,9 @@
   --text-zinc-400: #a0a0a0;
   --border-subtle: rgba(255, 255, 255, 0.16);
   --border-mid: rgba(255, 255, 255, 0.4);
-  /* Mac/iPhoneはSan Francisco、WindowsはSegoe UI、その他環境はNoto Sans */
-  --font-main: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", "Noto Sans", "Noto Sans JP", sans-serif;
-  --font-eng: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", "Noto Sans", "Noto Sans JP", sans-serif;
+  /* Fira Sans Condensed（細長＋特殊文字Ƨ対応）＋ 日本語Noto Sans JP */
+  --font-main: "Fira Sans Condensed", "Noto Sans JP", sans-serif;
+  --font-eng: "Fira Sans Condensed", "Noto Sans JP", sans-serif;
   --header-h: 74px;
 }
 
@@ -114,7 +114,7 @@ img {
 .nav-list {
   display: flex;
   align-items: center;
-  gap: 40px;
+  gap: 44px;
 }
 
 .nav-item {
@@ -130,9 +130,9 @@ img {
   height: 38px;
   padding: 0 4px;
   font-family: var(--font-eng);
-  font-size: 13.5px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   color: rgba(255, 255, 255, 0.65);
   transition: color 0.2s ease;
 }
@@ -158,7 +158,7 @@ img {
   position: absolute;
   top: calc(100% + 12px);
   left: -16px;
-  min-width: 190px;
+  min-width: 185px;
   background: #1A1A1A;
   border: 1px solid rgba(255, 255, 255, 0.45);
   padding: 14px 16px;
@@ -195,7 +195,7 @@ img {
   text-align: left;
   padding-left: 18px;
   font-family: var(--font-eng);
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 500;
   letter-spacing: 0.06em;
   color: rgba(255, 255, 255, 0.72);
@@ -321,7 +321,7 @@ img {
 
 .mobile-nav-title {
   font-family: var(--font-eng);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.16em;
   color: rgba(255, 255, 255, 0.45);
 }
@@ -330,7 +330,7 @@ img {
 .mobile-nav-single {
   text-align: left;
   font-family: var(--font-eng);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 500;
   padding: 4px 0;
   color: #e4e4e7;
@@ -469,17 +469,17 @@ img {
 
 .slide-name {
   font-family: var(--font-eng);
-  font-size: clamp(40px, 6vw, 68px);
+  font-size: clamp(44px, 7vw, 76px);
   font-weight: 700;
   letter-spacing: 0.08em;
   color: #ffffff;
-  line-height: 1.05;
+  line-height: 1;
   text-shadow: 0 4px 24px rgba(0, 0, 0, 0.95);
 }
 
 .slide-group-tag {
   font-family: var(--font-eng);
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.22em;
   color: rgba(255, 255, 255, 0.8);
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
@@ -494,9 +494,9 @@ img {
   align-items: center;
   gap: 8px;
   font-family: var(--font-eng);
-  font-size: 13.5px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   color: rgba(255, 255, 255, 0.65);
   padding: 12px;
   transition: color 0.2s ease;
@@ -552,7 +552,7 @@ img {
 
 .slider-counter {
   font-family: var(--font-eng);
-  font-size: 13.5px;
+  font-size: 15px;
   letter-spacing: 0.1em;
   color: rgba(255, 255, 255, 0.72);
   white-space: nowrap;
@@ -604,7 +604,7 @@ img {
   margin: 40px auto 28px;
   padding: 9px 0;
   font-family: var(--font-eng);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
   letter-spacing: 0.14em;
 }
@@ -652,7 +652,7 @@ img {
 
 .company-facility-card h3 {
   font-family: var(--font-eng);
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 700;
   letter-spacing: 0.08em;
   margin-bottom: 6px;
@@ -699,7 +699,7 @@ img {
   border-bottom: 1px solid #ffffff;
   padding: 8px 0;
   font-family: var(--font-eng);
-  font-size: 19px;
+  font-size: 21px;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
@@ -740,7 +740,7 @@ img {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 24px;
   margin-bottom: 42px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.16);
   padding-bottom: 14px;
@@ -748,7 +748,7 @@ img {
 
 .group-tab {
   font-family: var(--font-eng);
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 600;
   letter-spacing: 0.08em;
   color: rgba(255, 255, 255, 0.45);
@@ -791,7 +791,7 @@ img {
 
 .group-title {
   font-family: var(--font-eng);
-  font-size: clamp(36px, 5vw, 56px);
+  font-size: clamp(40px, 5.5vw, 60px);
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.1;
@@ -885,7 +885,7 @@ img {
 
 .member-stage-name {
   font-family: var(--font-eng);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: 0.05em;
   color: #ffffff;
@@ -906,7 +906,7 @@ img {
 
 .page-head-title {
   font-family: var(--font-eng);
-  font-size: 32px;
+  font-size: 36px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-align: center;
@@ -939,13 +939,13 @@ img {
 
 .news-date {
   font-family: var(--font-eng);
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text-zinc-400);
 }
 
 .news-cat {
   font-family: var(--font-eng);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
   border: 1px solid rgba(255, 255, 255, 0.45);
@@ -964,7 +964,7 @@ img {
 
 .news-arrow {
   font-family: var(--font-eng);
-  font-size: 13px;
+  font-size: 14px;
   color: rgba(255, 255, 255, 0.5);
 }
 
@@ -1047,16 +1047,16 @@ img {
 
 .modal-member-group {
   font-family: var(--font-eng);
-  font-size: 13px;
-  letter-spacing: 0.16em;
+  font-size: 15px;
+  letter-spacing: 0.14em;
   color: var(--text-zinc-400);
 }
 
 .modal-member-name {
   font-family: var(--font-eng);
-  font-size: 32px;
+  font-size: 36px;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   margin: 4px 0 14px;
 }
 
@@ -1070,13 +1070,13 @@ img {
   align-items: start;
   padding: 10px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  font-size: 13.5px;
+  font-size: 14px;
 }
 
 .modal-spec-label {
   font-family: var(--font-eng);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--text-zinc-400);
   padding-top: 1px;
@@ -1117,9 +1117,9 @@ img {
 
 .modal-nav-btn {
   font-family: var(--font-eng);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   padding: 7px 16px;
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 6px;
@@ -1182,7 +1182,7 @@ img {
   display: flex;
   gap: 16px;
   font-family: var(--font-eng);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.06em;
   color: #a1a1aa;
   white-space: nowrap;
@@ -1255,7 +1255,7 @@ img {
   }
 
   .slide-name {
-    font-size: 32px;
+    font-size: 34px;
   }
 
   .slider-prev {
@@ -1280,10 +1280,9 @@ img {
   }
 
   .slider-counter {
-    font-size: 12px;
+    font-size: 13px;
   }
 
-  /* スマホは2列 */
   .members-grid {
     gap: 12px;
   }
@@ -1298,7 +1297,7 @@ img {
   }
 
   .member-stage-name {
-    font-size: 15px;
+    font-size: 17px;
   }
 
   .company-facility-cards {
