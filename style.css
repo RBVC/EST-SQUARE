@@ -1,5 +1,5 @@
 /* =========================================================
-   EST SQUARE - #1A1A1A Theme & Seamless Soft-Edge Slider
+   EST SQUARE - DejaVu Sans & Seamless Centered Hero Slider
    ========================================================= */
 :root {
   --bg-base: #1A1A1A;
@@ -11,8 +11,9 @@
   --text-zinc-400: #a0a0a0;
   --border-subtle: rgba(255, 255, 255, 0.16);
   --border-mid: rgba(255, 255, 255, 0.4);
-  --font-main: "Noto Sans JP", "Noto Sans", sans-serif;
-  --font-eng: "Noto Sans", "Noto Sans JP", sans-serif;
+  /* 特殊文字Ƨに完全対応した DejaVu Sans + 日本語Noto Sans JP */
+  --font-main: "DejaVu Sans", "Noto Sans JP", sans-serif;
+  --font-eng: "DejaVu Sans", "Noto Sans JP", sans-serif;
   --header-h: 74px;
 }
 
@@ -71,7 +72,7 @@ img {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(26, 26, 26, 0.92);
+  background: rgba(26, 26, 26, 0.94);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   height: var(--header-h);
@@ -128,9 +129,9 @@ img {
   height: 38px;
   padding: 0 4px;
   font-family: var(--font-eng);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   color: rgba(255, 255, 255, 0.65);
   transition: color 0.2s ease;
 }
@@ -193,7 +194,7 @@ img {
   text-align: left;
   padding-left: 18px;
   font-family: var(--font-eng);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.08em;
   color: rgba(255, 255, 255, 0.72);
@@ -350,12 +351,12 @@ img {
   display: none;
 }
 
-/* ================= HOME FULLSCREEN SLIDER (グループ7組) ================= */
+/* ================= HOME FULLSCREEN SLIDER (正方形ジャストフィット＆黒モヤ中央ロゴ) ================= */
 .hero-slider {
   position: relative;
   width: 100%;
-  height: calc(100dvh - var(--header-h));
-  min-height: 520px;
+  /* 上の無駄な空白を解消：画面高さに合わせて正方形が隙間なく主役になる高さに設定 */
+  height: clamp(520px, 80dvh, 720px);
   overflow: hidden;
   background: var(--bg-base);
 }
@@ -376,18 +377,18 @@ img {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 20px 20px 68px;
+  padding: 0 20px 40px;
   overflow: hidden;
   cursor: pointer;
 }
 
-/* 背景ブラー＋アンビエント発光（#1A1A1Aに自然に溶け込ませる） */
+/* 背景ブラー発光 */
 .slide-bg-blur {
   position: absolute;
   inset: -32px;
   background-size: cover;
   background-position: center;
-  filter: blur(48px) brightness(0.25) saturate(1.2);
+  filter: blur(52px) brightness(0.22) saturate(1.2);
   transform: scale(1.1);
   z-index: 0;
 }
@@ -396,90 +397,97 @@ img {
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    ellipse at 50% 45%,
-    color-mix(in srgb, var(--gem-color) 26%, transparent) 0%,
-    rgba(26, 26, 26, 0.65) 60%,
-    rgba(26, 26, 26, 0.96) 100%
+    ellipse at 50% 50%,
+    color-mix(in srgb, var(--gem-color) 25%, transparent) 0%,
+    rgba(26, 26, 26, 0.72) 62%,
+    rgba(26, 26, 26, 0.98) 100%
   );
   z-index: 1;
   pointer-events: none;
 }
 
-/* 正方形アイコン：左右両端をマスクでぼかして境界線を消す！ */
+/* スライダーの縦幅に合わせて上の空白を完全に埋める正方形フレーム */
 .slide-square-frame {
   position: relative;
   z-index: 2;
-  height: min(65dvh, 520px);
+  height: calc(100% - 24px);
   width: auto;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  /* 左右18%をフワッと透明にフェードさせて#1A1A1Aに溶け込ませる */
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  /* 左右をフワッと透明にフェードアウトさせて#1A1A1Aに溶け込ませる */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hero-slide:hover .slide-square-frame {
-  transform: scale(1.03);
+  transform: scale(1.02);
 }
 
+/* 背景としての正方形アイコン画像 */
 .slide-visual-img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
+  opacity: 0.85;
 }
 
-/* 下部グラデーション（ロゴの視認性確保） */
-.slide-frame-overlay {
+/* 背景と中央文字の間に敷く「黒モヤ」オーバーレイ（重なりを防止して文字をクッキリ立たせる） */
+.slide-smoke-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(26, 26, 26, 0.92) 0%,
-    rgba(26, 26, 26, 0.35) 28%,
-    transparent 60%
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(26, 26, 26, 0.78) 0%,
+    rgba(26, 26, 26, 0.65) 45%,
+    rgba(26, 26, 26, 0.88) 85%
   );
   z-index: 2;
   pointer-events: none;
 }
 
-/* 下部ロゴ＆グループ名 */
-.slide-caption-inside {
+/* ど真ん中に配置したグループ名・ロゴ */
+.slide-caption-center {
   position: absolute;
-  left: 24px;
-  right: 24px;
-  bottom: 24px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   z-index: 3;
+  width: 90%;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   text-align: center;
-  gap: 6px;
+  gap: 12px;
+  pointer-events: none;
 }
 
 .slide-group-logo-img {
-  height: clamp(34px, 5vw, 50px);
+  height: clamp(48px, 8vw, 84px);
   width: auto;
-  max-width: min(340px, 80vw);
+  max-width: 82%;
   object-fit: contain;
-  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.8));
+  filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.95));
 }
 
 .slide-name {
   font-family: var(--font-eng);
-  font-size: clamp(32px, 4.5vw, 48px);
+  font-size: clamp(40px, 6vw, 68px);
   font-weight: 700;
   letter-spacing: 0.08em;
   color: #ffffff;
   line-height: 1.05;
-  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.95);
 }
 
 .slide-group-tag {
+  font-family: var(--font-eng);
   font-size: 13px;
-  letter-spacing: 0.16em;
-  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.8);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
 }
 
 /* PREV / NEXT */
@@ -515,7 +523,7 @@ img {
 /* 下部ドット＆カウンター */
 .slider-pagination {
   position: absolute;
-  bottom: 22px;
+  bottom: 18px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 10;
@@ -551,7 +559,7 @@ img {
 
 .slider-counter {
   font-family: var(--font-eng);
-  font-size: 14px;
+  font-size: 13.5px;
   letter-spacing: 0.1em;
   color: rgba(255, 255, 255, 0.72);
   white-space: nowrap;
@@ -747,7 +755,7 @@ img {
 
 .group-tab {
   font-family: var(--font-eng);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: rgba(255, 255, 255, 0.45);
@@ -944,7 +952,7 @@ img {
 
 .news-cat {
   font-family: var(--font-eng);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
   border: 1px solid rgba(255, 255, 255, 0.45);
@@ -1116,7 +1124,7 @@ img {
 
 .modal-nav-btn {
   font-family: var(--font-eng);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
   padding: 7px 16px;
@@ -1230,28 +1238,30 @@ img {
   }
 
   .hero-slider {
-    height: calc(100dvh - 54px);
-    min-height: 460px;
+    height: clamp(380px, 60dvh, 500px);
   }
 
   .hero-slide {
-    padding: 16px 16px 64px;
+    padding: 10px 16px 44px;
   }
 
   .slide-square-frame {
-    width: min(86vw, 380px);
+    width: min(86vw, 360px);
     height: auto;
     aspect-ratio: 1 / 1;
   }
 
-  .slide-caption-inside {
-    left: 16px;
-    right: 16px;
-    bottom: 16px;
+  .slide-caption-center {
+    width: 95%;
+    gap: 8px;
+  }
+
+  .slide-group-logo-img {
+    height: 42px;
   }
 
   .slide-name {
-    font-size: 26px;
+    font-size: 30px;
   }
 
   .slider-prev {
@@ -1276,7 +1286,7 @@ img {
   }
 
   .slider-counter {
-    font-size: 13px;
+    font-size: 12px;
   }
 
   /* スマホは2列 */
@@ -1294,7 +1304,7 @@ img {
   }
 
   .member-stage-name {
-    font-size: 16px;
+    font-size: 15px;
   }
 
   .company-facility-cards {

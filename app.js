@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EST SQUARE - Interactive Application Logic (7-Group Slider Port)
+   EST SQUARE - Interactive Application Logic (Centered Hero Slider)
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileMenuClose = document.getElementById("mobileMenuClose");
   const mobileDrawerBackdrop = document.getElementById("mobileDrawerBackdrop");
 
-  // ================= 1. HOME スライダー描画 (全7組) =================
+  // ================= 1. HOME スライダー描画（アイコン背景＋黒モヤ＋中央ロゴ） =================
   function initSlider() {
     heroSlidesEl.innerHTML = groupsList
       .map((group) => {
@@ -53,8 +53,8 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="slide-bg-tint"></div>
             <div class="slide-square-frame">
               <img class="slide-visual-img" src="${group.icon}" alt="${group.name}" />
-              <div class="slide-frame-overlay"></div>
-              <div class="slide-caption-inside">
+              <div class="slide-smoke-overlay"></div>
+              <div class="slide-caption-center">
                 ${brandVisual}
                 <div class="slide-group-tag">${group.kana}</div>
               </div>
@@ -71,7 +71,6 @@ document.addEventListener("DOMContentLoaded", () => {
       )
       .join("");
 
-    // スライドクリックで該当グループページへ
     heroSlidesEl.querySelectorAll(".hero-slide").forEach((slide) => {
       slide.addEventListener("click", () => {
         navigateTo("artist", { group: slide.dataset.group });
