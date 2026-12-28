@@ -43,13 +43,33 @@ document.addEventListener("DOMContentLoaded", () => {
   function buildMemberDetailHTML(group, m) {
     const roleBadge = m.role ? `<span class="member-role-pill">${m.role}</span>` : "";
 
-    // ソロ（NARI）のときは「SOLO ARTIST · 2021 - PRESENT」と「POSITION」を省略
-    const subGroupHTML = group.isSolo
+    // ソロ（NARI）のときは上の大タイトルと重複するため、名前行を出さずにCOLORを表の4行目に配置
+    const headerBlockHTML = group.isSolo
       ? ""
-      : `<div class="profile-sub-group">${group.name}</div>`;
+      : `
+        <div class="profile-sub-group">${group.name}</div>
+        <div class="profile-name-row">
+          <div class="profile-name-left">
+            <h2 class="profile-main-name">${m.stageName}</h2>
+            <span class="profile-kana-inline">${m.kana}</span>
+          </div>
+          <span class="profile-color-pill">
+            <i class="gem-dot" style="background:${m.colorHex}; box-shadow: 0 0 8px ${m.colorHex};"></i>
+            ${m.colorName}
+          </span>
+        </div>
+      `;
 
-    const positionRowHTML = group.isSolo
-      ? ""
+    const fourthRowHTML = group.isSolo
+      ? `
+        <div class="modal-spec-row">
+          <span class="modal-spec-label">COLOR</span>
+          <span class="modal-spec-val">
+            <i class="gem-dot" style="background:${m.colorHex}; box-shadow: 0 0 8px ${m.colorHex};"></i>
+            <span>${m.colorName}</span>
+          </span>
+        </div>
+      `
       : `
         <div class="modal-spec-row">
           <span class="modal-spec-label">POSITION</span>
@@ -64,18 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
           ${roleBadge}
         </div>
         <div class="profile-detail-body">
-          ${subGroupHTML}
-          <div class="profile-name-row">
-            <div class="profile-name-left">
-              <h2 class="profile-main-name">${m.stageName}</h2>
-              <span class="profile-kana-inline">${m.kana}</span>
-            </div>
-            <span class="profile-color-pill">
-              <i class="gem-dot" style="background:${m.colorHex}; box-shadow: 0 0 8px ${m.colorHex};"></i>
-              ${m.colorName}
-            </span>
-          </div>
-
+          ${headerBlockHTML}
           <div class="modal-spec-list">
             <div class="modal-spec-row">
               <span class="modal-spec-label">BIRTHDAY</span>
@@ -89,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <span class="modal-spec-label">HEIGHT</span>
               <span class="modal-spec-val">${m.height}</span>
             </div>
-            ${positionRowHTML}
+            ${fourthRowHTML}
           </div>
         </div>
       </div>
@@ -249,13 +258,12 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
   }
 
-  // ================= 3. ARTIST PAGE（①グループ名 → ②メンバー一覧 → ③その他情報） =================
+  // ================= 3. ARTIST PAGE =================
   function renderArtist(groupId) {
     const group = SITE_DATA.groups[groupId] || SITE_DATA.groups.assemble;
 
-    // 2. メンバー一覧（ソロは直接プロフィール展開、グループはカード一覧）
     const mainProfileSection = group.isSolo
-      ? `<div class="solo-profile-box">${buildMemberDetailHTML(group, group.members[0])}</div>`
+      ? `<div class="solo-profile-wrap">${buildMemberDetailHTML(group, group.members[0])}</div>`
       : `
         <div class="members-grid">
           ${group.members
@@ -275,7 +283,6 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
       `;
 
-    // 3. その他情報（ソロNARIはINFORMATIONを非表示にし、HISTORYのみ表示）
     const informationBlock = group.isSolo
       ? ""
       : `
@@ -342,7 +349,6 @@ document.addEventListener("DOMContentLoaded", () => {
             .join("")}
         </div>
 
-        <!-- ① グループ名（ロゴ＆カナのみ） -->
         <div class="group-hero">
           ${group.logo
             ? `<img src="${group.logo}" alt="${group.name}" class="group-logo-img" />`
@@ -351,10 +357,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="group-kana">${group.kana}</div>
         </div>
 
-        <!-- ② メンバー一覧 -->
         ${mainProfileSection}
-
-        <!-- ③ その他情報 -->
         ${extraInfoSection}
       </div>
     `;

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EST SQUARE - Official Database (Clean Role Badge Edition)
+   EST SQUARE - Official Database (No Real Names)
    ========================================================================== */
 
 const MEMBER_BIOS = {
@@ -255,17 +255,17 @@ const SITE_DATA = {
       id: "nari",
       isSolo: true,
       name: "NARI",
-      kana: "ナリ / 백나리",
+      kana: "ナリ / 나리",
       period: "2021 - PRESENT",
       colorName: "シルクアイボリー",
       colorHex: "#F5EFE6",
       icon: "./image/profile/nari.png",
       logo: "",
-      concept: "繊細な叙情性と孤高のカリスマを併せ持つソロアーティスト。圧倒的な歌唱表現により、EST SQUAREの音楽的象徴として独自の領域を築いている。",
-      origin: "2012年入所の創設期メンバー。グループ活動を経て2021年にソロアーティストとして新たなキャリアをスタートさせた。",
-      greeting: "こんにちは、NARIです。",
+      concept: "",
+      origin: "",
+      greeting: "",
       fandom: "—",
-      fandomOrigin: "ソロアーティストとして確固たる地位を築き、現在はスペシャルユニット「ASƧEMBLE」にも参加している。",
+      fandomOrigin: "",
       history: [
         { year: "2012", text: "スカウトによりEST SQUARE音楽部門の創設期メンバーとして入所。" },
         { year: "2017", text: "サバイバル番組『DAY-FLY GIRLS』に合格し、プロジェクトグループ「Ephemera」でデビュー。" },
@@ -274,7 +274,7 @@ const SITE_DATA = {
         { year: "2025", text: "スペシャルユニット「ASƧEMBLE」に参加。" }
       ],
       members: [
-        { id: "nari-solo", stageName: "NARI", kana: "ナリ", role: "", birth: "1997.02.11", origin: "韓国", height: "168cm", position: "SOLO ARTIST / MAIN VOCAL", colorName: "シルクアイボリー", colorHex: "#F5EFE6", image: "./image/profile/nari.png", bio: MEMBER_BIOS.NARI }
+        { id: "nari-solo", stageName: "NARI", kana: "ナリ", role: "", birth: "1997.02.11", origin: "韓国", height: "168cm", position: "MAIN VOCAL", colorName: "シルクアイボリー", colorHex: "#F5EFE6", image: "./image/profile/nari.png", bio: MEMBER_BIOS.NARI }
       ]
     }
   },
